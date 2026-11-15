@@ -40,6 +40,7 @@ class SemanticPipelineCoordinator:
             "antigravity-core": ConversationalSourceAdapter("antigravity-core", default_category="Experience"),
             "codex-sessions": ConversationalSourceAdapter("codex-sessions", default_category="Experience"),
             "codex-archived": ConversationalSourceAdapter("codex-archived", default_category="History"),
+            "codex-threads": ConversationalSourceAdapter("codex-threads", default_category="Experience"),
         }
 
     def register_adapter(self, adapter: LibrarianDeterministicAdapter) -> None:

@@ -533,6 +533,15 @@ REGISTERED_SOURCES: dict[str, SourceDefinition] = {
         adapter_archetype="private",
         description="Codex desktop local state files",
     ),
+    "codex-threads": SourceDefinition(
+        source_id="codex-threads",
+        device="workstation",
+        owner_agent="librarian",
+        category_default="Experience",
+        privacy_tier="internal",
+        adapter_archetype="conversational",
+        description="Codex desktop thread history SQLite database",
+    ),
     "phoenix": SourceDefinition(
         source_id="phoenix",
         device="workstation",
@@ -598,8 +607,8 @@ REGISTERED_SOURCES: dict[str, SourceDefinition] = {
     ),
 }
 
-TOTAL_SOURCES_COUNT = 63
-assert len(REGISTERED_SOURCES) == TOTAL_SOURCES_COUNT, f"Expected 63 sources, got {len(REGISTERED_SOURCES)}"
+TOTAL_SOURCES_COUNT = 64
+assert len(REGISTERED_SOURCES) == TOTAL_SOURCES_COUNT, f"Expected {TOTAL_SOURCES_COUNT} sources, got {len(REGISTERED_SOURCES)}"
 
 
 def get_source(source_id: str) -> SourceDefinition:

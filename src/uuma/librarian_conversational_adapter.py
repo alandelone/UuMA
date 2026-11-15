@@ -28,6 +28,7 @@ from .librarian_adapter_base import (
 )
 from .librarian_session_adapter import (
     build_candidate_record_from_session_card,
+    extract_codex_sqlite_records,
     parse_antigravity_session_data,
     parse_codex_session_data,
 )
@@ -288,12 +289,31 @@ class ConversationalSourceAdapter(LibrarianDeterministicAdapter):
         return self._category
 
     def extract(self, source_input: Any, **kwargs: Any) -> list[CandidateRecord]:
-        """Extract verified semantic records from a transcript or rollout file.
+        """Extract verified semantic records from a transcript, rollout file, or sqlite database.
 
         `source_input` may be a file Path, str content, or tuple (content, filename).
         """
         source_ref = ""
         content = ""
+
+        # 0. SQLite direct reading mode
+        sqlite_file = None
+        if isinstance(source_input, Path) and source_input.suffix in (".sqlite", ".sqlite3", ".db"):
+            sqlite_file = source_input
+            source_ref = str(source_input)
+        elif isinstance(source_input, str) and source_input.endswith((".sqlite", ".sqlite3", ".db")):
+            p = Path(source_input)
+            if p.is_file():
+                sqlite_file = p
+                source_ref = str(p)
+
+        if sqlite_file is not None or self._source_id == "codex-threads":
+            target = sqlite_file or (Path(source_ref) if source_ref and Path(source_ref).is_file() else None)
+            if target and target.is_file():
+                limit = kwargs.get("limit")
+                return extract_codex_sqlite_records(
+                    target, source_ref=source_ref, limit=limit, privacy_tier=self._privacy_tier
+                )
 
         if isinstance(source_input, Path):
             source_ref = str(source_input)

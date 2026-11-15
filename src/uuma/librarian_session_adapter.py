@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import json
 import re
+import sqlite3
 from dataclasses import dataclass
+from pathlib import Path
 
 from .librarian_adapter_base import (
     CandidateEvidence,
@@ -518,3 +520,198 @@ def build_candidate_record_from_session_card(
         evidence=evidence_list,
         entities=entities,
     )
+
+
+def parse_codex_sqlite_thread_data(
+    sqlite_path: Path | str,
+    limit: int | None = None,
+) -> list[SessionCardData]:
+    """Parse Codex thread_history_1.sqlite directly into coherent session card data."""
+    path = Path(sqlite_path)
+    if not path.is_file():
+        return []
+
+    uri = f"file:{path.resolve().as_posix()}?mode=ro"
+    cards: list[SessionCardData] = []
+
+    try:
+        conn = sqlite3.connect(uri, uri=True)
+    except sqlite3.Error:
+        conn = sqlite3.connect(str(path))
+
+    try:
+        cur = conn.cursor()
+        query = """
+        SELECT thread_id, count(turn_id) as turns, min(started_at), max(completed_at)
+        FROM thread_turns
+        GROUP BY thread_id
+        ORDER BY max(started_at) DESC
+        """
+        if limit is not None and limit > 0:
+            query += f" LIMIT {int(limit)}"
+
+        cur.execute(query)
+        thread_rows = cur.fetchall()
+
+        for tid, _, start_ts, end_ts in thread_rows:
+            cur.execute("""
+            SELECT item_type, item_json
+            FROM thread_items
+            WHERE thread_id = ? AND item_type IN (
+                'userMessage', 'agentMessage', 'commandExecution', 'mcpToolCall'
+            )
+            ORDER BY created_at_ms ASC
+            """, (tid,))
+
+            user_prompts: list[str] = []
+            assistant_texts: list[str] = []
+            tools_used: set[str] = set()
+            touched_files: set[str] = set()
+            first_raw_user_line = ""
+            last_raw_assistant_line = ""
+
+            for itype, ijson in cur.fetchall():
+                try:
+                    d = json.loads(ijson)
+                except json.JSONDecodeError:
+                    continue
+
+                if itype == "userMessage":
+                    c_list = d.get("content", [])
+                    txt = ""
+                    if isinstance(c_list, list):
+                        txt = "\n".join(
+                            x.get("text", "") for x in c_list if isinstance(x, dict) and "text" in x
+                        )
+                    elif isinstance(c_list, str):
+                        txt = c_list
+
+                    cleaned = clean_user_text(txt)
+                    if (
+                        cleaned
+                        and _is_genuine_codex_user_text(cleaned)
+                        and cleaned not in user_prompts
+                    ):
+                        user_prompts.append(cleaned)
+                        if not first_raw_user_line:
+                            lines = [l.strip() for l in cleaned.splitlines() if len(l.strip()) >= 5]
+                            first_raw_user_line = lines[0] if lines else cleaned[:80]
+
+                elif itype == "agentMessage":
+                    txt = d.get("text", "")
+                    if txt:
+                        assistant_texts.append(txt)
+                        lines = [
+                            l.strip() for l in txt.splitlines()
+                            if len(l.strip()) >= 8 and not l.strip().startswith(("#", "```"))
+                        ]
+                        if lines:
+                            last_raw_assistant_line = lines[-1]
+
+                elif itype in ("commandExecution", "mcpToolCall"):
+                    tname = d.get("command") or d.get("name") or itype
+                    tools_used.add(str(tname).split()[0])
+                    for fpath in extract_paths_from_text(ijson):
+                        touched_files.add(fpath)
+
+            if not user_prompts:
+                continue
+
+            first_prompt_lines = [l.strip() for l in user_prompts[0].splitlines() if l.strip()]
+            initial_goal = first_prompt_lines[0] if first_prompt_lines else "Codex Task"
+            if len(initial_goal) > 120:
+                initial_goal = initial_goal[:117] + "..."
+
+            resolution_snippet = "Completed."
+            if assistant_texts:
+                candidate_lines = [
+                    l.strip() for l in assistant_texts[-1].splitlines()
+                    if l.strip() and not l.strip().startswith("#")
+                ]
+                if candidate_lines:
+                    resolution_snippet = "\n".join(candidate_lines[:4])
+                    if len(resolution_snippet) > 400:
+                        resolution_snippet = resolution_snippet[:397] + "..."
+
+            all_paths = sorted(touched_files)
+            project = detect_project(all_paths, " ".join(user_prompts))
+            category, sub_cat = classify_session_category(user_prompts, assistant_texts)
+
+            title = f"[{project}] {sub_cat}: {initial_goal}"
+            summary = f"User: {initial_goal} -> Outcome: {resolution_snippet.splitlines()[0]}"
+            if len(summary) > 240:
+                summary = summary[:237] + "..."
+
+            prompts_md = "\n".join(f"{i+1}. {p}" for i, p in enumerate(user_prompts[:6]))
+            if len(user_prompts) > 6:
+                prompts_md += f"\n*(+ {len(user_prompts) - 6} additional turns)*"
+
+            files_md = (
+                "\n".join(f"- `{f}`" for f in all_paths[:8])
+                if all_paths
+                else "- *(None recorded)*"
+            )
+            tools_str = ", ".join(f"`{t}`" for t in sorted(tools_used)) if tools_used else "None"
+
+            first_time = str(start_ts or "")
+            last_time = str(end_ts or "")
+
+            full_content = (
+                f"### 用户诉求 (User Voice)\n"
+                f"- **核心目标**: {initial_goal}\n"
+                f"- **关键指令与历程**:\n{prompts_md}\n\n"
+                f"### 解决结果与产出 (Resolution & Outcomes)\n"
+                f"- **结论与方案**:\n{resolution_snippet}\n"
+                f"- **涉及项目**: {project}\n"
+                f"- **会话分类**: {sub_cat} ({category})\n"
+                f"- **关键路径/文件**:\n{files_md}\n"
+                f"- **调用工具**: {tools_str}\n\n"
+                f"### 会话元信息 (Session Info)\n"
+                f"- **会话标识**: `codex:thread:{tid}`\n"
+                f"- **时间范围**: {first_time or 'N/A'} ~ {last_time or 'N/A'}\n"
+                f"- **用户交互**: 共 {len(user_prompts)} 轮明确输入\n"
+            )
+
+            user_quote = first_raw_user_line or initial_goal
+            assistant_quote = last_raw_assistant_line or resolution_snippet.splitlines()[0]
+            raw_corpus = "\n".join(user_prompts + assistant_texts)
+
+            cards.append(SessionCardData(
+                session_id=str(tid),
+                source_id="codex-threads",
+                project=project,
+                category=category,
+                sub_category=sub_cat,
+                title=title,
+                summary=summary,
+                full_content=full_content,
+                initial_goal=initial_goal,
+                user_prompts=user_prompts,
+                resolution_snippet=resolution_snippet,
+                tools_used=sorted(tools_used),
+                touched_files=all_paths,
+                started_at=first_time,
+                ended_at=last_time,
+                user_quote=user_quote,
+                assistant_quote=assistant_quote,
+                raw_corpus=raw_corpus,
+            ))
+    finally:
+        conn.close()
+
+    return cards
+
+
+def extract_codex_sqlite_records(
+    sqlite_path: Path | str,
+    source_ref: str = "",
+    limit: int | None = None,
+    privacy_tier: PrivacyTier = "internal",
+) -> list[CandidateRecord]:
+    """Extract CandidateRecords directly from Codex thread_history_1.sqlite."""
+    ref = source_ref or str(sqlite_path)
+    cards = parse_codex_sqlite_thread_data(sqlite_path, limit=limit)
+    return [
+        build_candidate_record_from_session_card(c, source_ref=ref, privacy_tier=privacy_tier)
+        for c in cards
+    ]

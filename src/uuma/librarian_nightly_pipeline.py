@@ -47,6 +47,7 @@ def run_nightly_pipeline(
     coordinator.register_adapter(HoncPrivacyAdapter("honc-database"))
     coordinator.register_adapter(ConversationalSourceAdapter("antigravity-core", default_category="Experience"))
     coordinator.register_adapter(ConversationalSourceAdapter("codex-sessions", default_category="Experience"))
+    coordinator.register_adapter(ConversationalSourceAdapter("codex-threads", default_category="Experience"))
 
     extracted_counts: dict[str, int] = {}
     config = sources_config or {}
@@ -120,6 +121,18 @@ def run_nightly_pipeline(
                 logger.warning("Failed to extract %s: %s", f.name, e)
         extracted_counts["codex-sessions"] = codex_count
 
+    # 5.1 Codex thread history database (if configured)
+    codex_db = config.get("codex_thread_history_db")
+    if codex_db and Path(codex_db).exists():
+        logger.info("Ingesting Codex thread history from %s...", codex_db)
+        try:
+            limit = int(config.get("max_codex_threads", 100))
+            recs = coordinator.run_adapter("codex-threads", Path(codex_db), limit=limit)
+            extracted_counts["codex-threads"] = len(recs)
+        except (OSError, ValueError, sqlite3.Error, json.JSONDecodeError) as e:
+            logger.error("Failed to ingest Codex thread history: %s", e)
+            extracted_counts["codex-threads"] = 0
+
     # 6. Honc entries (if configured)
     honc_file = config.get("honc_file")
     if honc_file and Path(honc_file).exists():
@@ -176,7 +189,7 @@ def main() -> None:
 
     config = {}
     if args.config and args.config.exists():
-        config = json.loads(args.config.read_text(encoding="utf-8"))
+        config = json.loads(args.config.read_text(encoding="utf-8-sig"))
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     summary = run_nightly_pipeline(args.db, args.output_dir, sources_config=config)

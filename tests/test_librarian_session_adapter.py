@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import sqlite3
+from pathlib import Path
 
 from uuma.librarian_conversational_adapter import ConversationalSourceAdapter
 from uuma.librarian_session_adapter import (
@@ -10,8 +12,10 @@ from uuma.librarian_session_adapter import (
     classify_session_category,
     clean_user_text,
     detect_project,
+    extract_codex_sqlite_records,
     parse_antigravity_session_data,
     parse_codex_session_data,
+    parse_codex_sqlite_thread_data,
 )
 
 
@@ -187,3 +191,80 @@ def test_conversational_source_adapter_modes() -> None:
     records_episode = adapter_episode.extract(transcript, source_ref="brain/agy-01/logs/transcript.jsonl")
     assert len(records_episode) >= 1
     assert records_episode[0].record_id.startswith("rec_antigravity-core_")
+
+
+def test_parse_codex_sqlite_thread_data(tmp_path: Path) -> None:
+    db_file = tmp_path / "thread_history_test.sqlite"
+    conn = sqlite3.connect(str(db_file))
+    cur = conn.cursor()
+    cur.executescript("""
+    CREATE TABLE thread_turns (
+        thread_id TEXT,
+        turn_id TEXT PRIMARY KEY,
+        rollout_ordinal INTEGER,
+        status TEXT,
+        error_json TEXT,
+        started_at TEXT,
+        completed_at TEXT,
+        duration_ms INTEGER,
+        first_user_item_id TEXT,
+        final_agent_item_id TEXT,
+        rollout_byte_offset INTEGER,
+        rollout_end_ordinal INTEGER,
+        rollout_end_byte_offset INTEGER,
+        root_turn_id TEXT
+    );
+    CREATE TABLE thread_items (
+        thread_id TEXT,
+        turn_id TEXT,
+        item_id TEXT PRIMARY KEY,
+        rollout_ordinal INTEGER,
+        created_at_ms INTEGER,
+        item_json TEXT,
+        item_type TEXT,
+        updated_at_ordinal INTEGER,
+        started_at_ms INTEGER,
+        completed_at_ms INTEGER
+    );
+    """)
+
+    # Thread 1: UuMA fix thread
+    cur.execute("""
+    INSERT INTO thread_turns (thread_id, turn_id, started_at, completed_at, first_user_item_id, final_agent_item_id)
+    VALUES ('th-01', 'turn-01', '2026-11-15T10:00:00Z', '2026-11-15T10:05:00Z', 'item-u1', 'item-a1')
+    """)
+    cur.execute("""
+    INSERT INTO thread_items (thread_id, turn_id, item_id, item_type, created_at_ms, item_json)
+    VALUES ('th-01', 'turn-01', 'item-u1', 'userMessage', 1000,
+            '{"type":"userMessage","content":[{"type":"text","text":"Fix server disk full in UuMA"}]}')
+    """)
+    cur.execute("""
+    INSERT INTO thread_items (thread_id, turn_id, item_id, item_type, created_at_ms, item_json)
+    VALUES ('th-01', 'turn-01', 'item-a1', 'agentMessage', 2000,
+            '{"type":"agentMessage","text":"Resolved: Freed 143GB using bind mounts."}')
+    """)
+    conn.commit()
+    conn.close()
+
+    cards = parse_codex_sqlite_thread_data(db_file)
+    assert len(cards) == 1
+    assert cards[0].session_id == "th-01"
+    assert cards[0].project == "UuMA"
+    assert cards[0].category == "Experience"
+    assert "Fix server disk full" in cards[0].initial_goal
+    assert "Freed 143GB" in cards[0].resolution_snippet
+
+    # Test CandidateRecord extraction
+    records = extract_codex_sqlite_records(db_file)
+    assert len(records) == 1
+    rec = records[0]
+    assert rec.record_id == "session:codex-threads:th-01"
+    assert rec.project == "UuMA"
+    assert len(rec.evidence) >= 1
+
+    # Test via ConversationalSourceAdapter
+    adapter = ConversationalSourceAdapter("codex-threads")
+    records_via_adapter = adapter.extract(db_file)
+    assert len(records_via_adapter) == 1
+    assert records_via_adapter[0].record_id == "session:codex-threads:th-01"
+

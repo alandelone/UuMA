@@ -1,4 +1,4 @@
-"""Tests for Librarian Source Registry (63 registered data sources)."""
+"""Tests for Librarian Source Registry (64 registered data sources)."""
 
 import pytest
 
@@ -13,8 +13,8 @@ from uuma.librarian_source_registry import (
 
 
 def test_registered_sources_count() -> None:
-    assert count_sources() == 63
-    assert len(REGISTERED_SOURCES) == TOTAL_SOURCES_COUNT == 63
+    assert count_sources() == 64
+    assert len(REGISTERED_SOURCES) == TOTAL_SOURCES_COUNT == 64
 
 
 def test_registered_sources_device_split() -> None:
@@ -22,8 +22,8 @@ def test_registered_sources_device_split() -> None:
     workstation_sources = list_sources(device="workstation")
 
     assert len(server_sources) == 44
-    assert len(workstation_sources) == 19
-    assert len(server_sources) + len(workstation_sources) == 63
+    assert len(workstation_sources) == 20
+    assert len(server_sources) + len(workstation_sources) == 64
 
 
 def test_registered_sources_field_integrity() -> None:
