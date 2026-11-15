@@ -111,18 +111,25 @@ def _publish_objects(entries: list[dict[str, Any]], intake: Path, objects: Path,
         if not staged:
             _check_io_pressure()
         temporary = objects / (".pending-" + uuid.uuid4().hex)
-        copied = 0
-        started = time.monotonic()
-        with original.open("rb") as src, temporary.open("xb") as dst:
-            for chunk in iter(lambda: src.read(1024 * 1024), b""):
-                dst.write(chunk)
-                copied += len(chunk)
-                delay = copied / PUBLISH_BYTES_PER_SECOND - (time.monotonic() - started)
-                if delay > 0:
-                    time.sleep(delay)
-            dst.flush()
-            if not sys.platform.startswith("linux"):
-                os.fsync(dst.fileno())
+        linked = False
+        try:
+            os.link(original, temporary)
+            linked = True
+        except OSError:
+            pass
+        if not linked:
+            copied = 0
+            started = time.monotonic()
+            with original.open("rb") as src, temporary.open("xb") as dst:
+                for chunk in iter(lambda: src.read(1024 * 1024), b""):
+                    dst.write(chunk)
+                    copied += len(chunk)
+                    delay = copied / PUBLISH_BYTES_PER_SECOND - (time.monotonic() - started)
+                    if delay > 0:
+                        time.sleep(delay)
+                dst.flush()
+                if not sys.platform.startswith("linux"):
+                    os.fsync(dst.fileno())
         staged.append((temporary, final, size, digest))
         staged_digests.add(digest)
         staged_bytes += size

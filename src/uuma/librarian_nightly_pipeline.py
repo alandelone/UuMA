@@ -93,7 +93,13 @@ def run_nightly_pipeline(
     if agy_dir and Path(agy_dir).exists():
         logger.info("Scanning Antigravity transcripts in %s...", agy_dir)
         agy_count = 0
-        for f in Path(agy_dir).rglob("transcript.jsonl"):
+        limit = int(config.get("max_antigravity_sessions", 50))
+        transcript_files = sorted(
+            Path(agy_dir).rglob("transcript.jsonl"),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )[:limit]
+        for f in transcript_files:
             try:
                 recs = coordinator.run_adapter("antigravity-core", f, project="antigravity")
                 agy_count += len(recs)

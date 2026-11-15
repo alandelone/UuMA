@@ -26,6 +26,11 @@ from .librarian_adapter_base import (
     MemoryCategory,
     PrivacyTier,
 )
+from .librarian_session_adapter import (
+    build_candidate_record_from_session_card,
+    parse_antigravity_session_data,
+    parse_codex_session_data,
+)
 
 
 @dataclass
@@ -266,11 +271,13 @@ class ConversationalSourceAdapter(LibrarianDeterministicAdapter):
         default_category: MemoryCategory = "Experience",
         privacy_tier: PrivacyTier = "internal",
         extractor_fn: Callable[[ConversationEpisode], list[dict[str, Any]]] | None = None,
+        mode: str = "session",
     ) -> None:
         self._source_id = source_id
         self._category = default_category
         self._privacy_tier = privacy_tier
-        self._extractor_fn = extractor_fn or self._default_pattern_extractor
+        self._extractor_fn = extractor_fn
+        self._mode = mode
 
     @property
     def source_id(self) -> str:
@@ -297,17 +304,40 @@ class ConversationalSourceAdapter(LibrarianDeterministicAdapter):
             content = str(source_input)
             source_ref = kwargs.get("source_ref", f"{self._source_id}:stream")
 
-        # 1. Segment into episodes based on source format
+        # 1. Whole-session card extraction mode (preferred for catalog grounding)
+        if self._mode == "session" and self._extractor_fn is None:
+            # Determine session_id from source_ref
+            ref_path = Path(source_ref)
+            session_id = ref_path.stem
+            if "transcript" in session_id:
+                # E.g. brain/<session-uuid>/.system_generated/logs/transcript.jsonl
+                parents = list(ref_path.parents)
+                if len(parents) >= 3:
+                    session_id = parents[2].name
+            card = None
+            if "codex" in self._source_id:
+                card = parse_codex_session_data(content, session_id=session_id)
+            else:
+                card = parse_antigravity_session_data(content, session_id=session_id)
+
+            if card is not None:
+                rec = build_candidate_record_from_session_card(
+                    card, source_ref=source_ref, privacy_tier=self._privacy_tier
+                )
+                return [rec]
+
+        # 2. Granular episode segmentation mode (legacy/fallback)
         if "codex" in self._source_id:
             episodes = segment_codex_rollout(content, source_ref=source_ref)
         else:
             episodes = segment_antigravity_transcript(content, source_ref=source_ref)
 
         results: list[CandidateRecord] = []
+        extractor = self._extractor_fn or self._default_pattern_extractor
 
-        # 2. Extract and verify candidate records for each episode
+        # 3. Extract and verify candidate records for each episode
         for ep in episodes:
-            raw_claims = self._extractor_fn(ep)
+            raw_claims = extractor(ep)
             for idx, item in enumerate(raw_claims):
                 exact_quote = item.get("exact_quote", "").strip()
                 locator_type = item.get("locator_type", "jsonl_line")
@@ -319,7 +349,7 @@ class ConversationalSourceAdapter(LibrarianDeterministicAdapter):
                     exact_quote=exact_quote,
                 )
 
-                # 3. Anti-Hallucination Gate: MUST verify verbatim against raw episode text
+                # Anti-Hallucination Gate: MUST verify verbatim against raw episode text
                 if not verify_evidence_against_text(evidence, ep.raw_text):
                     continue  # Reject hallucinated or unmatched quote!
 
