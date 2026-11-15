@@ -266,6 +266,23 @@ def parse_antigravity_session_data(
     )
 
 
+def _is_genuine_codex_user_text(text: str) -> bool:
+    """Filter out Codex harness preludes, instructions, annotations, and UI state."""
+    t = text.strip()
+    if not t or len(t) < 3:
+        return False
+    if t.startswith("# AGENTS.md") or "<INSTRUCTIONS>" in t or "<!-- CODEGRAPH" in t:
+        return False
+    if t.startswith("<environment_context>") or "<external_codex_apps" in t:
+        return False
+    disallowed_prefixes = (
+        "## Referenced ChatGPT conversation",
+        "# Response annotations:",
+        "# Applications mentioned by the user:",
+    )
+    return not t.startswith(disallowed_prefixes)
+
+
 def parse_codex_session_data(
     content: str,
     session_id: str = "unknown",
@@ -306,7 +323,7 @@ def parse_codex_session_data(
 
         elif etype == "user_msg":
             text = payload.get("text", "").strip()
-            if text and text not in user_requests:
+            if text and _is_genuine_codex_user_text(text) and text not in user_requests:
                 user_requests.append(text)
                 if not first_raw_user_line:
                     first_raw_user_line = text.splitlines()[0] if text.splitlines() else text[:80]
@@ -335,7 +352,7 @@ def parse_codex_session_data(
                 elif isinstance(c_items, str):
                     msg_text = c_items.strip()
 
-                if role == "user" and msg_text and msg_text not in user_requests:
+                if role == "user" and msg_text and _is_genuine_codex_user_text(msg_text) and msg_text not in user_requests:
                     user_requests.append(msg_text)
                     if not first_raw_user_line:
                         first_raw_user_line = (
