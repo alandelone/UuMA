@@ -35,6 +35,14 @@ classes. Name tests `test_<behavior>`. Knowledge-contract changes require focuse
 permission, event-chain, patch, and reversal tests. With no commit history yet, use concise
 Conventional Commit subjects. Pull requests state scope, tests, schema impact, and evidence.
 
+## Git delivery
+
+Before handing off an implementation, stage every in-scope source, test,
+documentation, and configuration change with `git add`, review the staged diff,
+and commit it. Confirm there are no untracked or uncommitted in-scope files and
+report the commit SHA. Use selective staging for mixed changes. Preserve unrelated
+work and keep secrets, live data, private receipts, and generated artifacts out of Git.
+
 ## Scholar research content language
 
 Use English for authored Scholar research content and project artifacts, including Field, Topic,
