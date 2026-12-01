@@ -6,16 +6,25 @@ import asyncio
 import logging
 import os
 from contextlib import asynccontextmanager, suppress
+from hmac import compare_digest
+from pathlib import Path
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
 
+from .control_client import credential
 from .live_work import LiveWorkLoop
 from .service import ControlPlane, ControlPlaneError
 from .yonc_assignments import YoncAssignmentClient
 
 logger = logging.getLogger(__name__)
+VOICE_IDENTITY = "livechat-yonc"
+VOICE_PATHS = {
+    "/control/live-work/scope",
+    "/control/live-work/plan",
+    "/control/live-work/assignments/{assignment_id}/dispatch",
+}
 
 
 class FocusRequest(BaseModel):
@@ -64,6 +73,26 @@ class PlanRequest(BaseModel):
 
 
 def live_work_router(control: ControlPlane, control_auth) -> APIRouter:
+    def live_work_auth(
+        request: Request,
+        authorization: Annotated[str | None, Header()] = None,
+        x_uuma_identity: Annotated[str | None, Header()] = None,
+    ) -> str:
+        if x_uuma_identity != VOICE_IDENTITY:
+            return control_auth(authorization, x_uuma_identity)
+        path = request.scope["route"].path
+        if request.method != "POST" or path not in VOICE_PATHS:
+            raise HTTPException(status_code=403, detail="Livechat identity cannot use this route.")
+        token_file = os.environ.get("UUMA_LIVECHAT_TOKEN_FILE")
+        try:
+            expected = Path(token_file).read_bytes().strip() if token_file else b""
+        except OSError:
+            expected = b""
+        scheme, _, token = (authorization or "").partition(" ")
+        if not expected or scheme != "Bearer" or not compare_digest(expected, token.strip().encode()):
+            raise HTTPException(status_code=403, detail="Invalid Livechat credential.")
+        return VOICE_IDENTITY
+
     def loop() -> LiveWorkLoop:
         try:
             graph = YoncAssignmentClient.from_env()
@@ -98,7 +127,7 @@ def live_work_router(control: ControlPlane, control_auth) -> APIRouter:
                 await task
 
     router = APIRouter(
-        prefix="/control/live-work", dependencies=[Depends(control_auth)], lifespan=lifespan,
+        prefix="/control/live-work", dependencies=[Depends(live_work_auth)], lifespan=lifespan,
     )
 
     @router.get("")
@@ -150,9 +179,10 @@ def live_work_router(control: ControlPlane, control_auth) -> APIRouter:
     @router.post("/assignments/{assignment_id}/dispatch")
     def dispatch(
         assignment_id: str,
-        identity: str = Depends(control_auth),
+        identity: str = Depends(live_work_auth),
         authorization: str = Header(),
     ):
-        return loop().dispatch(assignment_id, auth=(identity, authorization[7:].strip()))
+        auth = credential() if identity == VOICE_IDENTITY else (identity, authorization[7:].strip())
+        return loop().dispatch(assignment_id, auth=auth)
 
     return router

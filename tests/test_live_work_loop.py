@@ -143,6 +143,19 @@ def test_voice_dispatch_yields_to_daily_and_result_can_be_reviewed_after_reconne
         headers = {
             "Authorization": f"Bearer {tokens['orchestrator']}", "X-Uuma-Identity": "orchestrator",
         }
+        voice_token = tmp_path / "livechat.token"
+        voice_token.write_text("scoped-voice-test")
+        orchestrator_token = tmp_path / "orchestrator.token"
+        orchestrator_token.write_text(tokens["orchestrator"])
+        monkeypatch.setenv("UUMA_LIVECHAT_TOKEN_FILE", str(voice_token))
+        monkeypatch.setenv("UUMA_AGENT_ID", "orchestrator")
+        monkeypatch.setenv("UUMA_IDENTITY_TOKEN_FILE", str(orchestrator_token))
+        voice = {"Authorization": "Bearer scoped-voice-test", "X-Uuma-Identity": "livechat-yonc"}
+        assert api.get("/control/live-work", headers=voice).status_code == 403
+        assert api.get("/control/runs", headers=voice).status_code == 403
+        assert api.post("/control/live-work/plan", headers={
+            **voice, "Authorization": "Bearer invalid",
+        }, json={}).status_code == 403
         assert api.get("/control/live-work").status_code == 401
         view = api.get("/control/live-work", headers=headers).json()
         start = api.post("/control/live-work/focus", headers=headers, json={
@@ -150,7 +163,7 @@ def test_voice_dispatch_yields_to_daily_and_result_can_be_reviewed_after_reconne
         })
         assert start.is_success, start.text
         dispatch = f"/control/live-work/assignments/{assignment['id']}/dispatch"
-        response = api.post(dispatch, headers=headers)
+        response = api.post(dispatch, headers=voice)
         assert response.is_success, response.text
         run_id = response.json()["run_id"]
         assert api.post(dispatch, headers=headers).json()["run_id"] == run_id
@@ -209,12 +222,12 @@ def test_voice_dispatch_yields_to_daily_and_result_can_be_reviewed_after_reconne
         assert graph.get(f"/api/v2/nodes/{line_a}").json()["status"] == "DONE"
 
         unclear = add_action("Check serial numbers", parent_id=project_b, description="")
-        draft_plan = api.post("/control/live-work/plan", headers=headers, json={
+        draft_plan = api.post("/control/live-work/plan", headers=voice, json={
             "node_id": unclear, "expected_graph_version": graph_version(),
             "decision": "Identify the selected devices first.", "steps": ["List the devices"],
         })
         assert draft_plan.is_success, draft_plan.text
-        response = api.post("/control/live-work/scope", headers=headers, json={
+        response = api.post("/control/live-work/scope", headers=voice, json={
             "node_id": unclear, "expected_graph_version": graph_version(),
             "description": "Check the serial numbers of the three selected devices.",
             "start_cue": "Pick up the first label", "done_when": "All three are recorded",
