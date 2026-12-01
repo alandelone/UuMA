@@ -201,3 +201,48 @@ def test_idle_research_keeps_active_knowledge_topic_without_running_fleet_status
     workspace = registry.get_fleet_workspaces()[0]
     assert workspace.status == "IDLE"
     assert workspace.items[0].status == "ACTIVE"
+
+
+def test_get_item_resolves_nested_topic_orbits_and_bridges(history_db, tmp_path, monkeypatch):
+    marker = history_db.with_name("owner.json")
+    marker.write_text(json.dumps({
+        "agent": "wisdom-oldman", "owner_node": "alandelone-server-001",
+        "server_database": "/owned/wisdom.db",
+    }), encoding="utf-8")
+    monkeypatch.setattr(WisdomAdapter, "_resolve_wisdom_db", lambda *args: history_db)
+    monkeypatch.setattr(
+        RemoteWisdomReader,
+        "read",
+        lambda self: {
+            "topics": [
+                {"topic_id": "topic_old", "title": "Past research", "status": "ARCHIVED", "ver_cnt": 1, "links_cnt": 0}
+            ],
+            "orbits": [
+                {"orbit_id": "orbit_1", "topic_id": "topic_old", "status": "STOPPED", "question_text": "Nested Q1", "pipeline_items": []},
+            ],
+            "last_event_at": "2026-10-20T10:00:00Z",
+            "runtime": {
+                "checked_at": "2026-11-17T00:00:00Z",
+                "kag_status": "READY",
+                "chatgpt_bridge": {"status": "READY", "worker_healthy": True},
+                "xhs_bridge": {"status": "READY", "connected": True, "paired": True},
+                "failed_alerts": [],
+            },
+        },
+    )
+    adapter = WisdomAdapter(tmp_path)
+    adapter.remote_reader = RemoteWisdomReader(marker)
+    # Orbit 1 is attached to topic_old, so it's not in list_items
+    items = adapter.list_items()
+    assert not any(it.item_id == "wisdom_orbit_orbit_1" for it in items)
+    # But get_item can resolve it cleanly
+    orbit_item = adapter.get_item("wisdom_orbit_orbit_1")
+    assert orbit_item is not None
+    assert orbit_item.kind == "knowledge_orbit"
+    assert orbit_item.item_id == "wisdom_orbit_orbit_1"
+    assert orbit_item.payload["parent_topic_id"] == "wisdom_topic_topic_old"
+    # Runtime item exposes bridge status
+    runtime_item = adapter.get_item("wisdom_runtime_health")
+    assert runtime_item is not None
+    assert "XHS 桥接: 正常连接" in runtime_item.summary
+    assert "ChatGPT 桥接: 正常" in runtime_item.summary

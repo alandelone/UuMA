@@ -439,10 +439,16 @@ class BridgeRunner:
                     self.store.account_state(account["alias"], "BROWSER_UNAVAILABLE")
         for req in self.store.recent():
             if req["status"] == "CANCELLED" and req["id"] not in self.cancelled:
-                self.browser.stop(req["id"])
+                try:
+                    self.browser.stop(req["id"])
+                except Exception:
+                    LOGGER.debug("Ignoring stop error on cancelled request %s", req["id"], exc_info=True)
                 self.cancelled.add(req["id"])
             if req["status"] in ACTIVE and not accounts[req["account"]]["enabled"]:
-                self.browser.stop(req["id"])
+                try:
+                    self.browser.stop(req["id"])
+                except Exception:
+                    pass
                 self.store.transition(req["id"], "PAUSED", expected=ACTIVE,
                                       error="ACCOUNT_DISABLED")
         req = self.store.claim()

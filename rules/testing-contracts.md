@@ -1,5 +1,47 @@
 # Testing and Recovery Contract
 
+2026-11-28 Reading publication checkpoint: retain the idle-stop attempt that restored
+the predecessor after its foreground interpreter parent exited during identity checking.
+Treat that exact-generation NoSuchProcess race as an already completed wrapper exit;
+retain every process identity, lease, child and socket check. During the indexing window,
+empty queues alone are insufficient. Admission additionally requires the exact process
+to remain suspended while a read-only, no-locals stack inspection proves all three Python
+threads are at their known scheduler waits in the selected worker source. Active indexing,
+extra/missing/unknown threads, wrong sources, wrong process identities and incomplete
+stacks must refuse admission. Nine guard cases passed. This replaces a time-of-day
+heuristic with a stronger observed checkpoint; it does not permit interrupting indexing
+or active Reading work. Evidence: .uuma-local/sqlite-busy-20261127.
+
+2026-11-27 Reading claim lock repair: retain the blocked-independent-writer regression,
+the first candidate's 109-pass/1-fail result, and the identical failure on the selected
+Reading predecessor. The unchanged production deep prerequisite rejects missing upstream
+work with "Research profile or initial understanding of this exact source is required
+before deep reading"; the development fixture expects a different, capitalized initial-only
+message. Leave that original fixture and the production prerequisite unchanged. In the
+pinned-runtime suite, explicitly deselect only that message-mismatched fixture and run
+the private replacement that asserts the exact pinned message, unchanged database
+fingerprint, zero deep requests and zero Skeleton jobs. Keep every source, consent,
+pause, lease, deadline and receipt assertion. Evidence: .uuma-local/sqlite-busy-20261127.
+Resume verification at the unchanged pending-review gate; this is execution context,
+not scientific approval or permission to admit deep work without its actual prerequisite.
+
+2026-11-27 localized reference review: preserve the initial53-pass/6-fail run and
+the independent baseline failure against the selected acquisition-independent-admission
+release. The old parser-review fixture expected an immediate QUICK_READ, but the
+current production contract queues BUILD_PROFILE first. Its strengthened fixture now
+requires zero premature QUICK_READ jobs and exactly one BUILD_PROFILE pinned to the
+same file and successful parse, retaining every original source/history/idempotency
+assertion. New reference-worker fixtures explicitly supply the setup parser's night
+window; the new role is added to the actual presence contract. No source or quality
+assertion is waived. Evidence: .uuma-local/local-reference-recovery-20261127.
+
+The next localized-reference run retained57passes/2failures. Both exposed native
+Poppler PNG output under long Windows artifact paths. Fix the product renderer
+with a short owned temporary PDF alias, verify its original SHA256, consume PNG
+stdout, and retain canonical evidence paths and all source/quality assertions.
+Do not shorten only the fixture paths or skip actual rendering. Retain the failed
+native command evidence and restart verification at the current pending-review gate.
+
 2026-11-02 compact synthesis first integration: preserve the 48-pass/4-fail
 result. Four existing whole-paper worker fixtures recognize only the original
 task names and were created without a synthesis-protocol input; changing the

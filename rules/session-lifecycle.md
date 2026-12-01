@@ -24,6 +24,14 @@ commands executed outside it. A crash leaves an unfinished session for `resume`;
 the Agent's reasoning or next steps. There is no claim of a globally installed desktop stop hook.
 Use `check` before workflow publication/completion steps; bypassing this CLI bypasses its gate.
 
+For a bounded Python-managed operation, `Session(root, defer_progress=True)` may group
+the derived Markdown projection work. Every event still commits immediately; snapshots,
+handoff validation and close rejection remain synchronous and unchanged. The owner must
+call `flush_progress()` before reporting completion. A failed flush retains the complete
+journal and can be retried; it does not authorize bypassing a failed handoff or source check.
+The generated `active-session/.progress.md.*.tmp` projection files are excluded from source
+snapshots just like `progress.md`; other temporary source files remain observed.
+
 Lifecycle checks read the latest journal event; progress iterates events individually. Keep the
 full append-only history and the complete handoff snapshot/digest checks. Do not load all historical
 handoff bodies merely to check whether a session is open, especially during low-memory execution.

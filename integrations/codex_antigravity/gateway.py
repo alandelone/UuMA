@@ -25,6 +25,7 @@ SETTINGS = json.loads((STATE / "settings.json").read_text(encoding="utf-8"))
 AUTH = Path.home() / ".codex/auth.json"
 OFFICIAL = "https://chatgpt.com/backend-api/codex"
 PREFIX = "antigravity/"
+MAX_REQUEST_BYTES = 32 * 1024 * 1024
 STATS = {"requests": 0, "antigravity_requests": 0, "active": 0, "last_route": None, "last": None}
 HOP_HEADERS = {
     "host",
@@ -148,6 +149,7 @@ async def health():
         "port": SETTINGS["port"],
         "pid": os.getpid(),
         "models": list(SETTINGS["models"]),
+        "max_request_bytes": MAX_REQUEST_BYTES,
         **STATS,
     }
 
@@ -644,9 +646,13 @@ async def antigravity_stream(request: Request, body: dict, payload: dict, mappin
 @app.api_route("/v1/{path:path}", methods=["GET", "POST", "DELETE"])
 async def route(path: str, request: Request):
     auth_mode = authenticate(request)
-    raw = await request.body()
-    if len(raw) > 8 * 1024 * 1024:
-        raise HTTPException(413, "Request exceeds bridge limit")
+    buffer = bytearray()
+    async for chunk in request.stream():
+        if len(buffer) + len(chunk) > MAX_REQUEST_BYTES:
+            raise HTTPException(413, f"Request exceeds bridge limit ({MAX_REQUEST_BYTES} bytes)")
+        buffer.extend(chunk)
+    raw = bytes(buffer)
+    del buffer
     STATS["requests"] += 1
     request_model = None
     if raw:
@@ -659,6 +665,7 @@ async def route(path: str, request: Request):
         "path": path,
         "method": request.method,
         "model": request_model,
+        "request_bytes": len(raw),
     }
     STATS["last_route"] = route_record
     with (STATE / "routing.jsonl").open("a", encoding="utf-8") as log:

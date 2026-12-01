@@ -78,3 +78,11 @@ sources. A Git commit does not deploy them. Publish manually only within the use
 requested scope. Never recreate migrated workstation databases or receivers.
 Forge Z:/Hardware-Lab-Workspace and server /mnt/nas/Hardware-Lab-Workspace are the
 same live workspace: coordinate a single writer before editing or using Git there.
+
+## Scholar pipeline execution
+
+Follow [the automatic pipeline rule](rules/scholar-pipeline-execution.md). Within
+the authorized pipeline, tasks with no prerequisites or satisfied prerequisites
+run and chain automatically. Paper-admission limits must not pause existing-paper
+processing. Record real blockers, resume automatically when recoverable blockers
+clear, and prevent long tasks from starving prerequisite-producing stages.

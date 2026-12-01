@@ -152,6 +152,127 @@ class NativeHost:
                     max_orders=max_orders,
                     task_id=task_id,
                 )
+            elif action == "get_enrichment_candidates":
+                import sys
+                import sqlite3
+                from pathlib import Path
+                labbot_dir = Path(r"C:\Users\Alandelone\CodeSpace_Local\labbot-commerce")
+                bridge_dir = str(labbot_dir / "bridge")
+                if bridge_dir not in sys.path:
+                    sys.path.insert(0, bridge_dir)
+                import inventory_persistence as inv
+
+                inv_file = labbot_dir / "lab_inventory_components.json"
+                existing_inv = inv.load_inventory(inv_file)
+                enriched_keys = set()
+                for e in existing_inv:
+                    proc = e.get("procurement", {})
+                    k = inv.build_procurement_key(
+                        proc.get("platform", ""),
+                        proc.get("order_id", ""),
+                        proc.get("platform_order_line_id"),
+                        e.get("part_name", ""),
+                        e.get("purchased_variant", "")
+                    )
+                    enriched_keys.add(k)
+
+                category_filter = payload.get("category", "electronics")
+                platform_filter = payload.get("platform", "")
+                limit = int(payload.get("limit", 200))
+
+                conn = sqlite3.connect(self.commerce_store.database_path)
+                conn.row_factory = sqlite3.Row
+                cur = conn.cursor()
+
+                query = "SELECT line_id, platform, order_id, product_name, variant_name, unit_price, quantity, category, item_url, shop_name, order_time FROM commerce_order_lines WHERE item_url != ''"
+                params = []
+                if category_filter and category_filter != "all":
+                    query += " AND category = ?"
+                    params.append(category_filter)
+                if platform_filter and platform_filter != "all":
+                    query += " AND platform = ?"
+                    params.append(platform_filter)
+                query += " ORDER BY rowid DESC LIMIT ?"
+                params.append(limit)
+
+                cur.execute(query, params)
+                rows = [dict(r) for r in cur.fetchall()]
+
+                pending = []
+                for r in rows:
+                    k = inv.build_procurement_key(
+                        r["platform"], r["order_id"], r["line_id"],
+                        r["product_name"], r["variant_name"]
+                    )
+                    if k not in enriched_keys:
+                        pending.append(r)
+
+                result = {
+                    "total_pending": len(pending),
+                    "enriched_count": len(existing_inv),
+                    "items": pending
+                }
+            elif action == "enrich_single_item":
+                import sys
+                import base64
+                from pathlib import Path
+                labbot_dir = Path(r"C:\Users\Alandelone\CodeSpace_Local\labbot-commerce")
+                bridge_dir = str(labbot_dir / "bridge")
+                if bridge_dir not in sys.path:
+                    sys.path.insert(0, bridge_dir)
+                import inventory_persistence as inv
+                import product_assets as assets
+
+                item = payload.get("item", {})
+                detail = payload.get("detail", {})
+
+                root = labbot_dir / ".tmp-assets"
+                root.mkdir(parents=True, exist_ok=True)
+                variant = item.get("variant_name") or detail.get("selected_variant") or ""
+
+                manifest_path = assets.archive(detail, root, variant)
+                manifest_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+                for img_entry in manifest_data.get("images", []):
+                    if img_entry.get("file") and (manifest_path.parent / img_entry["file"]).is_file():
+                        try:
+                            img_bytes = (manifest_path.parent / img_entry["file"]).read_bytes()
+                            img_analysis = assets.analyze_image(img_bytes, img_entry["mime"], variant, source_type=detail.get("source_type", ""))
+                            img_entry["analysis"] = img_analysis
+                            img_entry["keep_as_engineering_diagram"] = bool(img_analysis.get("is_engineering_diagram"))
+                            img_entry["state"] = "complete"
+                        except Exception as ocr_err:
+                            img_entry["state"] = "analysis_failed"
+                            img_entry["error"] = str(ocr_err)
+
+                assets.write_json(manifest_path, manifest_data)
+
+                order_info = {
+                    "platform": item.get("platform") or detail.get("platform"),
+                    "order_id": item.get("order_id"),
+                    "order_time": item.get("order_time"),
+                    "shop_name": item.get("shop_name") or detail.get("shop")
+                }
+                inv_record = inv.build_inventory_record(order_info, item, detail, manifest_data)
+
+                inv_file = labbot_dir / "lab_inventory_components.json"
+                md_file = labbot_dir / "all_platforms_orders_combined.md"
+                xlsx_file = labbot_dir / "commerce_tri_platform_orders.xlsx"
+                pers_res = inv.execute_dual_track_persistence(md_file, xlsx_file, inv_file, [inv_record])
+
+                assets.purge_raw_images(manifest_path, keep_thumbnail=True, preserve_engineering_diagrams=True)
+
+                thumb_data_url = ""
+                thumb_file = manifest_path.parent / manifest_data.get("thumbnail_file", "thumb.webp")
+                if thumb_file.is_file():
+                    thumb_data_url = "data:image/webp;base64," + base64.b64encode(thumb_file.read_bytes()).decode("ascii")
+
+                result = {
+                    "success": True,
+                    "record": inv_record,
+                    "thumbnail_url": thumb_data_url,
+                    "persistence": pers_res
+                }
             else:
                 return {
                     "protocol_version": PROTOCOL_VERSION,

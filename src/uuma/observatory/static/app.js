@@ -323,6 +323,38 @@
         if (found) return found;
       }
     }
+    // Nested orbit fallback for wisdom topics
+    if (itemId && itemId.startsWith('wisdom_orbit_')) {
+      const targetOrbitId = itemId.replace(/^wisdom_orbit_/, '');
+      const wisdomWs = state.agents.find(a => a.agent_id === 'wisdom-oldman');
+      if (wisdomWs && wisdomWs.items) {
+        for (const it of wisdomWs.items) {
+          const p = it.payload || {};
+          const candidates = [...(p.investigations || [])];
+          if (p.orbit_info) candidates.push(p.orbit_info);
+          const orb = candidates.find(o => o && o.orbit_id === targetOrbitId);
+          if (orb) {
+            return {
+              agent_id: 'wisdom-oldman',
+              item_id: itemId,
+              title: '调查轨道: ' + (orb.question_text || targetOrbitId),
+              kind: 'knowledge_orbit',
+              status: orb.status || 'UNKNOWN',
+              updated_at: orb.updated_at,
+              summary: orb.stop_reason || it.summary,
+              source_ref: it.source_ref,
+              payload: {
+                orbit_info: orb,
+                title: orb.question_text || targetOrbitId,
+                runtime: p.runtime,
+                parent_topic_id: it.item_id,
+                parent_topic_title: it.title,
+              },
+            };
+          }
+        }
+      }
+    }
     return null;
   }
 
@@ -397,6 +429,11 @@
         state.sources = data.sources || {};
         updateMetrics(data);
         renderWorkspaces();
+        if (state.selectedAgentId === 'scholar' || state.selectedItemId === 'scholar_catalog_pipeline') {
+          const catalog = findItemLocally('scholar_catalog_pipeline');
+          const panel = inspectorBody.querySelector('.scholar-catalog');
+          if (panel) panel.outerHTML = renderScholarCatalogProgress(catalog?.payload || {});
+        }
         if (data.backfill) updateBackfill(data.backfill);
         autoSelectFirstItem();
       } catch (err) {
@@ -447,7 +484,77 @@
     backfillText.textContent = `已索引 ${b.indexed_files} / ${b.total_files} 个事件文件 (${b.current_file || ''})`;
   }
 
-  // Comprehensive Scholar Full View Renderer (Compact tree, 1-row phases, FieldKG & Stage progress)
+  // Shared Catalog panel for the Scholar workspace and item inspector.
+  function renderScholarCatalogProgress(progress) {
+    const title = '<h3 class="detail-block-title">Catalog 论文处理进度</h3>';
+    if (!progress.available) {
+      return `<section class="detail-block scholar-catalog">${title}
+        <p class="scholar-catalog-note">Catalog 数据暂不可用，等待下次刷新。</p>
+      </section>`;
+    }
+
+    const stageLabels = {
+      METADATA: '基本资料',
+      LOCATE_PDF: '获取与核验 PDF',
+      PARSE_PDF: '正文解析',
+      QUICK_READ: '浅读 · QuickRead',
+      SKELETON: '深读 · PaperSkeleton',
+      SKELETON_VIEW: '深读 · 内容精炼',
+      SKELETON_PURPOSE: '深读 · 用途评估',
+    };
+    const jobLabels = [
+      ['queued', '排队'], ['running', '处理中'], ['needs_review', '待处理异常'],
+      ['failed', '失败'], ['held', '暂停或受阻'],
+    ];
+    const count = value => Number(value).toLocaleString('zh-CN');
+    const active = progress.active_papers;
+    const finished = progress.stages.at(-1).completed;
+    const percent = active ? 100 * finished / active : 0;
+    const rows = progress.stages.map(stage => {
+      const label = stageLabels[stage.kind];
+      const jobs = stage.kind === 'METADATA' ? '' : jobLabels.map(([key, text]) =>
+        `<span class="scholar-catalog-job" data-status="${key}" data-nonzero="${stage[key] > 0}">
+          ${text} <strong>${count(stage[key])}</strong>
+        </span>`
+      ).join('');
+      return `
+        <div class="scholar-catalog-stage">
+          <span>${label}</span>
+          <progress max="${active || 1}" value="${stage.completed}" aria-label="${label}完成度"></progress>
+          <strong class="scholar-catalog-count">${count(stage.completed)} 篇</strong>
+          <div class="scholar-catalog-jobs">${jobs}</div>
+        </div>`;
+    }).join('');
+
+    return `
+      <section class="detail-block scholar-catalog">
+        ${title}
+        <div class="scholar-catalog-overview">
+          <div><span>Catalog 总记录</span><strong>${count(progress.total_papers)} 篇</strong></div>
+          <div><span>主库论文</span><strong>${count(active)} 篇</strong></div>
+          <div><span>走完全部阶段</span><strong>${count(finished)} 篇</strong></div>
+        </div>
+        <div class="scholar-catalog-total">
+          <progress max="${active || 1}" value="${finished}" aria-label="主库论文全流程完成度"></progress>
+          <strong>${percent.toLocaleString('zh-CN', { maximumFractionDigits: 2 })}%</strong>
+        </div>
+        <p class="scholar-catalog-note">进度条按主库论文计。排队及异常按任务计，排队包含等夜间窗口或资源。</p>
+        <div class="scholar-catalog-stages">${rows}</div>
+        <dl class="scholar-catalog-details">
+          <div><dt>衍生记录隔离</dt><dd>${count(progress.quarantined)} 篇</dd></div>
+          <div><dt>尚无 PDF</dt><dd>${count(progress.without_pdf)} 篇</dd></div>
+          <div><dt>PDF 待核验</dt><dd>${count(progress.pdf_needs_review)} 篇</dd></div>
+          <div><dt>建议深读 · 尚未请求</dt><dd>${count(progress.deep_recommended_unrequested)} 篇</dd></div>
+          <div><dt>浅读已足够</dt><dd>${count(progress.initial_sufficient)} 篇</dd></div>
+          <div><dt>需要更多资料</dt><dd>${count(progress.needs_more_information)} 篇</dd></div>
+          <div><dt>集合筛选淘汰（不相关）</dt><dd>${count(progress.screened_out)} 篇</dd></div>
+          <div><dt>对评估用途无帮助</dt><dd>${count(progress.not_useful_for_purpose)} 篇</dd></div>
+          <div><dt>未提取到命题的深读单元</dt><dd>${count(progress.units.without_propositions)} / ${count(progress.units.total)} 个</dd></div>
+        </dl>
+        <p class="scholar-catalog-note">读取于 ${escapeHtml(new Date(progress.observed_at).toLocaleString('zh-CN'))}</p>
+      </section>`;
+  }
+
   function renderScholarFullView(ws) {
     const items = ws.items || [];
     const hierItem = items.find(it => it.kind === 'research_hierarchy');
@@ -464,7 +571,6 @@
     const breakdown = hp.stage_breakdown || {};
     const tweaks = sp.last_tweaks || [];
     const suite = sp.test_suite || {};
-    const pStatus = pp.paper_level_status || {};
 
     const fieldsHtml = fields.map(f => {
       const topicsHtml = (f.topics || []).map(tp => {
@@ -515,47 +621,6 @@
       `;
     }).join('');
 
-    const phasesHtml = `
-      <div class="scholar-phase-row">
-        <div class="phase-col phase-heavy" title="冷入库可见主库文献">
-          <div class="phase-step-num">PHASE 1</div>
-          <div class="phase-col-title">① 摄入与检索</div>
-          <div class="phase-col-val" style="color: #38bdf8;">${pp.visible_papers || 1197} 篇</div>
-          <div class="phase-col-sub">${pp.quarantined_papers || 1980} 篇隔离 · 积聚量大</div>
-        </div>
-        <div class="phase-col phase-held" title="PDF身份校验门：726通过，434存疑待核">
-          <div class="phase-step-num">PHASE 2</div>
-          <div class="phase-col-title">② 身份核验门</div>
-          <div class="phase-col-val" style="color: var(--accent-amber);">${pStatus.VERIFIED || pp.pdf_verified || 726} 确证</div>
-          <div class="phase-col-sub" style="color: #fca5a5; font-weight: 600;">⚠️ 434 篇待审 (卡点)</div>
-        </div>
-        <div class="phase-col" title="选入 Collection 合集触发下游流水线">
-          <div class="phase-step-num">PHASE 3</div>
-          <div class="phase-col-title">③ 集合与排队</div>
-          <div class="phase-col-val" style="color: #94a3b8;">${pp.active_jobs || 0} 项</div>
-          <div class="phase-col-sub">${pp.collections_count || 0} 个集合 · 待选入触发</div>
-        </div>
-        <div class="phase-col" title="MinerU 两阶段解析流水线（两进程正文图表提取）">
-          <div class="phase-step-num">PHASE 4</div>
-          <div class="phase-col-title">④ MinerU解析</div>
-          <div class="phase-col-val" style="color: #94a3b8;">${pp.active_parse_runs || 0} 篇</div>
-          <div class="phase-col-sub">两进程就绪 · 当前空闲</div>
-        </div>
-        <div class="phase-col" title="解析质量门控：正文完整性与参考文献校验">
-          <div class="phase-step-num">PHASE 5</div>
-          <div class="phase-col-title">⑤ 正文质量门</div>
-          <div class="phase-col-val" style="color: #94a3b8;">0 篇</div>
-          <div class="phase-col-sub">质量门就绪 · 0 异常拦截</div>
-        </div>
-        <div class="phase-col" title="PaperSkeleton 骨架与 FieldKG 知识生长">
-          <div class="phase-step-num">PHASE 6</div>
-          <div class="phase-col-title">⑥ 骨架与深读</div>
-          <div class="phase-col-val" style="color: #94a3b8;">0 篇</div>
-          <div class="phase-col-sub">QuickRead / Skeleton 待触发</div>
-        </div>
-      </div>
-    `;
-
     const tweaksHtml = tweaks.map(t => `
       <div style="padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 11px;">
         <span style="font-weight: 600; color: var(--accent-blue);">[${escapeHtml(t.component)}]</span>
@@ -578,21 +643,7 @@
         </div>
       </div>
 
-      <!-- Part 2: Literature Catalog Core Graph Pipeline (1-Row Phases) -->
-      <div class="detail-block" style="margin-bottom: 8px;">
-        <div class="detail-block-title" style="font-size: 12px; margin-bottom: 2px;">
-          Part 2. 文献总库 Core Graph 6 阶段流水线 (横向单行阶段链)
-        </div>
-        <div style="font-size: 10.5px; color: var(--text-dim); margin-bottom: 4px;">
-          各阶段文献积聚与状态分布（大部分文献积聚在阶段 ① 与 ②，434 篇处于身份核验卡点）：
-        </div>
-
-        ${phasesHtml}
-
-        <div style="font-size: 10.5px; color: #fecaca; background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2); border-radius: 4px; padding: 4px 6px; margin-top: 4px;">
-          🔍 <strong>流水线状态定论：</strong> 总库处于「冷入库就绪」阶段，MinerU 解析当前 <strong>0 篇运行 / 0 项排队</strong>。仅当论文被选入 Collection 时才会按需排队执行。
-        </div>
-      </div>
+      ${renderScholarCatalogProgress(pp)}
 
       <!-- Part 3: FieldKG / OpenSPG / KAG Knowledge Graph -->
       <div class="detail-block" style="margin-bottom: 8px;">
@@ -1142,8 +1193,8 @@
 
           <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 4px; padding: 4px 6px; font-size: 9.5px; margin-bottom: 4px;">
             <span style="color: var(--text-dim);">📦 采购流转:</span>
-            <span style="color: #fb923c;">PDD ${pddCnt}</span> · 
-            <span style="color: #f97316;">Shopee ${shopeeCnt}</span> · 
+            <span style="color: #fb923c;">PDD ${pddCnt}</span> ·
+            <span style="color: #f97316;">Shopee ${shopeeCnt}</span> ·
             <span style="color: #38bdf8;">Taobao ${tbCnt}</span>
             <span style="color: #c084fc; font-weight: 600;">(${unreviewed} 待审)</span>
           </div>
@@ -1266,9 +1317,9 @@
 
         return `
           ${dividerHtml}
-          <div class="pipeline-row ${rowClass} ${isAnchor ? 'is-pipeline-anchor' : ''}" 
+          <div class="pipeline-row ${rowClass} ${isAnchor ? 'is-pipeline-anchor' : ''}"
                data-row-index="${idx}"
-               title="${escapeHtml(p.question_text)}" 
+               title="${escapeHtml(p.question_text)}"
                onclick="event.stopPropagation(); window.__uuma_selectItem('${escapeHtml(p.owner_item_id || activeTopic.item_id)}')">
             <div class="pipeline-row-left">
               <span class="pipeline-badge ${badgeClass}">${pulseHtml}${escapeHtml(p.badge)}</span>
@@ -1297,13 +1348,13 @@
       const vCnt = p.ver_cnt ?? '—';
       const claimCnt = p.claim_count ?? '—';
       const linkCnt = p.links_cnt ?? '—';
-      const summaryText = p.superseded_by_topic_id 
+      const summaryText = p.superseded_by_topic_id
         ? `已合并至 ${p.superseded_by_topic_id}`
         : (p.summary || (isAct ? '气雾栽培核心要素、分株成活与喷雾间隔' : '历史排查与撤回审计记录'));
 
       return `
-        <div class="wisdom-topic-card ${isAct ? 'active-topic' : ''}" 
-             data-topic-id="${escapeHtml(top.item_id)}" 
+        <div class="wisdom-topic-card ${isAct ? 'active-topic' : ''}"
+             data-topic-id="${escapeHtml(top.item_id)}"
              title="${escapeHtml(title)}"
              onclick="event.stopPropagation(); window.__uuma_selectItem('${escapeHtml(top.item_id)}')">
           <div class="wisdom-topic-card-inner">
@@ -1324,7 +1375,21 @@
       `;
     }).join('');
 
-    // 3. Clear Liveness Banner (清晰解答：调度器待命状态 vs 主干调研轨道已续约)
+    // 3. Clear Liveness Banner with bridge channels
+    const activeRuntime = (actPayload && actPayload.runtime) || {};
+    const xhsInfo = activeRuntime.xhs_bridge || {};
+    const chatgptInfo = activeRuntime.chatgpt_bridge || {};
+    const kagInfo = activeRuntime.kag_status;
+
+    const xhsTagClass = xhsInfo.connected ? 'status-RUNNING' : (xhsInfo.status === 'READY' ? 'status-QUEUED' : 'status-FAILED');
+    const xhsTagText = xhsInfo.connected ? '🟢 已连接 (Profile 9)' : (xhsInfo.status === 'READY' ? '🟡 等待扩展' : '🔴 离线');
+
+    const chatgptTagClass = (chatgptInfo.status === 'READY' && chatgptInfo.worker_healthy) ? 'status-RUNNING' : 'status-FAILED';
+    const chatgptTagText = (chatgptInfo.status === 'READY' && chatgptInfo.worker_healthy) ? '🟢 隧道就绪' : '🔴 离线';
+
+    const kagTagClass = kagInfo === 'READY' ? 'status-RUNNING' : 'status-WAITING';
+    const kagTagText = kagInfo === 'READY' ? '🟢 READY' : '🟡 未连通';
+
     const livenessBannerHtml = `
       <div class="liveness-banner ${isRunnerLive ? 'active-running' : ''}" style="margin-bottom: 8px;">
         <div class="liveness-banner-title">
@@ -1343,6 +1408,13 @@
           </div>
           <div style="color: #94a3b8; font-size: 10.5px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 4px;">
             💡 <strong>状态说明：</strong> 排队、等待外部结果和现场执行分别显示。只有当前运行轮次及有效租约才表示正在执行；已有主题和历史缺口会保留。
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 10px; align-items: center;">
+            <span style="color: var(--text-dim); font-weight: 700;">🌉 外部通道：</span>
+            <span>📕 <strong>XHS 桥接：</strong> <span class="status-tag ${xhsTagClass}" style="font-size: 8.5px; padding: 1px 5px;">${xhsTagText}</span></span>
+            <span>🤖 <strong>ChatGPT 桥接：</strong> <span class="status-tag ${chatgptTagClass}" style="font-size: 8.5px; padding: 1px 5px;">${chatgptTagText}</span></span>
+            <span>🧠 <strong>KAG 引擎：</strong> <span class="status-tag ${kagTagClass}" style="font-size: 8.5px; padding: 1px 5px;">${kagTagText}</span></span>
+            <button onclick="event.stopPropagation(); window.__uuma_selectItem('wisdom_runtime_health');" style="background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.25); color: #38bdf8; font-size: 9px; padding: 1px 6px; border-radius: 3px; cursor: pointer; margin-left: auto;">通道诊断 ↗</button>
           </div>
         </div>
       </div>
@@ -1398,6 +1470,8 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
             <span style="font-size: 11px; font-weight: 700; color: #fff;">📚 Wisdom 证据攻关流水线与调研轨道</span>
             <div style="display: flex; align-items: center; gap: 6px;">
+              <span title="XHS 桥接: ${xhsInfo.connected ? '已连接' : '离线'}" style="font-size: 9.5px; color: ${xhsInfo.connected ? '#34d399' : '#f87171'};"><span style="cursor:pointer;" onclick="event.stopPropagation(); window.__uuma_selectItem('wisdom_runtime_health');">📕 ${xhsInfo.connected ? '●' : '○'}</span></span>
+              <span title="ChatGPT 桥接: ${(chatgptInfo.status === 'READY' && chatgptInfo.worker_healthy) ? '就绪' : '离线'}" style="font-size: 9.5px; color: ${(chatgptInfo.status === 'READY' && chatgptInfo.worker_healthy) ? '#34d399' : '#f87171'};"><span style="cursor:pointer;" onclick="event.stopPropagation(); window.__uuma_selectItem('wisdom_runtime_health');">🤖 ${(chatgptInfo.status === 'READY' && chatgptInfo.worker_healthy) ? '●' : '○'}</span></span>
               ${hasEarlierHistory ? `<button class="pipeline-nav-btn" data-count="${earlierCount}" data-target="top" onclick="event.stopPropagation(); window.__uuma_togglePipelineScroll(this)" title="向上滚动查看更早 ${earlierCount} 项过关历史">▲ 上有 ${earlierCount} 项历史</button>` : ''}
               <span class="status-tag status-${isRunnerLive ? 'RUNNING' : 'WAITING'}" style="font-size: 9px;">${escapeHtml(statusLabel)} · ${pipelineItems.length} 项缺口</span>
             </div>
@@ -1752,8 +1826,8 @@
           <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 4px; padding: 3px 6px; font-size: 9.5px;">
             <span style="color: #34d399; font-weight: 600;">📊 全局进展：</span>
             <span style="color: #cbd5e1;">
-              已决议: <strong style="color: var(--accent-green);">${allDecs.length}</strong> · 
-              待讨论: <strong style="color: var(--accent-amber);">${allQues.length}</strong> · 
+              已决议: <strong style="color: var(--accent-green);">${allDecs.length}</strong> ·
+              待讨论: <strong style="color: var(--accent-amber);">${allQues.length}</strong> ·
               假设: <strong style="color: var(--accent-purple);">${allAsms.length}</strong>
             </span>
           </div>
@@ -2827,6 +2901,7 @@
 
       let scholarPreviewHtml = '';
       if (ws.agent_id === 'scholar') {
+        const catalog = ws.items?.find(it => it.kind === 'catalog_pipeline');
         if (isExpanded) {
           scholarPreviewHtml = `
             <div class="scholar-card-preview expanded-card-view" onclick="event.stopPropagation();">
@@ -2844,7 +2919,7 @@
                 <span style="font-size: 11px; font-weight: 700; color: #fff;">📊 Scholar 研究层级与状态图</span>
                 <span class="status-tag status-ACTIVE" style="font-size: 9px;">2 Fields · 4 Threads · 5 Papers</span>
               </div>
-              
+
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 6px;">
                 <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px; padding: 4px 6px;">
                   <div style="font-size: 10px; font-weight: 700; color: #38bdf8;">◇ Solar Energy (太阳能)</div>
@@ -2864,8 +2939,8 @@
               </div>
 
               <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25); border-radius: 4px; padding: 4px 6px; font-size: 10px;">
-                <span style="color: #fca5a5; font-weight: 600;">⚙️ 文献总库解析态：</span>
-                <span style="color: #cbd5e1;">可见 1197 篇 · <strong>当前解析中: 0 篇 (冷入库就绪)</strong></span>
+                <span style="color: #fca5a5; font-weight: 600;">Catalog 进度</span>
+                <span style="color: #cbd5e1;">${escapeHtml(catalog?.summary || 'Catalog 数据暂不可用')}</span>
               </div>
               <div style="font-size: 10px; color: var(--accent-blue); text-align: right; margin-top: 4px;">
                 🔍 点击卡片展开查看完整 5 篇稿件、大图与流水线 ↗
@@ -4286,61 +4361,7 @@
       }
       // 5. Scholar Catalog Pipeline & Core Graph Parsing State (Part 2)
       else if (item.kind === 'catalog_pipeline') {
-        const stages = p.core_graph_stages || [];
-        const stagesHtml = stages.map(s => {
-          const icon = s.state === 'COMPLETED' ? '✓' : (s.state === 'RUNNING' ? '▶' : '○');
-          return `
-            <div class="pipeline-step step-${escapeHtml(s.state)}" style="margin-bottom: 4px;">
-              <div>
-                <span style="font-family: var(--font-mono); font-weight: 700; margin-right: 4px;">${icon} ${s.step}.</span>
-                <span style="font-weight: 600;">${escapeHtml(s.name)}</span>
-                <div style="font-size: 10px; color: var(--text-dim); margin-top: 2px;">${escapeHtml(s.summary)}</div>
-              </div>
-              <span class="status-tag status-${escapeHtml(s.state)}">${escapeHtml(s.state)}</span>
-            </div>
-          `;
-        }).join('');
-
-        specializedBlock = `
-          <div class="detail-block">
-            <div class="detail-block-title">文献总库与 Core Graph 处理流水线</div>
-            
-            <div class="stat-grid">
-              <div class="stat-box">
-                <div class="stat-label">总库可见论文</div>
-                <div class="stat-val" style="color: var(--accent-blue);">${p.visible_papers || 1197} 篇</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">衍生内容隔离</div>
-                <div class="stat-val" style="color: var(--text-dim);">${p.quarantined_papers || 1980} 篇</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">PDF 身份已核验 (VERIFIED)</div>
-                <div class="stat-val" style="color: var(--accent-green);">${p.pdf_verified || 1697} 份</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">待审核 (NEEDS_REVIEW)</div>
-                <div class="stat-val" style="color: var(--accent-amber);">${p.pdf_needs_review || 1467} 份</div>
-              </div>
-            </div>
-
-            <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 5px; padding: 8px; margin-bottom: 10px;">
-              <div style="font-weight: 700; color: #fca5a5; font-size: 11px; margin-bottom: 4px;">
-                🔍 关于「文献是否有在解析」的权威状态：
-              </div>
-              <div style="font-size: 11px; color: #fecaca; line-height: 1.5;">
-                • <strong>当前正在解析 (Parsing)：</strong> <code>0 篇</code><br/>
-                • <strong>持久队列排队中 (Queued)：</strong> <code>0 项</code><br/>
-                • <strong>状态定论：</strong> ${escapeHtml(p.pipeline_verdict)}
-              </div>
-            </div>
-
-            <div class="detail-block-title">Core Graph 文献处理全生命周期流水线</div>
-            <div class="pipeline-track">
-              ${stagesHtml}
-            </div>
-          </div>
-        `;
+        specializedBlock = renderScholarCatalogProgress(p);
       }
       // 6. Scholar FieldKG View (Part 3)
       else if (item.kind === 'fieldkg_status') {
@@ -4479,7 +4500,7 @@
               ${escapeHtml(p.parent_topic_title || '青葱 的 气雾栽培细节&核心构建要素 ，分株法')}
             </div>
             <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 6px;">
-              <strong>Topic ID：</strong> <code>${escapeHtml(p.parent_topic_id || 'topic_07a8574b5d504d34a5483407c2a88400')}</code> · 
+              <strong>Topic ID：</strong> <code>${escapeHtml(p.parent_topic_id || 'topic_07a8574b5d504d34a5483407c2a88400')}</code> ·
               <strong>主题状态：</strong> <span class="status-tag status-${p.parent_topic_status || 'ACTIVE'}">${p.parent_topic_status || 'ACTIVE'}</span>
             </div>
             ${(p.parent_orbit_info && p.parent_orbit_info.status) ? `
@@ -4658,6 +4679,182 @@
               ${claimsHtml}
             </div>
           ` : ''}
+        `;
+      }
+      // 7. Wisdom Knowledge Orbit View
+      else if (item.kind === 'knowledge_orbit') {
+        const orbitInfo = p.orbit_info || p;
+        const orbitId = orbitInfo.orbit_id || item.item_id.replace(/^wisdom_orbit_/, '');
+        const isHistoricalFailed = (orbitId === 'orbit_7c0097134a7345314d2a6abf11b82cce' || (orbitInfo.status === 'FAILED' && orbitInfo.updated_at && orbitInfo.updated_at.startsWith('2026-09-21')));
+        const parentTopicId = p.parent_topic_id || (p.parent_topic && p.parent_topic.item_id);
+        const parentTopicTitle = p.parent_topic_title || (p.parent_topic && p.parent_topic.title);
+
+        const orbitBannerHtml = renderOrbitLiveCard(orbitInfo);
+        const pipelineItems = orbitInfo.pipeline_items || [];
+        const discoveryAttempts = orbitInfo.discovery_attempts || (orbitInfo.last_cycle && orbitInfo.last_cycle.discovery_attempts) || [];
+
+        let historicalNoticeHtml = '';
+        if (isHistoricalFailed) {
+          historicalNoticeHtml = `
+            <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid var(--accent-amber); border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; font-size: 11.5px; line-height: 1.5;">
+              <div style="font-weight: 700; color: #fbbf24; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                <span>⚠️ 历史测试轨道诊断提示</span>
+                <span class="status-tag status-FAILED" style="font-size: 9px;">FAILED (2026-09-21)</span>
+              </div>
+              <div style="color: #fde68a;">
+                此轨道（<code>${escapeHtml(orbitId)}</code>）为 2026 年 9 月 21 日的早期 Docker Engine 异常中断测试记录，<strong>非当前正在推进的青葱气雾培调研轨道</strong>。<br/>
+                👉 <strong>当前主干活跃调研轨道：</strong>
+                <a href="?item=wisdom_topic_topic_07a8574b5d504d34a5483407c2a88400"
+                   onclick="event.preventDefault(); window.__uuma_selectItem('wisdom_topic_topic_07a8574b5d504d34a5483407c2a88400');"
+                   style="color: var(--accent-blue); font-weight: 700; text-decoration: underline; cursor: pointer;">
+                  青葱 的 气雾栽培细节&核心构建要素 (orbit_9ac4d099873b82f8f5a730cf07792419) ↗
+                </a>
+              </div>
+            </div>
+          `;
+        }
+
+        let parentTopicNavHtml = '';
+        if (parentTopicId) {
+          parentTopicNavHtml = `
+            <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 5px; padding: 7px 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 11px; color: #cbd5e1;">
+                📂 所属知识主题：<strong>${escapeHtml(parentTopicTitle || parentTopicId)}</strong>
+              </span>
+              <button onclick="window.__uuma_selectItem('${escapeHtml(parentTopicId)}')"
+                      style="background: rgba(56,189,248,0.2); border: 1px solid #38bdf8; color: #38bdf8; border-radius: 3px; font-size: 10px; padding: 2px 8px; cursor: pointer;">
+                查看主题全景 ↗
+              </button>
+            </div>
+          `;
+        }
+
+        specializedBlock = `
+          ${historicalNoticeHtml}
+          ${parentTopicNavHtml}
+          ${orbitBannerHtml}
+
+          <!-- 证据缺口攻关排队流水线 (Pipeline) -->
+          ${pipelineItems.length ? `
+            <div class="detail-block">
+              <div class="detail-block-title">⚡ 证据缺口攻关流水线全览 (${pipelineItems.length} 步)</div>
+              <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 6px;">
+                按时序推进：历史已归档 ➔ 最近已攻关 (P2/P1) ➔ 现场攻关 (LIVE) ➔ 排队待解
+              </div>
+              ${pipelineItems.map((pi, pIdx) => `
+                <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px; padding: 6px 8px; margin-bottom: 5px; font-size: 11px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+                    <span class="pipeline-badge ${pi.stage === 'PASSED_DIMMED' ? 'badge-dimmed' : (pi.stage === 'PASSED_RECENT' ? 'badge-passed' : (pi.stage === 'RUNNING' ? 'badge-running' : 'badge-queued'))}">
+                      ${escapeHtml(pi.badge)}
+                    </span>
+                    <span style="font-size: 9px; color: var(--text-dim);">${escapeHtml(pi.priority || 'HIGH')} · 步骤 #${pIdx + 1}</span>
+                  </div>
+                  <div style="font-weight: 600; color: #fff; margin-bottom: 2px;">${escapeHtml(pi.question_text)}</div>
+                  ${pi.rationale ? `<div style="font-size: 9.5px; color: #94a3b8;">${escapeHtml(pi.rationale)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- 最近探索尝试 -->
+          ${discoveryAttempts.length ? `
+            <div class="detail-block">
+              <div class="detail-block-title">🔍 本轮外部发现通道检索记录 (${discoveryAttempts.length} 次)</div>
+              ${discoveryAttempts.map((da, daIdx) => `
+                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px; padding: 6px 8px; margin-bottom: 5px; font-size: 11px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+                    <span style="font-weight: 700; color: #38bdf8;">渠道: ${escapeHtml(da.provider || 'generic')}</span>
+                    <span class="status-tag status-${escapeHtml(da.outcome || 'OK')}" style="font-size: 9px;">${escapeHtml(da.outcome || 'DONE')}</span>
+                  </div>
+                  <div style="color: #e2e8f0; font-family: var(--font-mono); font-size: 10px;">检索词: "${escapeHtml(da.query || '')}"</div>
+                  ${da.error_detail ? `<div style="color: var(--text-dim); font-size: 9.5px; margin-top: 2px;">${escapeHtml(da.error_detail)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        `;
+      }
+      // 7.5 Wisdom Runtime and Bridge Diagnostic View
+      else if (item.kind === 'wisdom_runtime' || item.item_id === 'wisdom_runtime_health') {
+        const rt = p.runtime || {};
+        const xhs = rt.xhs_bridge || {};
+        const chatgpt = rt.chatgpt_bridge || {};
+        const kagStatus = rt.kag_status || 'UNKNOWN';
+        const failedAlerts = rt.failed_alerts || [];
+
+        const xhsOnline = xhs.status === 'READY';
+        const xhsConnected = xhs.connected === true;
+        const chatgptOnline = chatgpt.status === 'READY' && chatgpt.worker_healthy === true;
+        const kagOnline = kagStatus === 'READY';
+
+        specializedBlock = `
+          <!-- 渠道桥接与运行环境核心仪表盘 -->
+          <div class="detail-block" style="border-left: 3px solid var(--accent-blue); padding: 12px; margin-bottom: 12px;">
+            <div class="detail-block-title" style="font-size: 12px; margin-bottom: 8px;">
+              🌉 外部调研渠道与核心服务桥接诊断 (Channel Bridges & Services)
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 10px;">
+              <!-- 小红书 Chrome 扩展桥接卡片 -->
+              <div class="bridge-card" style="background: rgba(255,255,255,0.03); border: 1px solid ${xhsConnected ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'}; border-radius: 6px; padding: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <span style="font-weight: 700; color: #fff; font-size: 12px;">📕 小红书 (XHS) 扩展桥接</span>
+                  <span class="status-tag status-${xhsConnected ? 'RUNNING' : (xhsOnline ? 'QUEUED' : 'FAILED')}" style="font-size: 10px;">
+                    ${xhsConnected ? '🟢 扩展已连通' : (xhsOnline ? '🟡 桥接在线·等待扩展' : '🔴 服务离线')}
+                  </span>
+                </div>
+                <div style="font-size: 11px; color: var(--text-muted); line-height: 1.5;">
+                  <div>• 本地服务端口：<code>127.0.0.1:${xhs.port || 17863}</code></div>
+                  <div>• Chrome 扩展状态：<strong>${xhsConnected ? '<span style="color: #34d399;">已建立 WebSocket 连接</span>' : '<span style="color: #f87171;">未连接</span>'}</strong></div>
+                  <div>• 配对扩展 ID：<code>${escapeHtml(xhs.extension_id || '未配置')}</code></div>
+                  <div>• 反向隧道路由：工作站 <code>8770/mcp</code> ➔ 服务器 <code>127.0.0.1:8770</code></div>
+                  ${xhs.last_job_message ? `<div style="margin-top: 4px; color: #cbd5e1; font-size: 10px; background: rgba(0,0,0,0.25); padding: 3px 6px; border-radius: 3px;">最新操作：${escapeHtml(xhs.last_job_message)}</div>` : ''}
+                </div>
+              </div>
+
+              <!-- ChatGPT 命令行桥接卡片 -->
+              <div class="bridge-card" style="background: rgba(255,255,255,0.03); border: 1px solid ${chatgptOnline ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'}; border-radius: 6px; padding: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <span style="font-weight: 700; color: #fff; font-size: 12px;">🤖 ChatGPT 调研桥接</span>
+                  <span class="status-tag status-${chatgptOnline ? 'RUNNING' : 'FAILED'}" style="font-size: 10px;">
+                    ${chatgptOnline ? '🟢 服务健康' : '🔴 桥接离线'}
+                  </span>
+                </div>
+                <div style="font-size: 11px; color: var(--text-muted); line-height: 1.5;">
+                  <div>• 工作站本地服务：<code>127.0.0.1:${chatgpt.port || 8787}</code></div>
+                  <div>• 后台 Worker：<strong>${chatgpt.worker_healthy ? '<span style="color: #34d399;">Healthy (正常)</span>' : '<span style="color: #f87171;">异常</span>'}</strong></div>
+                  <div>• SSH 反向隧道：已转发至服务器 <code>127.0.0.1:8787</code></div>
+                  <div>• 调度支持模式：<code>deep_research</code> 深度学术长文调研</div>
+                  ${chatgpt.last_error ? `<div style="margin-top: 4px; color: #fca5a5; font-size: 10px;">异常: ${escapeHtml(chatgpt.last_error)}</div>` : ''}
+                </div>
+              </div>
+
+              <!-- KAG 语义推理引擎卡片 -->
+              <div class="bridge-card" style="background: rgba(255,255,255,0.03); border: 1px solid ${kagOnline ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.3)'}; border-radius: 6px; padding: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <span style="font-weight: 700; color: #fff; font-size: 12px;">🧠 KAG 语义推理服务</span>
+                  <span class="status-tag status-${kagOnline ? 'RUNNING' : 'WAITING'}" style="font-size: 10px;">
+                    ${kagOnline ? '🟢 READY' : '🟡 UNAVAILABLE'}
+                  </span>
+                </div>
+                <div style="font-size: 11px; color: var(--text-muted); line-height: 1.5;">
+                  <div>• 服务宿主：<code>alandelone-server-001:8891</code></div>
+                  <div>• 健康检查端点：<code>http://127.0.0.1:8891/health</code></div>
+                  <div>• 模型挂载：<code>gemini-3.8-flash</code></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 告警与通知投递状态 -->
+            <div style="background: rgba(0,0,0,0.25); border-radius: 4px; padding: 8px 10px; font-size: 11px;">
+              <div style="font-weight: 700; color: #94a3b8; margin-bottom: 4px;">🔔 关键告警投递审计</div>
+              ${failedAlerts.length ? `
+                <div style="color: #fca5a5;">共有 ${failedAlerts.length} 条告警投递失败（将在下次心跳自动重试）。</div>
+              ` : `
+                <div style="color: #34d399;">✓ 无失败的未决告警，通知路由与投递链路正常。</div>
+              `}
+            </div>
+          </div>
         `;
       }
       // 8. Honc Life & Habit Inspector View

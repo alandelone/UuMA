@@ -1,0 +1,209 @@
+"""Read-only progress accounting for the Scholar Catalog."""
+
+from __future__ import annotations
+
+import sqlite3
+from collections import Counter
+from datetime import UTC, datetime
+from typing import Any
+
+READING_STAGES = ("PARSE_PDF", "QUICK_READ", "SKELETON", "SKELETON_VIEW", "SKELETON_PURPOSE")
+JOB_STAGES = ("LOCATE_PDF", *READING_STAGES)
+QUEUED = {"READY", "RETRY_WAIT", "RESOURCE_WAIT"}
+
+PAPERS = """
+SELECT p.paper_id, f.file_version_id, f.identity_status, a.action_id AS source_epoch,
+       pr.parse_run_id, r.run_id, d.job_id AS skeleton_job, cv.job_id AS content_job,
+       pj.job_id AS purpose_job, json_extract(d.result_json, '$.skeleton_id') AS skeleton_id,
+       json_extract(pj.judgment_json, '$.value_state') AS purpose_value,
+       EXISTS(SELECT 1 FROM catalog_quarantine q WHERE q.paper_id=p.paper_id) AS quarantined
+FROM papers p
+LEFT JOIN source_file_versions f ON f.file_version_id=(
+  SELECT file_version_id FROM source_file_versions
+  WHERE paper_id=p.paper_id AND mime_type='application/pdf'
+  ORDER BY created_at DESC, file_version_id DESC LIMIT 1
+)
+LEFT JOIN catalog_review_actions a ON a.rowid=(
+  SELECT rowid FROM catalog_review_actions WHERE file_version_id=f.file_version_id
+  AND action_kind IN ('APPROVE_IDENTITY','REOPEN_IDENTITY') ORDER BY rowid DESC LIMIT 1
+)
+LEFT JOIN parse_runs pr ON pr.parse_run_id=(
+  SELECT parse_run_id FROM parse_runs
+  WHERE file_version_id=f.file_version_id AND f.identity_status='VERIFIED' AND status='SUCCEEDED'
+  AND json_type(artifact_manifest_json)='object'
+  AND COALESCE(json_type(artifact_manifest_json, '$.publication'), 'object')='object'
+  AND (a.action_id IS NULL OR
+       json_extract(artifact_manifest_json, '$.publication.source_identity_epoch')=a.action_id OR
+       (json_type(artifact_manifest_json, '$.publication.source_identity_epoch') IS NULL
+        AND a.action_kind='APPROVE_IDENTITY' AND julianday(started_at)>julianday(a.created_at)))
+  ORDER BY completed_at DESC, parse_run_id DESC LIMIT 1
+)
+LEFT JOIN catalog_understanding_runs r ON r.run_seq=(
+  SELECT run_seq FROM catalog_understanding_runs candidate
+  WHERE candidate.paper_id=p.paper_id AND candidate.parse_run_id=pr.parse_run_id
+    AND candidate.file_version_id=f.file_version_id
+    AND EXISTS(SELECT 1 FROM catalog_understanding_publications pub WHERE pub.run_id=candidate.run_id)
+  ORDER BY run_seq DESC LIMIT 1
+)
+LEFT JOIN catalog_reading_jobs d ON d.job_id=(
+  SELECT job_id FROM catalog_reading_jobs candidate
+  WHERE candidate.paper_id=p.paper_id AND candidate.parse_run_id=pr.parse_run_id
+    AND candidate.job_type='SKELETON' AND candidate.status='SUCCEEDED'
+    AND EXISTS(SELECT 1 FROM paper_skeletons sk
+               WHERE sk.skeleton_id=json_extract(candidate.result_json, '$.skeleton_id'))
+  ORDER BY EXISTS(
+    SELECT 1 FROM catalog_deep_requests req
+    JOIN catalog_skeleton_view_requests v USING (request_id)
+    JOIN catalog_skeleton_content_views view ON view.job_id=v.content_job_id
+      AND view.skeleton_id=json_extract(candidate.result_json, '$.skeleton_id')
+    JOIN catalog_skeleton_purpose_judgments judge ON judge.job_id=v.purpose_job_id
+      AND judge.view_id=view.view_id
+    WHERE req.job_id=candidate.job_id
+  ) DESC, candidate.rowid DESC LIMIT 1
+)
+LEFT JOIN catalog_skeleton_view_requests v ON v.rowid=(
+  SELECT view.rowid FROM catalog_skeleton_view_requests view
+  JOIN catalog_deep_requests req USING (request_id)
+  WHERE req.job_id=d.job_id
+  ORDER BY EXISTS(
+             SELECT 1 FROM catalog_skeleton_purpose_judgments j
+             JOIN catalog_skeleton_content_views c ON c.view_id=j.view_id
+             WHERE j.job_id=view.purpose_job_id AND c.job_id=view.content_job_id
+           ) DESC,
+           EXISTS(SELECT 1 FROM catalog_skeleton_content_views c
+                  WHERE c.job_id=view.content_job_id) DESC, view.rowid DESC LIMIT 1
+)
+LEFT JOIN catalog_skeleton_content_views cv ON cv.job_id=v.content_job_id
+  AND cv.skeleton_id=json_extract(d.result_json, '$.skeleton_id')
+LEFT JOIN catalog_skeleton_purpose_judgments pj ON pj.job_id=v.purpose_job_id AND pj.view_id=cv.view_id
+"""
+
+JOBS = """
+SELECT j.paper_id, 'PARSE_PDF' AS kind, j.status, i.state AS parent,
+       j.file_version_id, json_extract(j.input_json, '$.source_epoch') AS source_epoch,
+       NULL AS parse_run_id, j.lease_until, 1 AS check_epoch
+FROM catalog_source_jobs j JOIN catalog_reading_intents i USING (intent_id)
+UNION ALL
+SELECT j.paper_id, j.job_type, j.status, i.state, NULL, NULL, j.parse_run_id, j.lease_until, 0
+FROM catalog_reading_jobs j JOIN catalog_reading_intents i USING (intent_id)
+UNION ALL
+SELECT j.paper_id, j.job_type, j.status, c.status,
+       json_extract(j.input_json, '$.file_version_id'), NULL,
+       json_extract(j.input_json, '$.parse_run_id'), j.lease_expires_at, 0
+FROM acquisition_jobs j JOIN collections c USING (collection_id)
+"""
+
+
+def _job_bucket(job: sqlite3.Row, paper: sqlite3.Row, observed_at: str) -> str:
+    status = job["status"]
+    if status == "FAILED_TERMINAL":
+        return "failed"
+    if status == "NEEDS_HUMAN":
+        return "needs_review"
+    if (job["parent"] != "ACTIVE"
+            or (job["kind"] != "LOCATE_PDF" and paper["identity_status"] != "VERIFIED")):
+        return "held"
+    if status in QUEUED:
+        return "queued"
+    if status == "RUNNING":
+        lease = job["lease_until"]
+        return "queued" if lease and lease <= observed_at else "running"
+    return "held"
+
+
+def catalog_progress(conn: sqlite3.Connection) -> dict[str, Any]:
+    """Count recorded milestones per paper and unfinished jobs per stage."""
+    observed_at = datetime.now(UTC).isoformat()
+    papers = {row["paper_id"]: row for row in conn.execute(PAPERS)}
+    active = [row for row in papers.values() if not row["quarantined"]]
+    milestones = (
+        ("METADATA", lambda row: True),
+        ("LOCATE_PDF", lambda row: row["identity_status"] == "VERIFIED"),
+        ("PARSE_PDF", lambda row: bool(row["parse_run_id"])),
+        ("QUICK_READ", lambda row: bool(row["run_id"])),
+        ("SKELETON", lambda row: bool(row["skeleton_job"])),
+        ("SKELETON_VIEW", lambda row: bool(row["content_job"])),
+        ("SKELETON_PURPOSE", lambda row: bool(row["run_id"] and row["purpose_job"])),
+    )
+    statuses: dict[str, Counter] = {kind: Counter() for kind in JOB_STAGES}
+    deep_requested = set()
+    for job in conn.execute(JOBS):
+        paper = papers.get(job["paper_id"])
+        kind = job["kind"]
+        if paper is None or paper["quarantined"] or kind not in statuses:
+            continue
+        if (
+            (job["file_version_id"] and job["file_version_id"] != paper["file_version_id"])
+            or (job["parse_run_id"] and job["parse_run_id"] != paper["parse_run_id"])
+            or (job["check_epoch"] and job["source_epoch"] != paper["source_epoch"])
+        ):
+            continue
+        if kind in READING_STAGES[2:]:
+            deep_requested.add(job["paper_id"])
+        if job["status"] not in ("SUCCEEDED", "SKIPPED"):
+            statuses[kind][_job_bucket(job, paper, observed_at)] += 1
+
+    dispositions: dict[str, set[str]] = {}
+    for row in conn.execute("""
+        SELECT r.paper_id, r.run_id, json_extract(j.judgment_json, '$.reading_disposition') AS value
+        FROM catalog_reading_judgments j JOIN catalog_understanding_runs r USING (run_id)
+        WHERE json_extract(j.purpose_json, '$.kind')='LIBRARY_OVERVIEW'
+          AND EXISTS(SELECT 1 FROM catalog_understanding_publications pub
+                     WHERE pub.judgment_id=j.judgment_id AND pub.run_id=r.run_id)
+    """):
+        paper = papers.get(row["paper_id"])
+        if paper and not paper["quarantined"] and paper["run_id"] == row["run_id"]:
+            dispositions.setdefault(row["paper_id"], set()).add(row["value"])
+
+    screened_out = conn.execute("""
+        SELECT COUNT(DISTINCT paper_id) FROM (
+          SELECT a.paper_id, json_extract(a.result_json, '$.category') AS category,
+                 ROW_NUMBER() OVER (
+                     PARTITION BY a.paper_id,s.collection_id ORDER BY a.created_at DESC,a.rowid DESC
+                 ) AS latest
+          FROM paper_assessments a JOIN screening_input_snapshots s USING (assessment_id)
+          WHERE a.assessment_type='SCREEN'
+            AND NOT EXISTS(SELECT 1 FROM catalog_quarantine q WHERE q.paper_id=a.paper_id)
+        ) WHERE latest=1 AND category='IRRELEVANT'
+    """).fetchone()[0]
+    skeleton_ids = {row["skeleton_id"] for row in active if row["skeleton_id"]}
+    units = Counter()
+    for row in conn.execute("""
+        SELECT skeleton_id, COUNT(*) AS total,
+               SUM(json_type(layer1_json, '$.propositions')='array'
+                   AND json_array_length(layer1_json, '$.propositions')=0) AS without_propositions
+        FROM skeleton_units GROUP BY skeleton_id
+    """):
+        if row["skeleton_id"] in skeleton_ids:
+            units["total"] += row["total"]
+            units["without_propositions"] += row["without_propositions"] or 0
+
+    return {
+        "available": True,
+        "observed_at": observed_at,
+        "total_papers": len(papers),
+        "active_papers": len(active),
+        "quarantined": len(papers) - len(active),
+        "stages": [
+            {"kind": kind, "completed": sum(test(row) for row in active),
+             **{status: statuses.get(kind, {}).get(status, 0)
+                for status in ("queued", "running", "needs_review", "failed", "held")}}
+            for kind, test in milestones
+        ],
+        "without_pdf": sum(row["file_version_id"] is None for row in active),
+        "pdf_needs_review": sum(
+            bool(row["file_version_id"]) and row["identity_status"] == "NEEDS_REVIEW"
+            for row in active
+        ),
+        "deep_recommended_unrequested": sum(
+            value == {"DEEPER_RECOMMENDED"} and paper_id not in deep_requested
+            for paper_id, value in dispositions.items()
+        ),
+        "initial_sufficient": sum(value == {"INITIAL_SUFFICIENT"} for value in dispositions.values()),
+        "needs_more_information": sum(
+            value == {"MORE_INFORMATION_REQUIRED"} for value in dispositions.values()
+        ),
+        "screened_out": screened_out,
+        "not_useful_for_purpose": sum(row["purpose_value"] == "NOT_USEFUL" for row in active),
+        "units": {"total": units["total"], "without_propositions": units["without_propositions"]},
+    }

@@ -175,3 +175,77 @@ def test_failed_progress_keeps_previous_projection_and_full_journal(session, mon
     assert path.read_bytes() == before_file
     assert session.events() == before_journal
     assert not list(path.parent.glob(".progress.md.*.tmp"))
+
+
+def test_deferred_projection_keeps_durable_events_and_full_handoff_guards(session, monkeypatch):
+    deferred = Session(session.root, defer_progress=True)
+    original_progress = deferred.progress
+
+    def not_before_flush():
+        raise AssertionError("Derived display must not block the managed operation")
+
+    monkeypatch.setattr(deferred, "progress", not_before_flush)
+    try:
+        deferred.start()
+        assert session.events()[-1][2] == "started"
+        assert deferred.run([sys.executable, "-c", "raise SystemExit(7)"]) == 7
+        assert session.events()[-1][2] == "command_finished"
+        assert json.loads(session.events()[-1][3])["exit_code"] == 7
+        with pytest.raises(ValueError, match="handoff"):
+            deferred.close()
+        deferred.handoff("Preserved complete context", "None", "Review")
+        path = deferred.root / "source.txt"
+        path.write_text("changed after handoff")
+        with pytest.raises(ValueError, match="changed"):
+            deferred.close()
+        deferred.handoff("Updated complete context", "None", "Review")
+        deferred.check()
+        deferred.close()
+        before = session.events()
+        assert before[-1][2] == "closed"
+        monkeypatch.setattr(deferred, "progress", original_progress)
+        deferred.flush_progress()
+        assert session.events() == before
+        text = (deferred.root / "active-session/progress.md").read_text()
+        assert "command_started" in text and '"exit_code": 7' in text and "closed" in text
+        assert '"content"' not in text
+    finally:
+        deferred.db.close()
+
+
+def test_failed_deferred_projection_can_retry_without_losing_journal(session, monkeypatch):
+    deferred = Session(session.root, defer_progress=True)
+    try:
+        deferred.start()
+        before = session.events()
+        original_progress = deferred.progress
+        monkeypatch.setattr(deferred, "progress", lambda: (_ for _ in ()).throw(MemoryError("projection")))
+        with pytest.raises(MemoryError, match="projection"):
+            deferred.flush_progress()
+        assert session.events() == before
+        assert deferred._progress_pending is True
+        monkeypatch.setattr(deferred, "progress", original_progress)
+        deferred.flush_progress()
+        assert session.events() == before
+        assert deferred._progress_pending is False
+    finally:
+        deferred.db.close()
+
+
+def test_snapshot_excludes_only_generated_projection_temporaries(session):
+    directory = session.root / "active-session"
+    directory.mkdir(exist_ok=True)
+    generated = directory / ".progress.md.fixture.tmp"
+    user_file = directory / "source.tmp"
+    generated.write_text("Incomplete derived progress projection")
+    user_file.write_text("Original user source")
+    snapshot = session.snapshot()
+    assert "active-session/.progress.md.fixture.tmp" not in snapshot
+    assert "active-session/source.tmp" in snapshot
+    session.start()
+    session.handoff("Complete context", "None", "Review")
+    generated.write_text("Concurrent projection continued")
+    session.check()
+    user_file.write_text("Changed user source")
+    with pytest.raises(ValueError, match="changed"):
+        session.close()

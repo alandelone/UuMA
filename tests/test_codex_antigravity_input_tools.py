@@ -1,5 +1,6 @@
 """Protocol regression checks without model calls or saved user configuration."""
 
+import asyncio
 import copy
 import importlib.util
 import json
@@ -98,6 +99,65 @@ def test_local_credential_never_reaches_openai_and_quota_stays_enforced(
     assert len(seen) == 1
     assert response.status_code == 429
     assert response.json()["error"]["message"] == "fixture quota exhausted"
+
+
+@pytest.mark.parametrize("path", ["responses", "responses/compact"])
+def test_large_openai_request_reaches_upstream_unchanged(
+    gateway: ModuleType, monkeypatch: pytest.MonkeyPatch, path: str
+) -> None:
+    monkeypatch.setattr(gateway, "authenticate", lambda request: "openai")
+    body = b'{"model":"gpt-fixture","input":"' + b"x" * (8 * 1024 * 1024) + b'"}'
+
+    def official(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/backend-api/codex/" + path
+        assert request.content == body
+        return httpx.Response(200, stream=httpx.ByteStream(b"ok"))
+
+    with TestClient(gateway.app) as client:
+        gateway.app.state.http = httpx.AsyncClient(transport=httpx.MockTransport(official))
+        response = client.post("/v1/" + path, content=body)
+
+    assert response.status_code == 200
+    assert response.content == b"ok"
+    assert gateway.STATS["last_route"]["request_bytes"] == len(body)
+
+
+def test_request_limit_counts_chunks_without_content_length(
+    gateway: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(gateway, "MAX_REQUEST_BYTES", 16)
+
+    def authenticate(request: Request) -> str:
+        assert "content-length" not in request.headers
+        return "openai"
+
+    def official(request: httpx.Request) -> httpx.Response:
+        assert request.content == b" " * 16
+        return httpx.Response(200, stream=httpx.ByteStream(b"ok"))
+
+    async def chunks(last_size: int):
+        yield b" " * 9
+        yield b" " * last_size
+
+    async def post_requests():
+        async with (
+            httpx.AsyncClient(transport=httpx.MockTransport(official)) as upstream,
+            httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=gateway.app), base_url="http://test"
+            ) as client,
+        ):
+            gateway.app.state.http = upstream
+            at_limit = await client.post("/v1/responses/compact", content=chunks(7))
+            too_large = await client.post("/v1/responses/compact", content=chunks(8))
+            return at_limit, too_large
+
+    monkeypatch.setattr(gateway, "authenticate", authenticate)
+    at_limit, too_large = asyncio.run(post_requests())
+
+    assert at_limit.status_code == 200
+    assert too_large.status_code == 413
+    assert "16 bytes" in too_large.json()["detail"]
+    assert gateway.STATS["requests"] == 1
 
 
 def test_local_auth_antigravity_route_succeeds_without_openai_file(

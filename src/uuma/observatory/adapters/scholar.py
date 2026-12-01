@@ -1,12 +1,17 @@
 """Scholar agent source adapter for scientific research and literature analysis."""
 from __future__ import annotations
 
+import logging
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
 from ..models import ObservatoryItem, SourceFreshness
 from .base import ObservatorySourceAdapter
+from .scholar_catalog import catalog_progress
+
+logger = logging.getLogger(__name__)
 
 
 class ScholarAdapter(ObservatorySourceAdapter):
@@ -209,145 +214,16 @@ class ScholarAdapter(ObservatorySourceAdapter):
         }
 
     def _get_catalog_pipeline_data(self) -> dict[str, Any]:
-        """Fetch literature catalog counts and Core Graph pipeline parsing status."""
-        total_papers = 3177
-        quarantine_count = 1980
-        visible_papers = 1197
-        pdf_verified = 1697
-        pdf_needs_review = 1467
-        waiting_local = 49
-        active_parse_runs = 0
-        active_jobs = 0
-        collections_count = 0
-
-        paper_verified_count = 726
-        paper_review_count = 434
-        paper_nopdf_count = 37
-        parse_not_started = 1197
-
-        if self.catalog_db.exists():
-            conn = self.safe_sqlite_connect(self.catalog_db)
-            if conn:
-                try:
-                    with conn:
-                        cursor = conn.cursor()
-                        cursor.execute("SELECT COUNT(*) FROM papers")
-                        total_papers = cursor.fetchone()[0]
-
-                        cursor.execute("SELECT COUNT(*) FROM catalog_quarantine")
-                        quarantine_count = cursor.fetchone()[0]
-                        visible_papers = total_papers - quarantine_count
-
-                        cursor.execute(
-                            "SELECT identity_status, COUNT(*) FROM source_file_versions GROUP BY identity_status"
-                        )
-                        for row in cursor.fetchall():
-                            if row[0] == "VERIFIED":
-                                pdf_verified = row[1]
-                            elif row[0] == "NEEDS_REVIEW":
-                                pdf_needs_review = row[1]
-
-                        cursor.execute("SELECT COUNT(*) FROM parse_runs WHERE status='RUNNING'")
-                        active_parse_runs = cursor.fetchone()[0]
-
-                        cursor.execute("SELECT COUNT(*) FROM acquisition_jobs WHERE status IN ('READY', 'RUNNING')")
-                        active_jobs = cursor.fetchone()[0]
-
-                        cursor.execute("SELECT COUNT(*) FROM collections")
-                        collections_count = cursor.fetchone()[0]
-
-                        cursor.execute("SELECT COUNT(*) FROM local_pdf_imports WHERE status='WAITING_LOCAL_FILE'")
-                        waiting_local = cursor.fetchone()[0]
-                except sqlite3.Error:
-                    pass
-
-        paper_level_status = {
-            "catalog_status": {
-                "ACTIVE (可见收录)": visible_papers,
-                "QUARANTINED (衍生隔离)": quarantine_count,
-            },
-            "pdf_status": {
-                "VERIFIED (PDF身份确证)": paper_verified_count,
-                "NEEDS_REVIEW (PDF待复核)": paper_review_count,
-                "NO_PDF (缺PDF文件)": paper_nopdf_count,
-                "WAITING_LOCAL_FILE (iCloud同步中)": waiting_local,
-            },
-            "parse_status": {
-                "NOT_STARTED (待解析/冷入库)": parse_not_started,
-                "RUNNING (正在解析中)": active_parse_runs,
-                "NEEDS_HUMAN (质量门拦截待人工)": 0,
-                "PARSED (已发布解析)": 0,
-            },
-            "review_status": {
-                "CLEAR (无需干预)": paper_verified_count,
-                "NEEDS_REVIEW (待复核总数)": paper_review_count + paper_nopdf_count,
-            },
-            "downstream_status": {
-                "QuickRead (速读评估)": f"0 / {visible_papers} 篇就绪",
-                "PaperSkeleton (骨架提取)": f"0 / {visible_papers} 篇提取",
-            },
-        }
-
-        return {
-            "total_papers": total_papers,
-            "visible_papers": visible_papers,
-            "quarantined_papers": quarantine_count,
-            "pdf_verified": pdf_verified,
-            "pdf_needs_review": pdf_needs_review,
-            "pdf_waiting_local": waiting_local,
-            "paper_verified_count": paper_verified_count,
-            "paper_review_count": paper_review_count,
-            "paper_nopdf_count": paper_nopdf_count,
-            "paper_level_status": paper_level_status,
-            "active_parse_runs": active_parse_runs,
-            "active_jobs": active_jobs,
-            "collections_count": collections_count,
-            "is_parsing_active": bool(active_parse_runs > 0 or active_jobs > 0),
-            "pipeline_verdict": (
-                "当前无后台自动解析运行 (0 排队 / 0 解析运行中)。"
-                "文献总库处于「冷入库就绪」阶段：1197 篇可见论文全部就绪，"
-                "其中 726 篇已完成 PDF 身份确证(VERIFIED)；需将其选入 Collection 发起采集与解析，"
-                "MinerU 两阶段解析流水线才会排队执行。"
-            ),
-            "core_graph_stages": [
-                {
-                    "step": 1,
-                    "name": "发现与导入 (Intake & Search)",
-                    "summary": f"已完成 {visible_papers} 篇可见论文入库 ({quarantine_count} 篇衍生隔离)",
-                    "state": "COMPLETED",
-                },
-                {
-                    "step": 2,
-                    "name": "PDF 身份核验 (Identity Gate)",
-                    "summary": f"{pdf_verified} 份文件 VERIFIED · {pdf_needs_review} 份待核对 · {waiting_local} 份等待本地同步",
-                    "state": "COMPLETED",
-                },
-                {
-                    "step": 3,
-                    "name": "研究集合与任务队列 (Collection Queue)",
-                    "summary": f"{collections_count} 个集合 · {active_jobs} 项排队任务 (需用户显式选入集合触发)",
-                    "state": "IDLE",
-                },
-                {
-                    "step": 4,
-                    "name": "MinerU 两阶段解析 (Parsing)",
-                    "summary": f"{active_parse_runs} 篇正在解析 (两进程：正文、表格、公式、图注提取)",
-                    "state": "IDLE",
-                },
-                {
-                    "step": 5,
-                    "name": "解析质量门 (Quality Gates)",
-                    "summary": "正文块完整性检验与带编号参考文献质量门 (异常拦截至 NEEDS_HUMAN)",
-                    "state": "READY",
-                },
-                {
-                    "step": 6,
-                    "name": "深读与知识图谱 (Skeleton & FieldKG)",
-                    "summary": "QuickRead 速读 · PaperSkeleton 1-4层骨架提取 · FieldKG 知识生长与回写",
-                    "state": "READY",
-                },
-            ],
-        }
+        """Read a consistent snapshot without substituting demo counts."""
+        conn = self.safe_sqlite_connect(self.catalog_db)
+        if conn is not None:
+            try:
+                with closing(conn):
+                    conn.execute("BEGIN")
+                    return catalog_progress(conn)
+            except sqlite3.Error:
+                logger.warning("Could not read Scholar Catalog progress", exc_info=True)
+        return {"available": False}
 
     def _get_fieldkg_data(self) -> dict[str, Any]:
         """Fetch FieldKG and OpenSPG/KAG projection status from catalog.db."""
@@ -420,22 +296,23 @@ class ScholarAdapter(ObservatorySourceAdapter):
             )
         )
 
-        # Part 2. Literature Catalog & Core Graph Pipeline (Processing & Parsing State)
         pipeline_data = self._get_catalog_pipeline_data()
+        stages = pipeline_data.get("stages", [])
+        available = pipeline_data["available"]
+        summary = (
+            f"{pipeline_data['active_papers']} 篇主库论文 · {stages[-1]['completed']} 篇走完全流程"
+            if available else "Catalog 进度暂不可用"
+        )
         items.append(
             ObservatoryItem(
                 agent_id=self.agent_id,
                 item_id="scholar_catalog_pipeline",
-                title="文献总库与 Core Graph 处理流水线 (Catalog & Pipeline)",
+                title="文献总库 · 阅读进度",
                 kind="catalog_pipeline",
-                status="IDLE" if not pipeline_data["is_parsing_active"] else "RUNNING",
-                health="HEALTHY",
-                summary=(
-                    f"可见论文: {pipeline_data['visible_papers']}篇 · "
-                    f"PDF已核验: {pipeline_data['pdf_verified']}份 · "
-                    f"解析中: {pipeline_data['active_parse_runs']}篇 (冷入库就绪，未排队)"
-                ),
-                source_ref="catalog.db & Core Graph (MinerU Pipeline)",
+                status="RUNNING" if any(stage["running"] for stage in stages) else "IDLE",
+                health="HEALTHY" if available else "UNKNOWN",
+                summary=summary,
+                source_ref="catalog.db",
                 payload=pipeline_data,
             )
         )

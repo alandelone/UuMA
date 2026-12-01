@@ -148,6 +148,14 @@ foreach ($property in $release.dependency_versions.PSObject.Properties) {
 if ((Get-ReleaseFileDigest $ManifestPath) -ne $manifestDigest) {
     throw 'The active release manifest changed during admission.'
 }
+if ($null -ne $release.runtime_environment) {
+    foreach ($name in @('RSTV4_DSPY_TASKS', 'LITELLM_MODE')) {
+        $property = $release.runtime_environment.PSObject.Properties[$name]
+        if ($property) {
+            [Environment]::SetEnvironmentVariable($name, [string]$property.Value, 'Process')
+        }
+    }
+}
 [ordered]@{
     kind = 'FIXED_RELEASE'; manifest = $ManifestPath; manifest_sha256 = $manifestDigest;
     data_root = $dataRoot; engine_root = $engineRoot; parser_engine_root = $parserRoot;

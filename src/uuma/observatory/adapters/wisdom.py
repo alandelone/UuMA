@@ -659,6 +659,32 @@ class WisdomAdapter(ObservatorySourceAdapter):
         for it in items:
             if it.item_id == item_id:
                 return it
+        if item_id.startswith("wisdom_orbit_"):
+            target_orbit_id = item_id.removeprefix("wisdom_orbit_")
+            for it in items:
+                p = it.payload or {}
+                candidates = list(p.get("investigations") or [])
+                if p.get("orbit_info"):
+                    candidates.append(p["orbit_info"])
+                for orb in candidates:
+                    if orb and orb.get("orbit_id") == target_orbit_id:
+                        return ObservatoryItem(
+                            agent_id="wisdom-oldman",
+                            item_id=item_id,
+                            title="调查轨道: " + (orb.get("question_text") or target_orbit_id),
+                            kind="knowledge_orbit",
+                            status=orb.get("status", "UNKNOWN"),
+                            updated_at=orb.get("updated_at"),
+                            summary=orb.get("stop_reason") or it.summary,
+                            source_ref=it.source_ref,
+                            payload={
+                                "orbit_info": orb,
+                                "title": orb.get("question_text") or target_orbit_id,
+                                "runtime": p.get("runtime"),
+                                "parent_topic_id": it.item_id if it.kind == "knowledge_topic" else None,
+                                "parent_topic_title": it.title if it.kind == "knowledge_topic" else None,
+                            },
+                        )
         return None
 
     def workspace_status(self, items: list[ObservatoryItem]) -> str:

@@ -13,8 +13,10 @@ from pathlib import Path
 
 
 class Session:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, *, defer_progress: bool = False):
         self.root = root.resolve()
+        self._defer_progress = defer_progress
+        self._progress_pending = False
         directory = self.root / ".uuma-local"
         directory.mkdir(exist_ok=True)
         self.db = sqlite3.connect(directory / "uuma.db", timeout=30)
@@ -36,7 +38,20 @@ class Session:
             (datetime.now(UTC).isoformat(), kind, json.dumps(payload)),
         )
         self.db.commit()
-        self.progress()
+        self._progress_pending = True
+        if not self._defer_progress:
+            self.flush_progress()
+
+    def flush_progress(self):
+        """Rebuild the complete display after a bounded group of durable events.
+
+        Only the derived Markdown projection is deferred. Journal commits, source
+        snapshots and handoff/close checks always run synchronously and unchanged.
+        The caller must flush before declaring the managed operation complete.
+        """
+        if self._progress_pending:
+            self.progress()
+            self._progress_pending = False
 
     def progress(self):
         path = self.root / "active-session" / "progress.md"
@@ -108,6 +123,7 @@ class Session:
                 not name
                 or name.startswith((".uuma-local/", ".venv/"))
                 or name in {"active-session/progress.md", "active-session/HANDOFF.md"}
+                or (name.startswith("active-session/.progress.md.") and name.endswith(".tmp"))
             ):
                 continue
             path = self.root / name

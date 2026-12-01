@@ -146,6 +146,12 @@ def read_wisdom_snapshot(database: str) -> dict:
             runtime["kag_status"] = "READY" if health.get("ready") is True else "UNAVAILABLE"
         except (OSError, ValueError):
             runtime["kag_status"] = "UNAVAILABLE"
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:8787/health", timeout=2) as response:
+                chatgpt_health = json.load(response)
+            runtime["server_chatgpt_tunnel"] = "READY" if chatgpt_health.get("worker_healthy") is True else "UNHEALTHY"
+        except (OSError, ValueError):
+            runtime["server_chatgpt_tunnel"] = "UNAVAILABLE"
         runtime["failed_alerts"] = [
             {"orbit_id": orbit["orbit_id"], **orbit["alert_delivery"]}
             for orbit in orbits
@@ -155,6 +161,73 @@ def read_wisdom_snapshot(database: str) -> dict:
                 "runtime": runtime}
     finally:
         connection.close()
+
+
+def probe_workstation_bridges() -> dict[str, dict]:
+    """Inspect local Chrome Extension and ChatGPT bridges from workstation."""
+    import json
+    import urllib.request
+    from pathlib import Path
+
+    bridges: dict[str, dict] = {}
+    chatgpt = {"service": "uuma-chatgpt-bridge", "status": "UNAVAILABLE", "worker_healthy": False, "port": 8787}
+    try:
+        req = urllib.request.Request("http://127.0.0.1:8787/health", headers={"User-Agent": "UuMA-Observatory"})
+        with urllib.request.urlopen(req, timeout=1.5) as resp:
+            if resp.status == 200:
+                data = json.load(resp)
+                chatgpt["status"] = "READY" if data.get("worker_healthy") else "UNHEALTHY"
+                chatgpt["worker_healthy"] = bool(data.get("worker_healthy"))
+                chatgpt["last_error"] = data.get("last_error")
+    except Exception as exc:
+        chatgpt["error"] = str(exc)
+    bridges["chatgpt_bridge"] = chatgpt
+
+    xhs = {
+        "service": "xhs-extension-bridge",
+        "status": "UNAVAILABLE",
+        "connected": False,
+        "paired": False,
+        "port": 17863,
+    }
+    try:
+        req = urllib.request.Request("http://127.0.0.1:17863/health", headers={"User-Agent": "UuMA-Observatory"})
+        with urllib.request.urlopen(req, timeout=1.5) as resp:
+            if resp.status == 200:
+                xhs["status"] = "READY"
+        settings_paths = [
+            Path(r"C:\Users\Alandelone\CodeSpace_Local\multimode_data_process\data\xhs_extension_bridge\settings.json"),
+            Path.home() / "CodeSpace_Local" / "multimode_data_process" / "data" / "xhs_extension_bridge" / "settings.json",
+        ]
+        local_key = None
+        for sp in settings_paths:
+            if sp.is_file():
+                try:
+                    s_data = json.loads(sp.read_text(encoding="utf-8"))
+                    local_key = s_data.get("local_key")
+                    if local_key:
+                        break
+                except Exception:
+                    pass
+        if local_key:
+            rpc_req = urllib.request.Request(
+                "http://127.0.0.1:17863/rpc/status",
+                headers={"Authorization": f"Bearer {local_key}", "User-Agent": "UuMA-Observatory"},
+            )
+            with urllib.request.urlopen(rpc_req, timeout=1.5) as resp:
+                if resp.status == 200:
+                    data = json.load(resp)
+                    xhs["connected"] = (data.get("status") == "connected")
+                    xhs["paired"] = bool(data.get("paired"))
+                    xhs["extension_id"] = data.get("extension_id")
+                    current_job = data.get("current_job") or {}
+                    if current_job:
+                        xhs["last_job_stage"] = current_job.get("stage")
+                        xhs["last_job_message"] = current_job.get("message")
+    except Exception as exc:
+        xhs["error"] = str(exc)
+    bridges["xhs_bridge"] = xhs
+    return bridges
 
 
 class RemoteWisdomReader:
@@ -196,6 +269,7 @@ class RemoteWisdomReader:
                         or not isinstance(snapshot.get("topics"), list)
                         or not isinstance(snapshot.get("orbits"), list)):
                     raise TypeError("Invalid remote Wisdom snapshot")
+                snapshot.setdefault("runtime", {}).update(probe_workstation_bridges())
                 self.snapshot = snapshot
                 self.error = None
             except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as exc:
@@ -211,14 +285,26 @@ def snapshot_items(snapshot: dict, view_base_url: str, view_token: str) -> list[
     if runtime:
         failed = len(runtime.get("failed_alerts") or [])
         ready = runtime.get("kag_status") == "READY"
+        chatgpt_bridge = runtime.get("chatgpt_bridge") or {}
+        xhs_bridge = runtime.get("xhs_bridge") or {}
+        chatgpt_ready = chatgpt_bridge.get("status") == "READY" and chatgpt_bridge.get("worker_healthy")
+        xhs_ready = xhs_bridge.get("status") == "READY" and xhs_bridge.get("connected")
+
+        status_parts = []
+        status_parts.append("KAG 可用" if ready else "KAG 离线/未启动")
+        status_parts.append("XHS 桥接: 正常连接" if xhs_ready else "XHS 桥接: 离线")
+        status_parts.append("ChatGPT 桥接: 正常" if chatgpt_ready else "ChatGPT 桥接: 离线")
+        if failed:
+            status_parts.append(f"{failed} 条告警投递失败")
+        summary = " · ".join(status_parts) + "。历史研究状态单独保留。"
+
         items.append({
             "agent_id": "wisdom-oldman", "item_id": "wisdom_runtime_health",
-            "title": "当前服务与告警投递", "kind": "wisdom_runtime",
+            "title": "当前服务、桥接通道与告警投递", "kind": "wisdom_runtime",
             "status": "READY" if ready and not failed else "WARNING",
             "updated_at": runtime.get("checked_at"),
-            "summary": ("KAG 当前可用" if ready else "KAG 当前不可用或尚未确认")
-                       + f"；{failed} 条关键告警投递失败。历史研究状态单独保留。",
-            "source_ref": "alandelone-server-001:KAG health & wisdom.db",
+            "summary": summary,
+            "source_ref": "alandelone-server-001 & workstation:KAG, bridges & wisdom.db",
             "payload": {"runtime": runtime},
         })
     topics = snapshot["topics"]
