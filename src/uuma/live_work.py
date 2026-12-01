@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
+from json import dumps
 from typing import Any
 from urllib.parse import quote
 
@@ -359,21 +360,46 @@ class LiveWorkLoop:
         if action is None:
             raise ConflictError("Choose a scoped verbal Action before recording a note.")
         node = next(node for node in graph["nodes"] if node["id"] == node_id)
-        items = (node.get("tags") or {}).get("daily_outline") or []
         item_id = "live-work:" + operation_id
-        existing = next((item for item in items if item["id"] == item_id), None)
-        if existing:
-            if existing["text"] != text:
-                raise ConflictError("That note operation already recorded different text.")
-            return {"node_id": node_id, "note_id": item_id, "graph_version": graph["graph_version"]}
-        if graph["graph_version"] != revision:
-            raise ConflictError("The outline changed. Read the current Graph before adding the note.")
+        return self._append_outline(node, graph["graph_version"], revision,
+                                    [{"id": item_id, "text": text}], "note_id")
+
+    def record_plan(self, node_id: str, revision: int, decision: str, steps: list[str]) -> dict:
+        graph = self.graph.request("/api/v2/graph")
+        node = next((item for item in graph["nodes"] if item["id"] == node_id), None)
+        if (not node or node["work_type"] != "ACTION" or node.get("archived")
+                or node["status"] in {"DONE", "CANCELLED", "SUPERSEDED"}):
+            raise ConflictError("Choose a current L4 Action to record its plan.")
+        content = dumps([decision, steps], ensure_ascii=False).encode()
+        plan_id = "live-plan:" + sha256(content).hexdigest()[:32]
+        additions = [{"id": plan_id, "text": decision}, *(
+            {"id": f"{plan_id}:{index}", "parent_id": plan_id, "text": step}
+            for index, step in enumerate(steps, start=1)
+        )]
+        return self._append_outline(node, graph["graph_version"], revision, additions, "plan_id")
+
+    def _append_outline(
+        self, node: dict, current_version: int, revision: int, additions: list[dict], id_key: str,
+    ) -> dict:
+        items = (node.get("tags") or {}).get("daily_outline") or []
+        by_id = {item["id"]: item for item in items}
+        item_id = additions[0]["id"]
+        node_id = node["id"]
+        if any(item["id"] in by_id for item in additions):
+            if not all(
+                item["id"] in by_id and all(by_id[item["id"]].get(k) == v for k, v in item.items())
+                for item in additions
+            ):
+                raise ConflictError("That outline entry already exists with different content.")
+            return {"node_id": node_id, id_key: item_id, "graph_version": current_version}
+        if current_version != revision:
+            raise ConflictError("The outline changed. Read the current Graph before adding to it.")
         receipt = self.graph.request(
             "/api/v2/daily/tasks/" + quote(node_id, safe="") + "/outline",
-            {"expected_graph_version": revision, "items": [*items, {"id": item_id, "text": text}]},
+            {"expected_graph_version": revision, "items": [*items, *additions]},
             method="PUT",
         )
-        return {"node_id": node_id, "note_id": item_id, "graph_version": receipt["graph_version"]}
+        return {"node_id": node_id, id_key: item_id, "graph_version": receipt["graph_version"]}
 
     def dispatch(
         self, assignment_id: str, *, auth: tuple[str, str] | None = None,

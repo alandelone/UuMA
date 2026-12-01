@@ -209,6 +209,11 @@ def test_voice_dispatch_yields_to_daily_and_result_can_be_reviewed_after_reconne
         assert graph.get(f"/api/v2/nodes/{line_a}").json()["status"] == "DONE"
 
         unclear = add_action("Check serial numbers", parent_id=project_b, description="")
+        draft_plan = api.post("/control/live-work/plan", headers=headers, json={
+            "node_id": unclear, "expected_graph_version": graph_version(),
+            "decision": "Identify the selected devices first.", "steps": ["List the devices"],
+        })
+        assert draft_plan.is_success, draft_plan.text
         response = api.post("/control/live-work/scope", headers=headers, json={
             "node_id": unclear, "expected_graph_version": graph_version(),
             "description": "Check the serial numbers of the three selected devices.",
@@ -265,3 +270,24 @@ def test_voice_dispatch_yields_to_daily_and_result_can_be_reviewed_after_reconne
         ).json() == note.json()
         outline = graph.get(f"/api/v2/nodes/{verbal}").json()["tags"]["daily_outline"]
         assert len(outline) == 1 and outline[0]["text"] == note_request["text"]
+
+        plan_request = {
+            "node_id": verbal, "expected_graph_version": graph_version(),
+            "decision": "Record the time against the office clock.",
+            "steps": ["Read the timestamp", "Enter it in the pickup log"],
+        }
+        plan = api.post("/control/live-work/plan", headers=headers, json=plan_request)
+        assert plan.is_success, plan.text
+        assert api.post(
+            "/control/live-work/plan", headers=headers, json=plan_request,
+        ).json() == plan.json()
+        saved = graph.get(f"/api/v2/nodes/{verbal}").json()["tags"]["daily_outline"]
+        assert saved[0] == outline[0]
+        assert [item["text"] for item in saved[1:]] == [
+            plan_request["decision"], *plan_request["steps"],
+        ]
+        assert all(item["parent_id"] == plan.json()["plan_id"] for item in saved[2:])
+        stale = api.post("/control/live-work/plan", headers=headers, json={
+            **plan_request, "decision": "A different decision",
+        })
+        assert stale.status_code == 409

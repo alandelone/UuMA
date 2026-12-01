@@ -6,10 +6,10 @@ import asyncio
 import logging
 import os
 from contextlib import asynccontextmanager, suppress
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
 
 from .live_work import LiveWorkLoop
 from .service import ControlPlane, ControlPlaneError
@@ -52,6 +52,15 @@ class NoteRequest(BaseModel):
     expected_graph_version: int = Field(ge=1)
     operation_id: str = Field(min_length=1, max_length=36)
     text: str = Field(min_length=1, max_length=5000)
+
+
+class PlanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    node_id: str = Field(min_length=1, max_length=200)
+    expected_graph_version: int = Field(ge=1)
+    decision: str = Field(min_length=1, max_length=5000)
+    steps: list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1,
+                                                 max_length=5000)]] = Field(max_length=30)
 
 
 def live_work_router(control: ControlPlane, control_auth) -> APIRouter:
@@ -124,6 +133,12 @@ def live_work_router(control: ControlPlane, control_auth) -> APIRouter:
     def note(body: NoteRequest):
         return loop().record_note(
             body.node_id, body.expected_graph_version, body.operation_id, body.text,
+        )
+
+    @router.post("/plan")
+    def plan(body: PlanRequest):
+        return loop().record_plan(
+            body.node_id, body.expected_graph_version, body.decision, body.steps,
         )
 
     @router.post("/complete")
