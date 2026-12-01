@@ -21,6 +21,12 @@ monitoring, recovery and installation on 2026-10-20. Hermes owns Telegram recept
 - Launches use a headless console and a per-service mutex. Running services are
   reused. Live recovery verifies process ownership, preserves old deployment state,
   and retains the shared Hermes dashboard and state daemon.
+- The Windows `UuMA Wisdom Document View` task owns the SSH tunnel for
+  `http://127.0.0.1:8767/health`. It runs the `wisdom_view_tunnel` command from the
+  workstation profile under a headless console. The server owns the view and its database.
+  Run `scripts/install-wisdom-view-tunnel-task.ps1` to migrate the old task action.
+  The installer backs up the task XML, preserves its triggers and settings, and checks
+  the health response before accepting the change.
 - New runner logs are under `.uuma-local/windows-service-logs/` to avoid packaged
   application redirection of LocalAppData. Existing Observatory logs stay under
   `%LOCALAPPDATA%/UuMA/logs/`. Live component logs stay in its repository's
