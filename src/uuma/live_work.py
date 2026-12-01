@@ -124,6 +124,32 @@ def project_actions(
     return actions
 
 
+def recommend_action(
+    actions: list[dict], daily: dict, mode: str, project_id: str | None = None,
+) -> dict | None:
+    active_id = (daily.get("active") or {}).get("node_id")
+    previous_id = (daily.get("intervals") or [{}])[-1].get("node_id")
+    parked_chain = next((
+        action["chain_id"] for action in actions
+        if action["node_id"] == (active_id or previous_id) and action["status"] in WAITING
+    ), None)
+    candidates = [
+        action for action in actions
+        if action["status"] in READY and (mode == "ANY" or action["mode"] in {mode, "ANY"})
+        and action["portfolio_role"] != "PARKED"
+        and (not project_id or action["project_id"] == project_id)
+    ]
+    candidates.sort(key=lambda action: (
+        action["node_id"] != active_id,
+        action["status"] == "UNCLEAR",
+        action["chain_id"] == parked_chain,
+        {"MAIN": 0, "SUPPORT": 1}.get(action["portfolio_role"], 2),
+        action["deadline"] or "9999",
+        action["node_id"],
+    ))
+    return next(iter(candidates), None)
+
+
 class LiveWorkLoop:
     def __init__(self, control: ControlPlane | ControlClient, graph: YoncAssignmentClient):
         self.control = control
@@ -193,30 +219,11 @@ class LiveWorkLoop:
                 action["status"] = "BLOCKED"
             action["run_status"] = run_state
         active = next((action for action in actions if action["node_id"] == active_id), None)
-        previous_id = (daily.get("intervals") or [{}])[-1].get("node_id")
-        parked_chain = next((
-            action["chain_id"] for action in actions
-            if action["node_id"] == (active_id or previous_id) and action["status"] in WAITING
-        ), None)
-        candidates = [
-            action for action in actions
-            if action["status"] in READY and (mode == "ANY" or action["mode"] in {mode, "ANY"})
-            and action["portfolio_role"] != "PARKED"
-            and (not project_id or action["project_id"] == project_id)
-        ]
-        candidates.sort(key=lambda action: (
-            action["node_id"] != active_id,
-            action["status"] == "UNCLEAR",
-            action["chain_id"] == parked_chain,
-            {"MAIN": 0, "SUPPORT": 1}.get(action["portfolio_role"], 2),
-            action["deadline"] or "9999",
-            action["node_id"],
-        ))
         return {
             "graph_version": graph["graph_version"],
             "focus_revision": daily["revision"],
             "active": active,
-            "next": next(iter(candidates), None),
+            "next": recommend_action(actions, daily, mode, project_id),
             "reviews": [action for action in actions if action["status"] == "REVIEW_NEEDED"],
             "check_waits": [
                 action for action in actions
