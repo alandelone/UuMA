@@ -14,7 +14,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from .models import TaskContract, VerificationDecision
-from .service import ConflictError, ControlPlane, PolicyDeniedError
+from .service import ConflictError, ContractValidationError, ControlPlane, PolicyDeniedError
 
 
 class YoncAssignmentClient:
@@ -31,12 +31,12 @@ class YoncAssignmentClient:
             os.getenv("YONC_ORCHESTRATOR_TOKEN", ""),
         )
 
-    def request(self, path: str, payload: dict | None = None) -> dict:
+    def request(self, path: str, payload: dict | None = None, *, method: str | None = None) -> dict:
         request = Request(
             self.base_url + path,
             data=json.dumps(payload).encode() if payload is not None else None,
             headers={"Authorization": "Bearer " + self.token, "Content-Type": "application/json"},
-            method="POST" if payload is not None else "GET",
+            method=method or ("POST" if payload is not None else "GET"),
         )
         try:
             with urlopen(request, timeout=30) as response:
@@ -71,7 +71,7 @@ class YoncAssignmentBridge:
         )
         return result["assignment"]
 
-    def prepare(self, assignment_id: str) -> dict[str, Any]:
+    def prepare(self, assignment_id: str, *, include_scope: bool = False) -> dict[str, Any]:
         """Create/route/assign exactly the user's accepted Action; execution starts separately."""
         detail = self.client.request(self._path(assignment_id))
         assignment = detail["assignment"]
@@ -85,10 +85,20 @@ class YoncAssignmentBridge:
         ):
             raise PolicyDeniedError("A persisted user allocation decision is required.")
         scope = f"yonc:{assignment['database_id']}:{assignment_id}:{assignment['dispatch_round']}"
+        contract = assignment["task_contract"]
+        if include_scope:
+            captured = assignment["context"]
+            document = json.dumps({
+                key: captured.get(key) for key in ("description", "start_cue", "inputs", "done_when")
+            }, ensure_ascii=False)
+            objective = contract["objective"] + "\n\nApproved YONC Action scope:\n" + document
+            if len(objective) > 8000:
+                raise ContractValidationError("The approved objective and scope exceed 8000 characters.")
+            contract = {**contract, "objective": objective}
         task = self.control.create_task(
             TaskContract(
                 title=assignment["context"]["title"][:240],
-                **assignment["task_contract"],
+                **contract,
                 acceptance_authority="USER",
                 external_project_ref=f"yonc://{assignment['database_id']}",
                 external_task_ref=f"yonc://{assignment['database_id']}/nodes/{assignment['node_id']}",

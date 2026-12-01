@@ -4,6 +4,7 @@ import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote, urlencode
 
 from mcp.server.fastmcp import FastMCP
 
@@ -38,6 +39,141 @@ def _control_plane() -> ControlPlane | ControlClient:
 def _assert_orchestrator() -> None:
     if os.environ.get("UUMA_AGENT_ID", "").strip() != "orchestrator":
         raise PermissionError("The Control MCP is restricted to the Orchestrator profile.")
+
+
+@mcp.tool()
+def live_work_next(mode: str = "AT_DESK", project_id: str = "") -> dict[str, Any]:
+    """Read Yonc's current focus, the next Action, waiting lines and deliveries to review."""
+    _assert_orchestrator()
+    from .live_work import LiveWorkLoop
+    from .yonc_assignments import YoncAssignmentClient
+
+    control = _control_plane()
+    if isinstance(control, ControlClient):
+        query = urlencode({"mode": mode, **({"project_id": project_id} if project_id else {})})
+        return control.request("GET", "/control/live-work?" + query)
+    return LiveWorkLoop(control, YoncAssignmentClient.from_env()).snapshot(mode, project_id or None)
+
+
+@mcp.tool()
+def live_work_focus(node_id: str, expected_revision: int) -> dict[str, Any]:
+    """Start the user's chosen ready Action as the sole Daily focus at the displayed revision."""
+    _assert_orchestrator()
+    from .live_work import LiveWorkLoop
+    from .yonc_assignments import YoncAssignmentClient
+
+    control = _control_plane()
+    if isinstance(control, ControlClient):
+        return control.request("POST", "/control/live-work/focus", {
+            "node_id": node_id, "expected_revision": expected_revision,
+        })
+    return LiveWorkLoop(control, YoncAssignmentClient.from_env()).focus(node_id, expected_revision)
+
+
+@mcp.tool()
+def live_work_dispatch(assignment_id: str) -> dict[str, Any]:
+    """Start one existing human-approved Yonc allocation on a durable UuMA Run, then return."""
+    _assert_orchestrator()
+    from .live_work import LiveWorkLoop
+    from .yonc_assignments import YoncAssignmentClient
+
+    control = _control_plane()
+    if isinstance(control, ControlClient):
+        key = quote(assignment_id, safe="")
+        return control.request("POST", f"/control/live-work/assignments/{key}/dispatch")
+    return LiveWorkLoop(control, YoncAssignmentClient.from_env()).dispatch(assignment_id)
+
+
+@mcp.tool()
+def live_work_save_scope(
+    node_id: str, expected_graph_version: int, description: str, start_cue: str,
+    done_when: str, inputs: list[str] | None = None,
+) -> dict[str, Any]:
+    """Save scope for an unassigned Action after the user explicitly confirms the exact wording."""
+    _assert_orchestrator()
+    from .live_work import LiveWorkLoop
+    from .live_work_api import ScopeRequest
+    from .yonc_assignments import YoncAssignmentClient
+
+    body = ScopeRequest(
+        node_id=node_id, expected_graph_version=expected_graph_version,
+        description=description, start_cue=start_cue, done_when=done_when, inputs=inputs,
+    )
+    control = _control_plane()
+    if isinstance(control, ControlClient):
+        return control.request("POST", "/control/live-work/scope", body.model_dump(mode="json"))
+    return LiveWorkLoop(control, YoncAssignmentClient.from_env()).save_scope(
+        node_id, expected_graph_version,
+        body.model_dump(exclude={"node_id", "expected_graph_version"}, exclude_none=True),
+    )
+
+
+@mcp.tool()
+def live_work_physical_wait(
+    node_id: str, expected_graph_version: int, operation_id: str, note: str,
+    wait_until: str | None = None,
+) -> dict[str, Any]:
+    """Park a human Action until an ISO time, or clear its wait after the user checks it."""
+    _assert_orchestrator()
+    from .live_work import LiveWorkLoop
+    from .live_work_api import WaitRequest
+    from .yonc_assignments import YoncAssignmentClient
+
+    body = WaitRequest.model_validate({
+        "node_id": node_id, "expected_graph_version": expected_graph_version,
+        "operation_id": operation_id, "note": note, "wait_until": wait_until,
+    })
+    control = _control_plane()
+    if isinstance(control, ControlClient):
+        return control.request("POST", "/control/live-work/physical-wait",
+                               body.model_dump(mode="json"))
+    return LiveWorkLoop(control, YoncAssignmentClient.from_env()).physical_wait(
+        node_id, expected_graph_version, operation_id, note, body.wait_until,
+    )
+
+
+@mcp.tool()
+def live_work_record_note(
+    node_id: str, expected_graph_version: int, operation_id: str, text: str,
+) -> dict[str, Any]:
+    """Append the user's confirmed wording to a scoped verbal Action's Daily notes."""
+    _assert_orchestrator()
+    from .live_work import LiveWorkLoop
+    from .live_work_api import NoteRequest
+    from .yonc_assignments import YoncAssignmentClient
+
+    body = NoteRequest(
+        node_id=node_id, expected_graph_version=expected_graph_version,
+        operation_id=operation_id, text=text,
+    )
+    control = _control_plane()
+    if isinstance(control, ControlClient):
+        return control.request("POST", "/control/live-work/note", body.model_dump(mode="json"))
+    return LiveWorkLoop(control, YoncAssignmentClient.from_env()).record_note(
+        node_id, expected_graph_version, operation_id, body.text,
+    )
+
+
+@mcp.tool()
+def live_work_complete(
+    node_id: str, expected_graph_version: int, operation_id: str, note: str,
+) -> dict[str, Any]:
+    """Record an explicit user completion report for a scoped human or verbal Action."""
+    _assert_orchestrator()
+    from .live_work import LiveWorkLoop
+    from .live_work_api import ActionDecisionRequest
+    from .yonc_assignments import YoncAssignmentClient
+
+    body = ActionDecisionRequest(
+        node_id=node_id, expected_graph_version=expected_graph_version,
+        operation_id=operation_id, note=note,
+    )
+    control = _control_plane()
+    if isinstance(control, ControlClient):
+        return control.request("POST", "/control/live-work/complete", body.model_dump(mode="json"))
+    return LiveWorkLoop(control, YoncAssignmentClient.from_env()).complete(
+        body.node_id, body.expected_graph_version, body.operation_id, body.note,
+    )
 
 
 @mcp.tool()

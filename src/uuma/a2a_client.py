@@ -36,8 +36,11 @@ def _transport_endpoint(endpoint: str) -> str:
     return target + parsed.path
 
 
-def call(binding: dict, method: str, params: dict, request_id: str):
-    identity, token = credential()
+def call(
+    binding: dict, method: str, params: dict, request_id: str, *,
+    auth: tuple[str, str] | None = None,
+):
+    identity, token = auth or credential()
     if identity != "orchestrator":
         raise PermissionError("Execution dispatch requires the control identity")
     result = ControlClient(_transport_endpoint(binding["endpoint"]), identity, token).request(
@@ -56,7 +59,7 @@ def call(binding: dict, method: str, params: dict, request_id: str):
     return result["result"]
 
 
-def send_run(binding: dict, run: dict):
+def send_run(binding: dict, run: dict, *, auth: tuple[str, str] | None = None):
     from a2a.types.a2a_pb2 import Message, Part, Role, SendMessageRequest
     from google.protobuf.json_format import MessageToDict
 
@@ -71,7 +74,8 @@ def send_run(binding: dict, run: dict):
         metadata={"uuma_run_id": run["run_id"], "execution_epoch": epoch},
     )
     request.configuration.return_immediately = True
-    return call(binding, "SendMessage", MessageToDict(request), message_id)
+    args = (binding, "SendMessage", MessageToDict(request), message_id)
+    return call(*args, auth=auth) if auth is not None else call(*args)
 
 
 def send_knowledge_consultation(binding: dict, receipt: dict):

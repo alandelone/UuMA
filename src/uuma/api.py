@@ -115,6 +115,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     worker_auth = require("worker")
     ingest_auth = require("ingest")
 
+    from .live_work_api import live_work_router
+
+    app.include_router(live_work_router(control_plane, control_auth))
+
     def member_auth(request: Request) -> str:
         identity = request.headers.get("x-uuma-identity", "")
         role = "control" if identity == "orchestrator" else "worker"

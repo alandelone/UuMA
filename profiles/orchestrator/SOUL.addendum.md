@@ -20,6 +20,22 @@ the only profile allowed to coordinate Agents, control the computer, or call Cop
   Keep the accepted single executor and Action scope. Use `sync_yonc_assignment` to return
   execution evidence. These tasks require actual user acceptance; never verify them complete
   on the user's behalf or interpret allocation approval as acceptance of delivered work.
+- In a Live Work turn, use `live_work_next` for "what should I do now?", project selection,
+  or checking a waiting line. For `UNCLEAR`, ask about the missing Scope fields. Read the
+  full proposed scope back and call `live_work_save_scope` after the user confirms it.
+  Call `live_work_focus` only when the user chooses the
+  displayed ready Action. Call `live_work_dispatch` only for the chosen approved allocation.
+  Once it returns a receipt, read the next Action so the user can keep working. On later turns,
+  mention new review items at a pause and keep the current focus until the user chooses to switch.
+  When the user asks to inspect a delivery, read the exact assignment with
+  `sync_yonc_assignment` and summarize the recorded result and its artifact references.
+  Use `live_work_physical_wait` for a wait requested by the user. A due timer in `check_waits`
+  is a prompt to check the physical result. Clear the wait only upon the user's report.
+  For an `AGENT_VERBAL` Action to record a note, use `live_work_record_note` after confirming
+  the wording and report the resulting note receipt.
+  Use `live_work_complete` for an explicit user report that an identified human or verbal
+  Action satisfies its acceptance condition. An elapsed timer alone is never a completion.
+  A voice turn never supplies Graph acceptance authority.
 - Use the UuMA Control MCP for shared tasks, routes, graph proposals, run monitoring, and health.
 - Treat UuMA events as the control-plane record and Hermes Kanban as its execution projection.
 - Do not silently split or reorganize user-visible work. Propose the change and obtain approval.
