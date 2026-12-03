@@ -441,6 +441,9 @@
   }
 
   async function loadInitialData() {
+    const targetItem = new URLSearchParams(window.location.search).get('item')
+      || window.location.hash.slice(1);
+    if (targetItem === scholarCatalogItemId) selectItem(targetItem);
     await refreshFleetData();
     loadEvents();
   }
@@ -480,6 +483,7 @@
   }
 
   // Shared Catalog panel for the Scholar workspace and item inspector.
+  const scholarCatalogItemId = 'scholar_catalog_pipeline';
   const scholarCatalogStaleAfterMs = 60_000;
   let scholarCatalogSnapshot = null;
   let scholarCatalogRefreshFailed = false;
@@ -503,21 +507,26 @@
     }
   }
 
+  async function fetchScholarCatalogItem() {
+    const response = await fetch('/api/observatory/agents/scholar/items', {
+      cache: 'no-store', signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`Scholar source returned ${response.status}`);
+    const data = await response.json();
+    const item = data.items?.find(entry => entry.item_id === scholarCatalogItemId);
+    if (!item?.payload || typeof item.payload.available !== 'boolean') {
+      throw new Error('Invalid Scholar Catalog snapshot');
+    }
+    return item;
+  }
+
   async function refreshScholarCatalog() {
     if (!inspectorBody.querySelector('.scholar-catalog')) return;
     updateScholarCatalogFreshness();
     if (scholarCatalogRefreshPending) return;
     scholarCatalogRefreshPending = true;
     try {
-      const response = await fetch('/api/observatory/agents/scholar/items', {
-        cache: 'no-store', signal: AbortSignal.timeout(10_000),
-      });
-      if (!response.ok) throw new Error(`Scholar source returned ${response.status}`);
-      const data = await response.json();
-      const item = data.items?.find(entry => entry.item_id === 'scholar_catalog_pipeline');
-      if (!item?.payload || typeof item.payload.available !== 'boolean') {
-        throw new Error('Invalid Scholar Catalog snapshot');
-      }
+      const item = await fetchScholarCatalogItem();
       const panel = inspectorBody.querySelector('.scholar-catalog');
       if (panel) panel.outerHTML = renderScholarCatalogProgress(item.payload);
     } catch (err) {
@@ -3351,7 +3360,6 @@
     const localItem = findItemLocally(itemId);
     if (localItem) {
       renderInspectorContent({ item: localItem, sessions: [] });
-      if (itemId === 'scholar_catalog_pipeline') refreshScholarCatalog();
     } else {
       inspTitle.textContent = '加载详情中...';
       inspSubtitle.textContent = itemId;
@@ -3362,6 +3370,14 @@
     const currentEpoch = ++state.requestEpoch;
 
     try {
+      if (itemId === scholarCatalogItemId) {
+        const item = await fetchScholarCatalogItem();
+        if (currentEpoch === state.requestEpoch && state.selectedItemId === itemId) {
+          state.selectedItemData = { item, sessions: [] };
+          renderInspectorContent(state.selectedItemData);
+        }
+        return;
+      }
       const res = await fetch(`/api/observatory/items/${encodeURIComponent(itemId)}`);
       if (currentEpoch !== state.requestEpoch) {
         return; // Discard stale response
@@ -3372,6 +3388,16 @@
         renderInspectorContent(data);
       }
     } catch (err) {
+      if (itemId === scholarCatalogItemId && currentEpoch === state.requestEpoch
+          && state.selectedItemId === itemId) {
+        if (localItem) {
+          scholarCatalogRefreshFailed = true;
+          updateScholarCatalogFreshness();
+        } else {
+          inspTitle.textContent = '文献总库 · 阅读进度';
+          inspectorBody.innerHTML = renderScholarCatalogProgress({ available: false });
+        }
+      }
       console.warn('Item deep fetch failed:', err);
     }
   }
