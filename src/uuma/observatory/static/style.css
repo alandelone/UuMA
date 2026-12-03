@@ -854,6 +854,54 @@ body.is-resizing-inspector {
   color: var(--text-primary, #f1f5f9);
 }
 
+.scholar-catalog-readback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 5px 0 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.scholar-catalog-freshness {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+.scholar-catalog-freshness[data-catalog-freshness="fresh"] {
+  color: var(--accent-green);
+}
+
+.scholar-catalog-blockers {
+  margin: 9px 0 6px;
+  padding: 6px 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 4px;
+}
+
+.scholar-catalog-blockers h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+}
+
+.scholar-catalog-blockers ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scholar-catalog-blockers li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  font-size: 11px;
+}
+
 .scholar-catalog-total,
 .scholar-catalog-stage {
   display: grid;
@@ -901,19 +949,20 @@ body.is-resizing-inspector {
   display: none;
 }
 
-.scholar-catalog-job[data-status="queued"][data-nonzero="true"] {
+.scholar-catalog-job[data-status="queued"] {
   color: var(--accent-blue);
 }
 
-.scholar-catalog-job[data-status="running"][data-nonzero="true"] {
+.scholar-catalog-job[data-status="running"] {
   color: var(--accent-green);
 }
 
-.scholar-catalog-job[data-status="needs_review"][data-nonzero="true"] {
+.scholar-catalog-job[data-status="needs_review"],
+.scholar-catalog-job[data-status="source_review"] {
   color: var(--accent-amber);
 }
 
-.scholar-catalog-job[data-status="failed"][data-nonzero="true"] {
+.scholar-catalog-job[data-status="failed"] {
   color: #fca5a5;
 }
 

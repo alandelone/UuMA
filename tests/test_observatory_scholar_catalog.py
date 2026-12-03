@@ -1,0 +1,41 @@
+import sqlite3
+from contextlib import closing
+from datetime import UTC, datetime
+
+import pytest
+
+from uuma.observatory.adapters.scholar_catalog import _job_bucket
+
+
+@pytest.mark.parametrize(
+    ("status", "parent", "identity", "scheduled_at", "expected"),
+    [
+        ("READY", "ACTIVE", "VERIFIED", "past", "queued"),
+        ("READY", "ACTIVE", "VERIFIED", "future", "retry_wait"),
+        ("RUNNING", "ACTIVE", "VERIFIED", "future", "running"),
+        ("RUNNING", "ACTIVE", "VERIFIED", "past", "recovery_pending"),
+        ("RESOURCE_WAIT", "ACTIVE", "VERIFIED", "past", "resource_wait"),
+        ("RETRY_WAIT", "ACTIVE", "VERIFIED", "past", "retry_wait"),
+        ("WAITING_DEPENDENCY", "ACTIVE", "VERIFIED", "past", "waiting_dependency"),
+        ("NEEDS_HUMAN", "ACTIVE", "VERIFIED", "past", "needs_review"),
+        ("FAILED_TERMINAL", "ACTIVE", "VERIFIED", "past", "failed"),
+        ("READY", "PAUSED", "VERIFIED", "past", "paused"),
+        ("READY", "ACTIVE", "NEEDS_REVIEW", "past", "source_review"),
+        ("CANCELLED", "STOPPED", "VERIFIED", "past", None),
+    ],
+)
+def test_scholar_job_counts_distinguish_blockers(status, parent, identity, scheduled_at, expected):
+    now = datetime(2026, 12, 3, 8, tzinfo=UTC).isoformat()
+    times = {
+        "past": datetime(2026, 12, 3, 7, tzinfo=UTC).isoformat(),
+        "future": datetime(2026, 12, 3, 9, tzinfo=UTC).isoformat(),
+    }
+    time = times[scheduled_at]
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.row_factory = sqlite3.Row
+        job = conn.execute("""
+            SELECT ? AS status, ? AS parent, 'BUILD_PROFILE' AS kind,
+                   ? AS available_at, ? AS lease_until
+        """, (status, parent, time, time)).fetchone()
+        paper = conn.execute("SELECT ? AS identity_status", (identity,)).fetchone()
+    assert _job_bucket(job, paper, now) == expected

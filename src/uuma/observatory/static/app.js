@@ -429,11 +429,6 @@
         state.sources = data.sources || {};
         updateMetrics(data);
         renderWorkspaces();
-        if (state.selectedAgentId === 'scholar' || state.selectedItemId === 'scholar_catalog_pipeline') {
-          const catalog = findItemLocally('scholar_catalog_pipeline');
-          const panel = inspectorBody.querySelector('.scholar-catalog');
-          if (panel) panel.outerHTML = renderScholarCatalogProgress(catalog?.payload || {});
-        }
         if (data.backfill) updateBackfill(data.backfill);
         autoSelectFirstItem();
       } catch (err) {
@@ -485,43 +480,116 @@
   }
 
   // Shared Catalog panel for the Scholar workspace and item inspector.
+  const scholarCatalogStaleAfterMs = 60_000;
+  let scholarCatalogSnapshot = null;
+  let scholarCatalogRefreshFailed = false;
+  let scholarCatalogRefreshPending = false;
+
+  function scholarCatalogFreshness(observedAt) {
+    const time = Date.parse(observedAt);
+    if (!Number.isFinite(time)) return ['unavailable', '数据暂不可用'];
+    if (scholarCatalogRefreshFailed) return ['stale', '数据已过期 · 最近刷新失败'];
+    if (Date.now() - time >= scholarCatalogStaleAfterMs) {
+      return ['stale', '数据已过期 · 超过 1 分钟未更新'];
+    }
+    return ['fresh', '数据已更新'];
+  }
+
+  function updateScholarCatalogFreshness() {
+    for (const badge of inspectorBody.querySelectorAll('[data-catalog-freshness]')) {
+      const [status, label] = scholarCatalogFreshness(badge.dataset.observedAt);
+      badge.dataset.catalogFreshness = status;
+      if (badge.textContent !== label) badge.textContent = label;
+    }
+  }
+
+  async function refreshScholarCatalog() {
+    if (!inspectorBody.querySelector('.scholar-catalog')) return;
+    updateScholarCatalogFreshness();
+    if (scholarCatalogRefreshPending) return;
+    scholarCatalogRefreshPending = true;
+    try {
+      const response = await fetch('/api/observatory/agents/scholar/items', {
+        cache: 'no-store', signal: AbortSignal.timeout(10_000),
+      });
+      if (!response.ok) throw new Error(`Scholar source returned ${response.status}`);
+      const data = await response.json();
+      const item = data.items?.find(entry => entry.item_id === 'scholar_catalog_pipeline');
+      if (!item?.payload || typeof item.payload.available !== 'boolean') {
+        throw new Error('Invalid Scholar Catalog snapshot');
+      }
+      const panel = inspectorBody.querySelector('.scholar-catalog');
+      if (panel) panel.outerHTML = renderScholarCatalogProgress(item.payload);
+    } catch (err) {
+      scholarCatalogRefreshFailed = true;
+      updateScholarCatalogFreshness();
+      console.warn('Scholar refresh failed; retaining the last Catalog snapshot:', err);
+    } finally {
+      scholarCatalogRefreshPending = false;
+    }
+  }
+
   function renderScholarCatalogProgress(progress) {
     const title = '<h3 class="detail-block-title">Catalog 论文处理进度</h3>';
-    if (!progress.available) {
+    if (progress.available === false) scholarCatalogRefreshFailed = true;
+    const observedAt = Date.parse(progress.observed_at);
+    if (progress.available && Number.isFinite(observedAt)
+        && (!scholarCatalogSnapshot || observedAt > Date.parse(scholarCatalogSnapshot.observed_at))) {
+      scholarCatalogSnapshot = progress;
+      scholarCatalogRefreshFailed = false;
+    }
+    progress = scholarCatalogSnapshot;
+    if (!progress) {
       return `<section class="detail-block scholar-catalog">${title}
-        <p class="scholar-catalog-note">Catalog 数据暂不可用，等待下次刷新。</p>
+        <p class="scholar-catalog-freshness" data-catalog-freshness="unavailable">数据暂不可用</p>
       </section>`;
     }
 
+    const [freshness, freshnessLabel] = scholarCatalogFreshness(progress.observed_at);
+    const readTime = new Date(progress.observed_at).toLocaleString('zh-CN', {
+      timeZone: 'Asia/Singapore', hour12: false,
+    });
     const stageLabels = {
       METADATA: '基本资料',
       LOCATE_PDF: '获取与核验 PDF',
       PARSE_PDF: '正文解析',
-      QUICK_READ: '浅读 · QuickRead',
+      QUICK_READ: '历史浅读 · QuickRead',
+      BUILD_PROFILE: '初读 · Research Profile',
       SKELETON: '深读 · PaperSkeleton',
       SKELETON_VIEW: '深读 · 内容精炼',
       SKELETON_PURPOSE: '深读 · 用途评估',
     };
-    const jobLabels = [
-      ['queued', '排队'], ['running', '处理中'], ['needs_review', '待处理异常'],
-      ['failed', '失败'], ['held', '暂停或受阻'],
+    const blockerLabels = [
+      ['needs_review', '待人工处理'], ['failed', '最终失败'], ['source_review', '等待 PDF 核验'],
+      ['waiting_dependency', '等待上一步'], ['resource_wait', '等待资源'],
+      ['retry_wait', '等待重试'], ['recovery_pending', '等待恢复检查'],
+      ['paused', '已暂停或停止'], ['held', '其他受阻'],
     ];
     const count = value => Number(value).toLocaleString('zh-CN');
     const active = progress.active_papers;
     const finished = progress.stages.at(-1).completed;
     const percent = active ? 100 * finished / active : 0;
+    const jobStatus = (stage, labels) => labels.filter(([key]) => stage[key] > 0).map(([key, text]) =>
+      `<span class="scholar-catalog-job" data-status="${key}">${text} <strong>${count(stage[key])}</strong></span>`
+    ).join('');
+    const blockers = progress.stages.filter(stage => stage.kind !== 'QUICK_READ').map(stage => {
+      const jobs = jobStatus(stage, blockerLabels);
+      return jobs ? `<li><strong>${escapeHtml(stageLabels[stage.kind] || stage.kind)}</strong>
+        <div class="scholar-catalog-jobs">${jobs}</div></li>` : '';
+    }).join('');
     const rows = progress.stages.map(stage => {
-      const label = stageLabels[stage.kind];
-      const jobs = stage.kind === 'METADATA' ? '' : jobLabels.map(([key, text]) =>
-        `<span class="scholar-catalog-job" data-status="${key}" data-nonzero="${stage[key] > 0}">
-          ${text} <strong>${count(stage[key])}</strong>
-        </span>`
-      ).join('');
+      const label = escapeHtml(stageLabels[stage.kind] || stage.kind);
+      const jobs = stage.kind === 'QUICK_READ' ? '' : jobStatus(stage, [
+        ['queued', '等待调度'], ['running', '处理中'],
+      ]);
+      const completion = stage.completed == null ?
+        '<span></span><strong class="scholar-catalog-count">暂无数据</strong>' :
+        `<progress max="${active || 1}" value="${stage.completed}" aria-label="${label}完成度"></progress>
+          <strong class="scholar-catalog-count">${count(stage.completed)} 篇</strong>`;
       return `
         <div class="scholar-catalog-stage">
           <span>${label}</span>
-          <progress max="${active || 1}" value="${stage.completed}" aria-label="${label}完成度"></progress>
-          <strong class="scholar-catalog-count">${count(stage.completed)} 篇</strong>
+          ${completion}
           <div class="scholar-catalog-jobs">${jobs}</div>
         </div>`;
     }).join('');
@@ -529,29 +597,37 @@
     return `
       <section class="detail-block scholar-catalog">
         ${title}
+        <div class="scholar-catalog-readback">
+          <span class="scholar-catalog-freshness" data-catalog-freshness="${freshness}"
+            data-observed-at="${escapeHtml(progress.observed_at)}" role="status">${freshnessLabel}</span>
+          <span>最近成功读取 <time datetime="${escapeHtml(progress.observed_at)}">${escapeHtml(readTime)}</time> UTC+8</span>
+        </div>
         <div class="scholar-catalog-overview">
           <div><span>Catalog 总记录</span><strong>${count(progress.total_papers)} 篇</strong></div>
           <div><span>主库论文</span><strong>${count(active)} 篇</strong></div>
-          <div><span>走完全部阶段</span><strong>${count(finished)} 篇</strong></div>
+          <div><span>走完原全流程</span><strong>${count(finished)} 篇</strong></div>
         </div>
         <div class="scholar-catalog-total">
-          <progress max="${active || 1}" value="${finished}" aria-label="主库论文全流程完成度"></progress>
+          <progress max="${active || 1}" value="${finished}" aria-label="主库论文原全流程完成度"></progress>
           <strong>${percent.toLocaleString('zh-CN', { maximumFractionDigits: 2 })}%</strong>
         </div>
-        <p class="scholar-catalog-note">进度条按主库论文计。排队及异常按任务计，排队包含等夜间窗口或资源。</p>
+        <div class="scholar-catalog-blockers">
+          <h4>受阻与等待</h4>
+          ${blockers ? `<ul>${blockers}</ul>` : '<p class="scholar-catalog-note">本次读取没有记录受阻或等待任务。</p>'}
+        </div>
+        <p class="scholar-catalog-note">进度条按主库论文计。受阻、等待和处理状态按任务计。</p>
         <div class="scholar-catalog-stages">${rows}</div>
         <dl class="scholar-catalog-details">
           <div><dt>衍生记录隔离</dt><dd>${count(progress.quarantined)} 篇</dd></div>
           <div><dt>尚无 PDF</dt><dd>${count(progress.without_pdf)} 篇</dd></div>
           <div><dt>PDF 待核验</dt><dd>${count(progress.pdf_needs_review)} 篇</dd></div>
-          <div><dt>建议深读 · 尚未请求</dt><dd>${count(progress.deep_recommended_unrequested)} 篇</dd></div>
-          <div><dt>浅读已足够</dt><dd>${count(progress.initial_sufficient)} 篇</dd></div>
-          <div><dt>需要更多资料</dt><dd>${count(progress.needs_more_information)} 篇</dd></div>
+          <div><dt>历史浅读 · 建议深读未请求</dt><dd>${count(progress.deep_recommended_unrequested)} 篇</dd></div>
+          <div><dt>历史浅读 · 已足够</dt><dd>${count(progress.initial_sufficient)} 篇</dd></div>
+          <div><dt>历史浅读 · 需要更多资料</dt><dd>${count(progress.needs_more_information)} 篇</dd></div>
           <div><dt>集合筛选淘汰（不相关）</dt><dd>${count(progress.screened_out)} 篇</dd></div>
           <div><dt>对评估用途无帮助</dt><dd>${count(progress.not_useful_for_purpose)} 篇</dd></div>
           <div><dt>未提取到命题的深读单元</dt><dd>${count(progress.units.without_propositions)} / ${count(progress.units.total)} 个</dd></div>
         </dl>
-        <p class="scholar-catalog-note">读取于 ${escapeHtml(new Date(progress.observed_at).toLocaleString('zh-CN'))}</p>
       </section>`;
   }
 
@@ -3163,6 +3239,7 @@
 
     if (ws.agent_id === 'scholar') {
       inspectorBody.innerHTML = renderScholarDashboard(ws);
+      refreshScholarCatalog();
       return;
     }
 
@@ -3274,6 +3351,7 @@
     const localItem = findItemLocally(itemId);
     if (localItem) {
       renderInspectorContent({ item: localItem, sessions: [] });
+      if (itemId === 'scholar_catalog_pipeline') refreshScholarCatalog();
     } else {
       inspTitle.textContent = '加载详情中...';
       inspSubtitle.textContent = itemId;
@@ -5162,5 +5240,6 @@
   // Refresh snapshots even when the event stream remains connected. A failed
   // initial SSH read must not leave an empty Wisdom panel indefinitely.
   setInterval(refreshFleetData, 15000);
+  setInterval(refreshScholarCatalog, 15000);
 
 })();

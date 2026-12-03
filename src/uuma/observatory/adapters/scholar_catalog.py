@@ -7,9 +7,13 @@ from collections import Counter
 from datetime import UTC, datetime
 from typing import Any
 
-READING_STAGES = ("PARSE_PDF", "QUICK_READ", "SKELETON", "SKELETON_VIEW", "SKELETON_PURPOSE")
-JOB_STAGES = ("LOCATE_PDF", *READING_STAGES)
-QUEUED = {"READY", "RETRY_WAIT", "RESOURCE_WAIT"}
+DEEP_STAGES = ("SKELETON", "SKELETON_VIEW", "SKELETON_PURPOSE")
+JOB_STAGES = ("LOCATE_PDF", "PARSE_PDF", "BUILD_PROFILE", *DEEP_STAGES)
+JOB_COUNTS = ("queued", "running")
+WAIT_COUNTS = (
+    "needs_review", "failed", "waiting_dependency", "retry_wait", "resource_wait",
+    "recovery_pending", "paused", "source_review", "held",
+)
 
 PAPERS = """
 SELECT p.paper_id, f.file_version_id, f.identity_status, a.action_id AS source_epoch,
@@ -81,33 +85,42 @@ LEFT JOIN catalog_skeleton_purpose_judgments pj ON pj.job_id=v.purpose_job_id AN
 JOBS = """
 SELECT j.paper_id, 'PARSE_PDF' AS kind, j.status, i.state AS parent,
        j.file_version_id, json_extract(j.input_json, '$.source_epoch') AS source_epoch,
-       NULL AS parse_run_id, j.lease_until, 1 AS check_epoch
+       NULL AS parse_run_id, j.lease_until, j.available_at, 1 AS check_epoch
 FROM catalog_source_jobs j JOIN catalog_reading_intents i USING (intent_id)
 UNION ALL
-SELECT j.paper_id, j.job_type, j.status, i.state, NULL, NULL, j.parse_run_id, j.lease_until, 0
+SELECT j.paper_id, j.job_type, j.status, i.state, NULL, NULL, j.parse_run_id,
+       j.lease_until, j.available_at, 0
 FROM catalog_reading_jobs j JOIN catalog_reading_intents i USING (intent_id)
 UNION ALL
 SELECT j.paper_id, j.job_type, j.status, c.status,
        json_extract(j.input_json, '$.file_version_id'), NULL,
-       json_extract(j.input_json, '$.parse_run_id'), j.lease_expires_at, 0
+       json_extract(j.input_json, '$.parse_run_id'), j.lease_expires_at, j.available_at, 0
 FROM acquisition_jobs j JOIN collections c USING (collection_id)
 """
 
 
-def _job_bucket(job: sqlite3.Row, paper: sqlite3.Row, observed_at: str) -> str:
+def _job_bucket(job: sqlite3.Row, paper: sqlite3.Row, observed_at: str) -> str | None:
     status = job["status"]
+    if status in {"SUCCEEDED", "SKIPPED", "CANCELLED"}:
+        return None
     if status == "FAILED_TERMINAL":
         return "failed"
+    if job["parent"] in {"PAUSED", "STOPPED"}:
+        return "paused"
+    if job["parent"] != "ACTIVE":
+        return "held"
     if status == "NEEDS_HUMAN":
         return "needs_review"
-    if (job["parent"] != "ACTIVE"
-            or (job["kind"] != "LOCATE_PDF" and paper["identity_status"] != "VERIFIED")):
-        return "held"
-    if status in QUEUED:
-        return "queued"
+    if job["kind"] != "LOCATE_PDF" and paper["identity_status"] != "VERIFIED":
+        return "source_review"
+    if status in {"WAITING_DEPENDENCY", "RETRY_WAIT", "RESOURCE_WAIT", "RECOVERY_PENDING"}:
+        return status.lower()
+    if status == "READY":
+        available_at = job["available_at"]
+        return "retry_wait" if available_at and available_at > observed_at else "queued"
     if status == "RUNNING":
         lease = job["lease_until"]
-        return "queued" if lease and lease <= observed_at else "running"
+        return "recovery_pending" if lease and lease <= observed_at else "running"
     return "held"
 
 
@@ -116,15 +129,25 @@ def catalog_progress(conn: sqlite3.Connection) -> dict[str, Any]:
     observed_at = datetime.now(UTC).isoformat()
     papers = {row["paper_id"]: row for row in conn.execute(PAPERS)}
     active = [row for row in papers.values() if not row["quarantined"]]
-    milestones = (
+    profile_table = conn.execute("""
+        SELECT 1 FROM sqlite_master WHERE type='table' AND name='catalog_research_profiles'
+    """).fetchone()
+    profiles = set()
+    if profile_table:
+        profiles = {tuple(row) for row in conn.execute("""
+            SELECT paper_id, file_version_id, parse_run_id FROM catalog_research_profiles
+        """)}
+    milestones = [
         ("METADATA", lambda row: True),
         ("LOCATE_PDF", lambda row: row["identity_status"] == "VERIFIED"),
         ("PARSE_PDF", lambda row: bool(row["parse_run_id"])),
-        ("QUICK_READ", lambda row: bool(row["run_id"])),
+        ("BUILD_PROFILE", lambda row: bool(row["parse_run_id"]) and (
+            row["paper_id"], row["file_version_id"], row["parse_run_id"]
+        ) in profiles),
         ("SKELETON", lambda row: bool(row["skeleton_job"])),
         ("SKELETON_VIEW", lambda row: bool(row["content_job"])),
         ("SKELETON_PURPOSE", lambda row: bool(row["run_id"] and row["purpose_job"])),
-    )
+    ]
     statuses: dict[str, Counter] = {kind: Counter() for kind in JOB_STAGES}
     deep_requested = set()
     for job in conn.execute(JOBS):
@@ -138,10 +161,11 @@ def catalog_progress(conn: sqlite3.Connection) -> dict[str, Any]:
             or (job["check_epoch"] and job["source_epoch"] != paper["source_epoch"])
         ):
             continue
-        if kind in READING_STAGES[2:]:
+        if kind in DEEP_STAGES:
             deep_requested.add(job["paper_id"])
-        if job["status"] not in ("SUCCEEDED", "SKIPPED"):
-            statuses[kind][_job_bucket(job, paper, observed_at)] += 1
+        bucket = _job_bucket(job, paper, observed_at)
+        if bucket:
+            statuses[kind][bucket] += 1
 
     dispositions: dict[str, set[str]] = {}
     for row in conn.execute("""
@@ -185,9 +209,13 @@ def catalog_progress(conn: sqlite3.Connection) -> dict[str, Any]:
         "active_papers": len(active),
         "quarantined": len(papers) - len(active),
         "stages": [
-            {"kind": kind, "completed": sum(test(row) for row in active),
+            {"kind": kind,
+             "completed": (
+                 None if kind == "BUILD_PROFILE" and not profile_table
+                 else sum(test(row) for row in active)
+             ),
              **{status: statuses.get(kind, {}).get(status, 0)
-                for status in ("queued", "running", "needs_review", "failed", "held")}}
+                for status in (*JOB_COUNTS, *WAIT_COUNTS)}}
             for kind, test in milestones
         ],
         "without_pdf": sum(row["file_version_id"] is None for row in active),
