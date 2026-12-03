@@ -383,9 +383,9 @@ def create_observatory_app(
 
         async def sse_generator():
             try:
-                # 1. Emit init event on handshake
-                workspaces = registry.get_fleet_workspaces()
-                sources = registry.probe_all_sources()
+                # Remote source reads must leave the event loop free for other requests.
+                workspaces = await asyncio.to_thread(registry.get_fleet_workspaces)
+                sources = await asyncio.to_thread(registry.probe_all_sources)
                 init_data = {
                     "agents": [w.model_dump() for w in workspaces],
                     "sources": {k: v.model_dump() for k, v in sources.items()},
