@@ -48719,3 +48719,2798 @@
 - 2026-11-15T06:26:27.550451+00:00 #48717 started: {"files_observed": 9134}
 - 2026-11-15T06:36:25.859371+00:00 #48718 handoff: {"digest": "bf3cb4f64d69333a2f70fc651e755cbedd012d5943aba64bf28498b29722ccbf", "files_observed": 9136}
 - 2026-11-15T06:37:07.671052+00:00 #48719 closed: {}
+- 2026-11-15T06:57:02.247488+00:00 #48720 started: {"files_observed": 9136}
+- 2026-11-15T06:58:48.863793+00:00 #48721 command_started: {"executable": "python"}
+- 2026-11-15T06:59:00.751541+00:00 #48722 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-15T06:59:28.189983+00:00 #48723 command_started: {"executable": "python"}
+- 2026-11-15T06:59:40.387865+00:00 #48724 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T06:59:55.272789+00:00 #48725 command_started: {"executable": "python"}
+- 2026-11-15T07:00:07.003102+00:00 #48726 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T07:00:20.470832+00:00 #48727 command_started: {"executable": "python"}
+- 2026-11-15T07:00:35.353079+00:00 #48728 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T07:02:50.134616+00:00 #48729 handoff: {"digest": "9e9b0e048f692fc4e00a8ea2d2591ce3b685705e9a73f6deb6fb66ff4d3f8c2d", "files_observed": 9135}
+- 2026-11-15T07:02:59.200386+00:00 #48730 closed: {}
+- 2026-11-15T09:51:37.971755+00:00 #48731 started: {"files_observed": 9135}
+- 2026-11-15T09:51:51.583508+00:00 #48732 command_started: {"executable": "python"}
+- 2026-11-15T09:52:06.127362+00:00 #48733 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T09:52:16.790944+00:00 #48734 handoff: {"digest": "37d56a25b96c8c277eab11ed56540031de05183aa1145a57cfe3bf31ff84a5eb", "files_observed": 9135}
+- 2026-11-15T09:52:22.242907+00:00 #48735 command_started: {"executable": "python"}
+- 2026-11-15T09:52:34.157673+00:00 #48736 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.h0tq0lbk.tmp"]}
+- 2026-11-15T09:52:36.777541+00:00 #48737 handoff: {"digest": "37d56a25b96c8c277eab11ed56540031de05183aa1145a57cfe3bf31ff84a5eb", "files_observed": 9136}
+- 2026-11-15T09:52:53.116717+00:00 #48738 command_started: {"executable": "python"}
+- 2026-11-15T09:53:08.121632+00:00 #48739 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T09:53:21.382170+00:00 #48740 handoff: {"digest": "37d56a25b96c8c277eab11ed56540031de05183aa1145a57cfe3bf31ff84a5eb", "files_observed": 9135}
+- 2026-11-15T09:53:32.994221+00:00 #48741 closed: {}
+- 2026-11-15T09:54:03.315994+00:00 #48742 started: {"files_observed": 9135}
+- 2026-11-15T09:54:12.412125+00:00 #48743 handoff: {"digest": "6f709757feabf900d63f1f018db825073c13820b9391bd6f24790d487fe868ca", "files_observed": 9135}
+- 2026-11-15T09:54:21.544328+00:00 #48744 closed: {}
+- 2026-11-15T10:29:55.170137+00:00 #48745 started: {"files_observed": 9135}
+- 2026-11-15T10:30:09.929089+00:00 #48746 command_started: {"executable": "rg"}
+- 2026-11-15T10:30:19.380157+00:00 #48747 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T10:31:02.338849+00:00 #48748 command_started: {"executable": "python.exe"}
+- 2026-11-15T10:31:11.973594+00:00 #48749 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T10:31:21.675986+00:00 #48750 command_started: {"executable": "python.exe"}
+- 2026-11-15T10:31:32.569469+00:00 #48751 command_finished: {"exit_code": 2, "changed": ["src/uuma/librarian_conversational_adapter.py"]}
+- 2026-11-15T10:32:18.791646+00:00 #48752 command_started: {"executable": "python.exe"}
+- 2026-11-15T10:32:29.595086+00:00 #48753 command_finished: {"exit_code": 0, "changed": ["tests/test_librarian_session_adapter.py"]}
+- 2026-11-15T10:32:48.752075+00:00 #48754 command_started: {"executable": "python.exe"}
+- 2026-11-15T10:33:28.495211+00:00 #48755 command_started: {"executable": "python.exe"}
+- 2026-11-15T10:33:30.478510+00:00 #48756 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T10:33:52.235002+00:00 #48757 command_started: {"executable": "python.exe"}
+- 2026-11-15T10:34:02.204732+00:00 #48758 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T10:34:20.517861+00:00 #48759 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T10:35:00.316782+00:00 #48760 command_started: {"executable": "python.exe"}
+- 2026-11-15T10:35:09.836551+00:00 #48761 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-15T10:35:36.371082+00:00 #48762 handoff: {"digest": "8778dfa94f4c6bf9566871160588b6c85c41d1d5825f328007fa4ddbb72982bf", "files_observed": 9135}
+- 2026-11-15T10:36:06.845976+00:00 #48763 handoff: {"digest": "b81c219621b6bce7d6fae8801138642535ebef4c10dd8e16b78fbba3f5dc2c8d", "files_observed": 9135}
+- 2026-11-15T10:36:42.119920+00:00 #48764 handoff: {"digest": "b81c219621b6bce7d6fae8801138642535ebef4c10dd8e16b78fbba3f5dc2c8d", "files_observed": 9135}
+- 2026-11-15T10:36:51.458785+00:00 #48765 closed: {}
+- 2026-11-16T06:14:04.691089+00:00 #48766 started: {"files_observed": 9135}
+- 2026-11-16T06:14:21.070847+00:00 #48767 command_started: {"executable": "python.exe"}
+- 2026-11-16T06:14:21.679536+00:00 #48768 command_started: {"executable": "python.exe"}
+- 2026-11-16T06:15:00.483666+00:00 #48769 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-16T06:15:14.581483+00:00 #48770 command_finished: {"exit_code": 1, "changed": ["active-session/.progress.md.454noc0c.tmp"]}
+- 2026-11-16T06:15:14.989344+00:00 #48771 command_started: {"executable": "python.exe"}
+- 2026-11-16T06:15:30.463337+00:00 #48772 command_started: {"executable": "python.exe"}
+- 2026-11-16T06:15:30.688045+00:00 #48773 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-16T06:16:00.497015+00:00 #48774 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-16T06:16:04.346259+00:00 #48775 command_started: {"executable": "python.exe"}
+- 2026-11-16T06:16:58.627307+00:00 #48776 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.cvy7gmws.tmp"]}
+- 2026-11-16T06:17:34.219572+00:00 #48777 handoff: {"digest": "ab43830d5c6667c1373dab62dd1c6ef080da152308f7a94c0783db2ecb638ee0", "files_observed": 9135}
+- 2026-11-16T06:17:51.745518+00:00 #48778 closed: {}
+- 2026-11-16T14:04:29.105116+00:00 #48779 started: {"files_observed": 9135}
+- 2026-11-16T14:04:43.925814+00:00 #48780 command_started: {"executable": "python.exe"}
+- 2026-11-16T14:04:55.789527+00:00 #48781 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-16T14:05:27.363028+00:00 #48782 command_started: {"executable": "python.exe"}
+- 2026-11-16T14:05:37.693255+00:00 #48783 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-16T14:05:47.648254+00:00 #48784 command_started: {"executable": "python.exe"}
+- 2026-11-16T14:06:13.335025+00:00 #48785 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-16T14:06:15.384699+00:00 #48786 command_started: {"executable": "python.exe"}
+- 2026-11-16T14:06:25.568730+00:00 #48787 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-16T14:06:53.140303+00:00 #48788 handoff: {"digest": "21c04f6406f61c967b9c20e9225ac6ddf72aff4800d78cee129e095ff2f89c79", "files_observed": 9135}
+- 2026-11-16T14:07:03.072973+00:00 #48789 closed: {}
+- 2026-11-17T01:29:54.651984+00:00 #48790 started: {"files_observed": 9135}
+- 2026-11-17T01:31:37.870722+00:00 #48791 command_started: {"executable": "python.exe"}
+- 2026-11-17T01:32:57.898019+00:00 #48792 command_started: {"executable": "python.exe"}
+- 2026-11-17T01:33:09.190991+00:00 #48793 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T01:33:22.695873+00:00 #48794 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.ky4_1r7w.tmp", "tests/test_observatory_wisdom_history.py"]}
+- 2026-11-17T01:34:42.732408+00:00 #48795 handoff: {"digest": "be639fa129c70d0b0eb5b2ff26ad989d28516fd148463bea02df840709945c65", "files_observed": 9135}
+- 2026-11-17T01:35:06.336359+00:00 #48796 closed: {}
+- 2026-11-17T02:18:06.148164+00:00 #48797 started: {"files_observed": 9135}
+- 2026-11-17T02:18:30.681228+00:00 #48798 command_started: {"executable": "python.exe"}
+- 2026-11-17T02:19:39.079322+00:00 #48799 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T02:20:37.144709+00:00 #48800 handoff: {"digest": "304925ffb085791fd0080e291390af15d6743b01569b0e00c85b5262b101b938", "files_observed": 9135}
+- 2026-11-17T02:20:46.760934+00:00 #48801 closed: {}
+- 2026-11-17T02:48:18.782126+00:00 #48802 started: {"files_observed": 9135}
+- 2026-11-17T02:48:56.667568+00:00 #48803 command_started: {"executable": "rg"}
+- 2026-11-17T02:49:06.093016+00:00 #48804 command_started: {"executable": "rg"}
+- 2026-11-17T02:49:10.146161+00:00 #48805 command_finished: {"exit_code": 2, "changed": ["active-session/.progress.md.y7hjkqsg.tmp"]}
+- 2026-11-17T02:49:21.807507+00:00 #48806 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.e_p50_xn.tmp"]}
+- 2026-11-17T02:49:41.002229+00:00 #48807 command_started: {"executable": "pwsh"}
+- 2026-11-17T02:49:51.131083+00:00 #48808 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T02:50:28.271334+00:00 #48809 command_started: {"executable": "pwsh"}
+- 2026-11-17T02:50:38.591986+00:00 #48810 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T02:51:21.455400+00:00 #48811 handoff: {"digest": "7d2238729b1dbdc7df8e80a90ed4340dbc713a0ae6bfce43359b6d0fbbf10812", "files_observed": 9135}
+- 2026-11-17T02:51:31.244391+00:00 #48812 closed: {}
+- 2026-11-17T03:18:01.398924+00:00 #48813 started: {"files_observed": 9135}
+- 2026-11-17T03:18:42.364003+00:00 #48814 command_started: {"executable": "python.exe"}
+- 2026-11-17T03:19:00.728024+00:00 #48815 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T03:19:32.288736+00:00 #48816 handoff: {"digest": "7743f4d2c0bf29db5e989761bd663db64eb47b71e24574e2c9113db7ebd7a9b9", "files_observed": 9135}
+- 2026-11-17T03:19:42.667672+00:00 #48817 closed: {}
+- 2026-11-17T03:23:54.915121+00:00 #48818 started: {"files_observed": 9135}
+- 2026-11-17T03:32:05.776695+00:00 #48819 command_started: {"executable": "python.exe"}
+- 2026-11-17T03:32:27.915330+00:00 #48820 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T03:33:47.687821+00:00 #48821 handoff: {"digest": "571ca40f1eb8b767b90148bffebfe383b4755eb181652da3c87496d1d494a70d", "files_observed": 9135}
+- 2026-11-17T03:34:05.355533+00:00 #48822 closed: {}
+- 2026-11-17T03:54:20.250102+00:00 #48823 started: {"files_observed": 9135}
+- 2026-11-17T03:55:54.069872+00:00 #48824 command_started: {"executable": "python"}
+- 2026-11-17T03:56:23.245694+00:00 #48825 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T03:56:33.824123+00:00 #48826 command_started: {"executable": "powershell"}
+- 2026-11-17T03:56:54.124355+00:00 #48827 command_finished: {"exit_code": 1, "changed": ["active-session/.progress.md.83fsdbz1.tmp"]}
+- 2026-11-17T03:57:19.297072+00:00 #48828 command_started: {"executable": "powershell"}
+- 2026-11-17T03:57:19.337548+00:00 #48829 command_started: {"executable": "python.exe"}
+- 2026-11-17T03:57:43.545389+00:00 #48830 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T03:58:04.020449+00:00 #48831 command_started: {"executable": "python"}
+- 2026-11-17T03:58:09.225260+00:00 #48832 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.karyjysb.tmp"]}
+- 2026-11-17T03:58:26.130065+00:00 #48833 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-17T03:59:00.177103+00:00 #48834 command_started: {"executable": "python"}
+- 2026-11-17T03:59:16.114142+00:00 #48835 command_started: {"executable": "python.exe"}
+- 2026-11-17T03:59:24.106373+00:00 #48836 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.mnvf6w60.tmp"]}
+- 2026-11-17T04:00:01.523029+00:00 #48837 command_started: {"executable": "python"}
+- 2026-11-17T04:00:08.573007+00:00 #48838 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.x2szjbyy.tmp"]}
+- 2026-11-17T04:00:23.393734+00:00 #48839 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T04:01:47.449381+00:00 #48840 command_started: {"executable": "python"}
+- 2026-11-17T04:02:03.004496+00:00 #48841 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T04:02:37.866491+00:00 #48842 command_started: {"executable": "python.exe"}
+- 2026-11-17T04:02:37.895575+00:00 #48843 command_started: {"executable": "python.exe"}
+- 2026-11-17T04:02:37.909118+00:00 #48844 command_started: {"executable": "powershell"}
+- 2026-11-17T04:02:51.168920+00:00 #48845 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T04:02:55.951484+00:00 #48846 command_finished: {"exit_code": 1, "changed": ["active-session/.progress.md.1k5_pu2l.tmp"]}
+- 2026-11-17T04:03:23.305384+00:00 #48847 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T04:03:34.191433+00:00 #48848 command_started: {"executable": "python"}
+- 2026-11-17T04:03:49.643861+00:00 #48849 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T04:04:50.608099+00:00 #48850 handoff: {"digest": "0f0f506ec66f6425d01888735f97d759d706881e29dd72b548d18f116180d824", "files_observed": 9135}
+- 2026-11-17T04:05:02.266825+00:00 #48851 closed: {}
+- 2026-11-17T04:08:50.880513+00:00 #48852 started: {"files_observed": 9135}
+- 2026-11-17T04:12:11.587894+00:00 #48853 command_started: {"executable": "powershell"}
+- 2026-11-17T04:12:34.797037+00:00 #48854 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T04:12:41.827400+00:00 #48855 command_started: {"executable": "python.exe"}
+- 2026-11-17T04:13:24.726646+00:00 #48856 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.8nqrw52m.tmp"]}
+- 2026-11-17T04:15:39.857869+00:00 #48857 handoff: {"digest": "2b0177ec91e7bc8a758b76f5c8322ca3bfb32d8073f7be57262e35d67f24913d", "files_observed": 9135}
+- 2026-11-17T04:15:57.285568+00:00 #48858 command_started: {"executable": "powershell.exe"}
+- 2026-11-17T04:16:09.105000+00:00 #48859 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-17T04:16:58.250745+00:00 #48860 handoff: {"digest": "0b58771adbda3a58a0cb5d5ccffd9c30cade19967dba10e59b508d27a6abe939", "files_observed": 9135}
+- 2026-11-17T04:17:11.025736+00:00 #48861 command_started: {"executable": "pwsh.exe"}
+- 2026-11-17T04:18:06.111295+00:00 #48862 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-17T04:18:57.288113+00:00 #48863 handoff: {"digest": "7c4c4856c67ea7a3d50b2e2491f33c63d7a50f204da9b26dff1caad8a0e6f9a5", "files_observed": 9135}
+- 2026-11-17T04:19:10.475906+00:00 #48864 command_started: {"executable": "pwsh.exe"}
+- 2026-11-17T04:20:29.104731+00:00 #48865 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-17T04:21:44.223014+00:00 #48866 handoff: {"digest": "a25e916f70b4de6ac521853246c5e94a96e71e1ab54aabdfb261d44ac3ee0397", "files_observed": 9135}
+- 2026-11-17T04:21:54.580629+00:00 #48867 closed: {}
+- 2026-11-17T10:39:30.448256+00:00 #48868 started: {"files_observed": 9135}
+- 2026-11-17T10:47:40.118877+00:00 #48869 handoff: {"digest": "c5dd4081803c16ff1da1390e46c7b11f424c14d8aa977b0366c1cf3836dd64fa", "files_observed": 9136}
+- 2026-11-17T10:47:50.755703+00:00 #48870 closed: {}
+- 2026-11-17T10:50:24.612298+00:00 #48871 started: {"files_observed": 9136}
+- 2026-11-17T11:01:01.567591+00:00 #48872 handoff: {"digest": "296871ef4bd8c419aec80acacd4fe651d6b30939bb4f9e11c85ac3d6e9eb6119", "files_observed": 9136}
+- 2026-11-17T11:02:57.197686+00:00 #48873 closed: {}
+- 2026-11-18T03:23:06.570561+00:00 #48874 started: {"files_observed": 9136}
+- 2026-11-18T03:30:15.363839+00:00 #48875 handoff: {"digest": "b2afbd1e88797432c422d859bea2e458303489b083a2513d1ad911a984df6b15", "files_observed": 9136}
+- 2026-11-18T03:30:46.584767+00:00 #48876 closed: {}
+- 2026-11-18T03:48:59.392729+00:00 #48877 started: {"files_observed": 9136}
+- 2026-11-18T03:49:02.339957+00:00 #48878 command_started: {"executable": "python.EXE"}
+- 2026-11-18T03:49:07.808369+00:00 #48879 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-18T03:49:10.590149+00:00 #48880 handoff: {"digest": "1ca011a46c513ef4c4deaff29021cb6e734adad59fcb1c81be64b4300d70bee4", "files_observed": 9136}
+- 2026-11-18T03:49:13.538485+00:00 #48881 closed: {}
+- 2026-11-18T04:00:58.160260+00:00 #48882 started: {"files_observed": 9136}
+- 2026-11-18T04:02:42.919700+00:00 #48883 command_started: {"executable": "python.EXE"}
+- 2026-11-18T04:02:45.388324+00:00 #48884 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-18T04:02:47.334615+00:00 #48885 handoff: {"digest": "8f8dc435a6472aabf18a743dc2b388d1330bb14b8829ce646af20ac5dada8dee", "files_observed": 9136}
+- 2026-11-18T04:02:50.974846+00:00 #48886 closed: {}
+- 2026-11-23T04:56:28.031970+00:00 #48887 started: {"files_observed": 9136}
+- 2026-11-23T04:56:53.403592+00:00 #48888 command_started: {"executable": "powershell"}
+- 2026-11-23T04:57:04.041152+00:00 #48889 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-23T04:57:20.490648+00:00 #48890 command_started: {"executable": "python"}
+- 2026-11-23T04:57:30.831747+00:00 #48891 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T04:57:42.121404+00:00 #48892 command_started: {"executable": "python"}
+- 2026-11-23T05:17:09.068712+00:00 #48893 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T05:17:47.719446+00:00 #48894 handoff: {"digest": "d0d14887502eaa34c1d508adf659c014565b51d727d9079de97f3aad731e1b60", "files_observed": 9136}
+- 2026-11-23T05:17:57.461782+00:00 #48895 closed: {}
+- 2026-11-23T07:36:52.747466+00:00 #48896 started: {"files_observed": 9136}
+- 2026-11-23T07:37:18.281878+00:00 #48897 command_started: {"executable": "powershell"}
+- 2026-11-23T07:37:28.211682+00:00 #48898 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T07:37:52.310913+00:00 #48899 command_started: {"executable": "powershell"}
+- 2026-11-23T07:38:02.403914+00:00 #48900 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T07:38:34.300854+00:00 #48901 command_started: {"executable": "python.exe"}
+- 2026-11-23T07:38:44.139331+00:00 #48902 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T07:39:08.958056+00:00 #48903 command_started: {"executable": "python.exe"}
+- 2026-11-23T07:39:18.939767+00:00 #48904 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-23T07:40:47.879934+00:00 #48905 command_started: {"executable": "python.exe"}
+- 2026-11-23T07:41:09.542066+00:00 #48906 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T07:41:23.344232+00:00 #48907 command_started: {"executable": "powershell"}
+- 2026-11-23T07:41:33.995112+00:00 #48908 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T07:42:24.316348+00:00 #48909 command_started: {"executable": "python.exe"}
+- 2026-11-23T07:42:51.699525+00:00 #48910 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-23T07:43:38.915915+00:00 #48911 command_started: {"executable": "python.exe"}
+- 2026-11-23T07:44:01.965114+00:00 #48912 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-23T07:44:32.852114+00:00 #48913 command_started: {"executable": "python.exe"}
+- 2026-11-23T07:44:46.171056+00:00 #48914 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T07:45:29.186293+00:00 #48915 command_started: {"executable": "powershell"}
+- 2026-11-23T07:45:40.516933+00:00 #48916 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T07:47:20.462365+00:00 #48917 handoff: {"digest": "f4a6328155f063f65956313620dd78d3faeb585e3aa6cc034850c01dbb6659d2", "files_observed": 9136}
+- 2026-11-23T07:47:32.328096+00:00 #48918 command_started: {"executable": "powershell"}
+- 2026-11-23T07:47:41.918864+00:00 #48919 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-23T07:48:07.913745+00:00 #48920 command_started: {"executable": "powershell"}
+- 2026-11-23T07:48:17.759779+00:00 #48921 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T07:48:34.589234+00:00 #48922 handoff: {"digest": "75cc733353783992800a52068e4eba64c41293c46430f54048b066ec208cba0e", "files_observed": 9136}
+- 2026-11-23T07:48:46.715522+00:00 #48923 command_started: {"executable": "powershell"}
+- 2026-11-23T07:50:02.141786+00:00 #48924 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-23T07:50:41.051442+00:00 #48925 handoff: {"digest": "00b6644ca6643fba1030473fc169e4ebd7ff97573482b6fe81b51a1d956fd4ac", "files_observed": 9136}
+- 2026-11-23T07:50:52.787018+00:00 #48926 command_started: {"executable": "powershell"}
+- 2026-11-23T07:51:35.670869+00:00 #48927 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-23T07:52:11.834222+00:00 #48928 handoff: {"digest": "dd7de83df937cb80454c33d8c89b1b54b434bf71752df4367c080eb3d6cf8f7a", "files_observed": 9136}
+- 2026-11-23T07:52:23.559561+00:00 #48929 command_started: {"executable": "powershell"}
+- 2026-11-23T07:53:17.242746+00:00 #48930 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T07:57:06.052923+00:00 #48931 command_started: {"executable": "python.exe"}
+- 2026-11-23T07:57:18.939812+00:00 #48932 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-23T07:58:21.514290+00:00 #48933 command_started: {"executable": "python.exe"}
+- 2026-11-23T07:58:35.239138+00:00 #48934 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T07:58:52.583711+00:00 #48935 handoff: {"digest": "bc63dc0a9accc2fa4fb4fac66288fb0b0860e74dc31836a5957544c2afea3a95", "files_observed": 9136}
+- 2026-11-23T07:59:02.594884+00:00 #48936 closed: {}
+- 2026-11-23T13:18:38.800727+00:00 #48937 started: {"files_observed": 9136}
+- 2026-11-23T13:18:57.713203+00:00 #48938 command_started: {"executable": "python.exe"}
+- 2026-11-23T13:19:11.638336+00:00 #48939 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:19:48.755305+00:00 #48940 command_started: {"executable": "python.exe"}
+- 2026-11-23T13:20:01.113106+00:00 #48941 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:20:42.266258+00:00 #48942 handoff: {"digest": "e31cfb68be17121b9939a79ffafec4e279d1cd3e89b720cdaf17a5ca0fc1005b", "files_observed": 9136}
+- 2026-11-23T13:20:53.577434+00:00 #48943 closed: {}
+- 2026-11-23T13:29:29.502296+00:00 #48944 started: {"files_observed": 9136}
+- 2026-11-23T13:30:09.588835+00:00 #48945 command_started: {"executable": "python.exe"}
+- 2026-11-23T13:30:19.628717+00:00 #48946 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:30:47.538010+00:00 #48947 command_started: {"executable": "python.exe"}
+- 2026-11-23T13:31:08.165298+00:00 #48948 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:37:16.869032+00:00 #48949 command_started: {"executable": "python.exe"}
+- 2026-11-23T13:37:27.102171+00:00 #48950 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:39:38.768468+00:00 #48951 command_started: {"executable": "python.exe"}
+- 2026-11-23T13:40:06.583368+00:00 #48952 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-23T13:40:38.649410+00:00 #48953 command_started: {"executable": "rg"}
+- 2026-11-23T13:40:48.239772+00:00 #48954 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:40:59.098293+00:00 #48955 command_started: {"executable": "powershell"}
+- 2026-11-23T13:41:08.807344+00:00 #48956 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:41:34.767382+00:00 #48957 command_started: {"executable": "powershell"}
+- 2026-11-23T13:41:44.703838+00:00 #48958 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-23T13:41:57.582377+00:00 #48959 command_started: {"executable": "python.exe"}
+- 2026-11-23T13:42:24.287410+00:00 #48960 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:44:07.604994+00:00 #48961 command_started: {"executable": "python.exe"}
+- 2026-11-23T13:44:46.861688+00:00 #48962 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:46:44.885773+00:00 #48963 handoff: {"digest": "4bf450923ada6d38097551d2a57c6bf35858644fec3da6ba5c469f659c4f34a9", "files_observed": 9136}
+- 2026-11-23T13:46:56.682958+00:00 #48964 command_started: {"executable": "powershell"}
+- 2026-11-23T13:51:26.918261+00:00 #48965 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:57:18.475172+00:00 #48966 command_started: {"executable": "python.exe"}
+- 2026-11-23T13:57:32.703355+00:00 #48967 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T13:58:33.524831+00:00 #48968 handoff: {"digest": "60935a1253a5349edb646461c5e74ae080db2ab9fae2e98f4e8eb84ff8e8cc05", "files_observed": 9136}
+- 2026-11-23T13:58:45.398979+00:00 #48969 command_started: {"executable": "powershell"}
+- 2026-11-23T14:00:54.629068+00:00 #48970 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T14:03:31.182164+00:00 #48971 command_started: {"executable": "python.exe"}
+- 2026-11-23T14:03:43.489801+00:00 #48972 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-23T14:05:18.465035+00:00 #48973 handoff: {"digest": "ebd758eff7a60fecde413aab1bb425ee9bb0e9944f1d0b4bf14e0c05652b14ed", "files_observed": 9136}
+- 2026-11-23T14:05:28.038784+00:00 #48974 closed: {}
+- 2026-11-24T07:35:08.663324+00:00 #48975 started: {"files_observed": 9136}
+- 2026-11-24T07:36:16.656146+00:00 #48976 command_started: {"executable": "powershell"}
+- 2026-11-24T07:36:27.749429+00:00 #48977 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T07:37:45.475647+00:00 #48978 command_started: {"executable": "powershell"}
+- 2026-11-24T07:37:56.181992+00:00 #48979 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T07:41:00.860191+00:00 #48980 command_started: {"executable": "python.exe"}
+- 2026-11-24T07:41:11.160922+00:00 #48981 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T07:41:55.406119+00:00 #48982 command_started: {"executable": "python.exe"}
+- 2026-11-24T07:42:15.187053+00:00 #48983 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T07:44:09.961522+00:00 #48984 command_started: {"executable": "python.exe"}
+- 2026-11-24T07:44:20.541726+00:00 #48985 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T07:44:52.810093+00:00 #48986 command_started: {"executable": "powershell"}
+- 2026-11-24T07:45:02.792349+00:00 #48987 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T07:45:47.412855+00:00 #48988 command_started: {"executable": "python.exe"}
+- 2026-11-24T07:45:57.188938+00:00 #48989 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T07:46:17.416772+00:00 #48990 command_started: {"executable": "python.exe"}
+- 2026-11-24T07:46:27.147065+00:00 #48991 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T07:47:23.620558+00:00 #48992 handoff: {"digest": "ebf807dc2b5f1902e51a5430955f3d8b5709e4463dd7ff9602c1959f394f5ca3", "files_observed": 9136}
+- 2026-11-24T07:47:36.153912+00:00 #48993 command_started: {"executable": "powershell"}
+- 2026-11-24T07:52:10.270287+00:00 #48994 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T07:52:56.289796+00:00 #48995 command_started: {"executable": "powershell"}
+- 2026-11-24T07:53:09.758511+00:00 #48996 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T07:54:48.527915+00:00 #48997 command_started: {"executable": "powershell"}
+- 2026-11-24T07:55:03.302568+00:00 #48998 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T07:56:37.758082+00:00 #48999 command_started: {"executable": "powershell"}
+- 2026-11-24T07:56:48.440030+00:00 #49000 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T07:57:07.930801+00:00 #49001 command_started: {"executable": "powershell"}
+- 2026-11-24T07:57:20.322451+00:00 #49002 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T07:57:42.010615+00:00 #49003 handoff: {"digest": "4de2e1277102648c5a85cea060ca1dd16c52bbe85132d1adfdc152bfe06389e1", "files_observed": 9136}
+- 2026-11-24T07:57:54.629611+00:00 #49004 command_started: {"executable": "powershell"}
+- 2026-11-24T07:59:18.998913+00:00 #49005 command_started: {"executable": "powershell"}
+- 2026-11-24T07:59:28.786514+00:00 #49006 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:00:02.868114+00:00 #49007 command_started: {"executable": "powershell"}
+- 2026-11-24T08:00:12.613134+00:00 #49008 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:00:33.663992+00:00 #49009 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T08:00:44.457735+00:00 #49010 command_started: {"executable": "powershell"}
+- 2026-11-24T08:00:54.975775+00:00 #49011 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T08:01:17.056349+00:00 #49012 command_started: {"executable": "powershell"}
+- 2026-11-24T08:01:28.320255+00:00 #49013 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T08:01:44.162827+00:00 #49014 command_started: {"executable": "powershell"}
+- 2026-11-24T08:01:54.277943+00:00 #49015 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:02:04.596951+00:00 #49016 command_started: {"executable": "powershell"}
+- 2026-11-24T08:02:14.538699+00:00 #49017 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:02:24.867193+00:00 #49018 command_started: {"executable": "powershell"}
+- 2026-11-24T08:02:35.407163+00:00 #49019 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:02:45.668167+00:00 #49020 command_started: {"executable": "powershell"}
+- 2026-11-24T08:02:56.367396+00:00 #49021 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:03:28.919703+00:00 #49022 command_started: {"executable": "python.exe"}
+- 2026-11-24T08:03:39.670363+00:00 #49023 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:04:10.156808+00:00 #49024 command_started: {"executable": "python.exe"}
+- 2026-11-24T08:04:20.790195+00:00 #49025 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:04:30.910035+00:00 #49026 command_started: {"executable": "powershell"}
+- 2026-11-24T08:04:40.697829+00:00 #49027 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:04:57.121685+00:00 #49028 command_started: {"executable": "powershell"}
+- 2026-11-24T08:05:07.134819+00:00 #49029 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:05:17.357784+00:00 #49030 command_started: {"executable": "powershell"}
+- 2026-11-24T08:05:27.246921+00:00 #49031 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:05:37.500460+00:00 #49032 command_started: {"executable": "powershell"}
+- 2026-11-24T08:05:47.318235+00:00 #49033 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:05:57.682969+00:00 #49034 command_started: {"executable": "python.exe"}
+- 2026-11-24T08:06:07.492184+00:00 #49035 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:06:17.851852+00:00 #49036 command_started: {"executable": "powershell"}
+- 2026-11-24T08:06:28.886715+00:00 #49037 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:06:36.918601+00:00 #49038 command_started: {"executable": "powershell"}
+- 2026-11-24T08:06:47.364847+00:00 #49039 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.zkbonukp.tmp"]}
+- 2026-11-24T08:06:58.206786+00:00 #49040 command_started: {"executable": "powershell"}
+- 2026-11-24T08:07:09.456162+00:00 #49041 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:07:20.037484+00:00 #49042 command_started: {"executable": "powershell"}
+- 2026-11-24T08:07:30.699889+00:00 #49043 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:07:40.999011+00:00 #49044 command_started: {"executable": "powershell"}
+- 2026-11-24T08:07:51.036649+00:00 #49045 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:08:24.650425+00:00 #49046 handoff: {"digest": "cd4b4cc110fcd7e7aab2013bdd76a6949636278d699fe0c8a8925afdf89d7156", "files_observed": 9136}
+- 2026-11-24T08:08:36.931631+00:00 #49047 command_started: {"executable": "powershell"}
+- 2026-11-24T08:08:53.263398+00:00 #49048 command_started: {"executable": "powershell"}
+- 2026-11-24T08:09:03.176427+00:00 #49049 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:10:20.108838+00:00 #49050 command_started: {"executable": "powershell"}
+- 2026-11-24T08:10:30.213379+00:00 #49051 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:13:39.947245+00:00 #49052 command_started: {"executable": "powershell"}
+- 2026-11-24T08:13:50.277031+00:00 #49053 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:15:19.105049+00:00 #49054 command_started: {"executable": "powershell"}
+- 2026-11-24T08:15:29.413207+00:00 #49055 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:15:50.828920+00:00 #49056 command_started: {"executable": "powershell"}
+- 2026-11-24T08:16:00.874796+00:00 #49057 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:17:14.979759+00:00 #49058 command_started: {"executable": "python.exe"}
+- 2026-11-24T08:18:01.713928+00:00 #49059 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T08:18:29.561675+00:00 #49060 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T08:18:39.894512+00:00 #49061 command_started: {"executable": "python.exe"}
+- 2026-11-24T08:18:49.791534+00:00 #49062 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:19:24.558811+00:00 #49063 command_started: {"executable": "python.exe"}
+- 2026-11-24T08:19:34.809006+00:00 #49064 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T08:20:16.127805+00:00 #49065 command_started: {"executable": "python.exe"}
+- 2026-11-24T08:20:26.092350+00:00 #49066 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T08:20:59.324782+00:00 #49067 command_started: {"executable": "python.exe"}
+- 2026-11-24T08:21:09.388745+00:00 #49068 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T08:21:37.333470+00:00 #49069 command_started: {"executable": "python.exe"}
+- 2026-11-24T08:21:47.701700+00:00 #49070 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:22:37.795258+00:00 #49071 command_started: {"executable": "powershell"}
+- 2026-11-24T08:25:03.927974+00:00 #49072 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:35:04.910118+00:00 #49073 command_started: {"executable": "python.exe"}
+- 2026-11-24T08:35:04.965146+00:00 #49074 command_started: {"executable": "powershell"}
+- 2026-11-24T08:35:17.031585+00:00 #49075 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:35:26.282045+00:00 #49076 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T08:35:49.878424+00:00 #49077 handoff: {"digest": "88de8880895e879324652df443ebc722acd650fb200b09bbbb9e472707b67d14", "files_observed": 9136}
+- 2026-11-24T08:36:00.470873+00:00 #49078 closed: {}
+- 2026-11-24T10:35:36.235159+00:00 #49079 started: {"files_observed": 9136}
+- 2026-11-24T10:36:16.437173+00:00 #49080 command_started: {"executable": "python.exe"}
+- 2026-11-24T10:36:52.154209+00:00 #49081 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:38:09.637100+00:00 #49082 command_started: {"executable": "python.exe"}
+- 2026-11-24T10:38:29.361717+00:00 #49083 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:39:21.422740+00:00 #49084 command_started: {"executable": "python.exe"}
+- 2026-11-24T10:39:33.192727+00:00 #49085 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:41:07.321162+00:00 #49086 command_started: {"executable": "python.exe"}
+- 2026-11-24T10:41:21.212698+00:00 #49087 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:48:27.800569+00:00 #49088 command_started: {"executable": "powershell"}
+- 2026-11-24T10:48:38.168616+00:00 #49089 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:49:19.202534+00:00 #49090 command_started: {"executable": "powershell"}
+- 2026-11-24T10:49:29.581518+00:00 #49091 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:50:38.297342+00:00 #49092 command_started: {"executable": "powershell"}
+- 2026-11-24T10:50:48.665635+00:00 #49093 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:51:44.702203+00:00 #49094 command_started: {"executable": "powershell"}
+- 2026-11-24T10:51:55.164420+00:00 #49095 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T10:52:12.788771+00:00 #49096 command_started: {"executable": "python.exe"}
+- 2026-11-24T10:52:23.946696+00:00 #49097 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:52:43.773084+00:00 #49098 command_started: {"executable": "powershell"}
+- 2026-11-24T10:52:54.134595+00:00 #49099 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:54:10.322616+00:00 #49100 command_started: {"executable": "python.exe"}
+- 2026-11-24T10:54:20.458668+00:00 #49101 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:55:41.881637+00:00 #49102 command_started: {"executable": "python.exe"}
+- 2026-11-24T10:55:54.494356+00:00 #49103 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:57:37.440693+00:00 #49104 command_started: {"executable": "python.exe"}
+- 2026-11-24T10:57:50.188414+00:00 #49105 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T10:58:38.525378+00:00 #49106 handoff: {"digest": "c57151158c0dfccf40373254edab76ea33729bb5c51d39baf56fc190493601cd", "files_observed": 9136}
+- 2026-11-24T10:58:49.082633+00:00 #49107 closed: {}
+- 2026-11-24T11:06:16.809145+00:00 #49108 started: {"files_observed": 9136}
+- 2026-11-24T11:07:56.597295+00:00 #49109 command_started: {"executable": "powershell"}
+- 2026-11-24T11:08:08.295099+00:00 #49110 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:08:28.925909+00:00 #49111 command_started: {"executable": "powershell"}
+- 2026-11-24T11:08:39.671788+00:00 #49112 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:08:58.564672+00:00 #49113 command_started: {"executable": "powershell"}
+- 2026-11-24T11:09:09.407147+00:00 #49114 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:09:35.285691+00:00 #49115 command_started: {"executable": "powershell"}
+- 2026-11-24T11:09:48.137565+00:00 #49116 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:10:16.324229+00:00 #49117 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:10:39.070281+00:00 #49118 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:11:06.657599+00:00 #49119 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:11:26.389688+00:00 #49120 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:12:03.135443+00:00 #49121 command_started: {"executable": "powershell"}
+- 2026-11-24T11:12:13.827582+00:00 #49122 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T11:12:36.725756+00:00 #49123 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:12:53.498604+00:00 #49124 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:13:39.100057+00:00 #49125 command_started: {"executable": "powershell"}
+- 2026-11-24T11:13:40.133232+00:00 #49126 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:13:50.108073+00:00 #49127 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:13:51.925114+00:00 #49128 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:14:25.997713+00:00 #49129 command_started: {"executable": "powershell"}
+- 2026-11-24T11:14:36.382749+00:00 #49130 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:14:47.042249+00:00 #49131 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:14:59.088476+00:00 #49132 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:15:51.111142+00:00 #49133 command_started: {"executable": "powershell"}
+- 2026-11-24T11:15:52.110877+00:00 #49134 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:16:04.513523+00:00 #49135 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:16:04.556665+00:00 #49136 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:16:51.867773+00:00 #49137 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:17:26.816904+00:00 #49138 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:17:27.030483+00:00 #49139 command_started: {"executable": "powershell"}
+- 2026-11-24T11:17:37.348066+00:00 #49140 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:17:42.500859+00:00 #49141 command_started: {"executable": "powershell"}
+- 2026-11-24T11:17:52.860786+00:00 #49142 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.pxwgls9q.tmp"]}
+- 2026-11-24T11:17:53.700395+00:00 #49143 command_started: {"executable": "py-spy.exe"}
+- 2026-11-24T11:18:09.150329+00:00 #49144 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:18:23.298584+00:00 #49145 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:18:36.450362+00:00 #49146 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:20:36.631237+00:00 #49147 command_started: {"executable": "powershell"}
+- 2026-11-24T11:20:46.901655+00:00 #49148 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:21:00.662347+00:00 #49149 command_started: {"executable": "powershell"}
+- 2026-11-24T11:21:10.649513+00:00 #49150 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:21:33.334440+00:00 #49151 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:21:44.257056+00:00 #49152 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:22:26.045701+00:00 #49153 command_started: {"executable": "powershell"}
+- 2026-11-24T11:22:36.578233+00:00 #49154 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:22:55.549655+00:00 #49155 command_started: {"executable": "powershell"}
+- 2026-11-24T11:23:05.701011+00:00 #49156 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:23:06.216050+00:00 #49157 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:23:16.639517+00:00 #49158 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:23:42.784890+00:00 #49159 command_started: {"executable": "powershell"}
+- 2026-11-24T11:23:53.041771+00:00 #49160 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:24:07.305480+00:00 #49161 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:24:13.779217+00:00 #49162 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:24:20.726774+00:00 #49163 command_finished: {"exit_code": 1, "changed": ["active-session/.progress.md.65y6r4p9.tmp"]}
+- 2026-11-24T11:24:25.405954+00:00 #49164 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.bby_453l.tmp", "active-session/.progress.md.cmufolhc.tmp"]}
+- 2026-11-24T11:24:36.231741+00:00 #49165 command_started: {"executable": "powershell"}
+- 2026-11-24T11:24:46.949711+00:00 #49166 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:25:37.276524+00:00 #49167 command_started: {"executable": "powershell"}
+- 2026-11-24T11:25:47.546726+00:00 #49168 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:26:24.064756+00:00 #49169 command_started: {"executable": "powershell"}
+- 2026-11-24T11:26:34.126936+00:00 #49170 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:27:09.845163+00:00 #49171 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:27:19.757586+00:00 #49172 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:28:09.748188+00:00 #49173 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:28:29.069092+00:00 #49174 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:30:15.575992+00:00 #49175 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:30:25.857037+00:00 #49176 command_finished: {"exit_code": 0, "changed": ["docs/operations/scholar-acquisition-queue-investigation-proposal-20261124.md"]}
+- 2026-11-24T11:31:41.612073+00:00 #49177 handoff: {"digest": "49ac9bd6f9ade6491a1966e63c64003efe4069bd0af69822a51173174faffa23", "files_observed": 9137}
+- 2026-11-24T11:31:52.417516+00:00 #49178 closed: {}
+- 2026-11-24T11:32:29.339324+00:00 #49179 started: {"files_observed": 9137}
+- 2026-11-24T11:33:10.526344+00:00 #49180 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:33:24.865243+00:00 #49181 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T11:34:27.443058+00:00 #49182 command_started: {"executable": "python.exe"}
+- 2026-11-24T11:34:46.372728+00:00 #49183 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T11:36:09.265899+00:00 #49184 handoff: {"digest": "dc756b00422efd2046efb81dff503b12afe40f827287a4a25ec03d4340543149", "files_observed": 9137}
+- 2026-11-24T11:36:19.995992+00:00 #49185 closed: {}
+- 2026-11-24T11:56:42.511573+00:00 #49186 started: {"files_observed": 9137}
+- 2026-11-24T11:57:14.362632+00:00 #49187 command_started: {"executable": "powershell"}
+- 2026-11-24T11:57:24.927858+00:00 #49188 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.a9vtdqn3.tmp"]}
+- 2026-11-24T12:00:20.826522+00:00 #49189 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:00:36.750822+00:00 #49190 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:01:24.914912+00:00 #49191 command_started: {"executable": "powershell"}
+- 2026-11-24T12:01:35.395717+00:00 #49192 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:02:04.143940+00:00 #49193 command_started: {"executable": "powershell"}
+- 2026-11-24T12:02:14.487710+00:00 #49194 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:03:30.260652+00:00 #49195 command_started: {"executable": "powershell"}
+- 2026-11-24T12:03:40.513404+00:00 #49196 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:07:09.639311+00:00 #49197 command_started: {"executable": "powershell"}
+- 2026-11-24T12:07:19.901802+00:00 #49198 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:08:28.912989+00:00 #49199 command_started: {"executable": "powershell"}
+- 2026-11-24T12:08:49.931883+00:00 #49200 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T12:09:42.301679+00:00 #49201 command_started: {"executable": "powershell"}
+- 2026-11-24T12:10:14.441947+00:00 #49202 command_started: {"executable": "powershell"}
+- 2026-11-24T12:10:24.881686+00:00 #49203 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:10:26.071533+00:00 #49204 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T12:10:49.757946+00:00 #49205 command_started: {"executable": "powershell"}
+- 2026-11-24T12:11:15.821994+00:00 #49206 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:11:36.653673+00:00 #49207 command_started: {"executable": "powershell"}
+- 2026-11-24T12:12:12.909387+00:00 #49208 command_started: {"executable": "powershell"}
+- 2026-11-24T12:12:23.105687+00:00 #49209 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:13:08.286239+00:00 #49210 command_started: {"executable": "powershell"}
+- 2026-11-24T12:13:18.247336+00:00 #49211 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:13:24.124779+00:00 #49212 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.el6cf664.tmp"]}
+- 2026-11-24T12:14:18.982038+00:00 #49213 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:15:13.326038+00:00 #49214 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:15:27.361228+00:00 #49215 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:15:39.628096+00:00 #49216 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T12:15:53.783045+00:00 #49217 command_started: {"executable": "powershell"}
+- 2026-11-24T12:16:03.591643+00:00 #49218 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:16:33.337389+00:00 #49219 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:16:47.022387+00:00 #49220 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:17:02.626100+00:00 #49221 command_started: {"executable": "powershell"}
+- 2026-11-24T12:17:12.409596+00:00 #49222 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T12:17:29.929719+00:00 #49223 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:17:43.856405+00:00 #49224 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:18:00.898311+00:00 #49225 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:19:08.587453+00:00 #49226 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:19:49.602002+00:00 #49227 handoff: {"digest": "852a374c3bc4eb1cc3eae7427a645506e297cc154abbb7c49fa69aaaebfbbe4d", "files_observed": 9137}
+- 2026-11-24T12:20:01.645601+00:00 #49228 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:20:12.141321+00:00 #49229 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:20:36.984660+00:00 #49230 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:20:46.726187+00:00 #49231 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:21:10.692793+00:00 #49232 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:21:20.637004+00:00 #49233 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:21:40.451102+00:00 #49234 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:22:17.802043+00:00 #49235 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:22:37.233472+00:00 #49236 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T12:22:44.893874+00:00 #49237 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.607saebm.tmp"]}
+- 2026-11-24T12:23:21.971701+00:00 #49238 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:24:42.174328+00:00 #49239 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:25:00.184371+00:00 #49240 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:26:09.792904+00:00 #49241 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:26:19.589992+00:00 #49242 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:26:48.374492+00:00 #49243 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:27:20.138298+00:00 #49244 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:27:29.896033+00:00 #49245 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:27:40.052015+00:00 #49246 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:27:52.324871+00:00 #49247 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T12:28:12.139550+00:00 #49248 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:28:27.505375+00:00 #49249 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:28:44.505610+00:00 #49250 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:28:58.980418+00:00 #49251 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:29:09.200932+00:00 #49252 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:29:21.743143+00:00 #49253 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:29:45.139442+00:00 #49254 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:29:57.781930+00:00 #49255 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:30:07.966756+00:00 #49256 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:30:23.702109+00:00 #49257 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:31:18.077632+00:00 #49258 command_started: {"executable": "powershell"}
+- 2026-11-24T12:31:28.025475+00:00 #49259 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T12:31:38.266825+00:00 #49260 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:31:53.000838+00:00 #49261 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:32:07.967346+00:00 #49262 command_started: {"executable": "powershell"}
+- 2026-11-24T12:32:18.045556+00:00 #49263 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:33:00.223505+00:00 #49264 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:33:10.104053+00:00 #49265 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:33:46.140613+00:00 #49266 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:34:00.701337+00:00 #49267 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:34:19.406635+00:00 #49268 command_started: {"executable": "powershell"}
+- 2026-11-24T12:34:31.480558+00:00 #49269 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:37:51.055264+00:00 #49270 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:38:00.571735+00:00 #49271 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:38:04.916105+00:00 #49272 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.quv1x_y0.tmp"]}
+- 2026-11-24T12:38:18.071084+00:00 #49273 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.wi3w6u3k.tmp"]}
+- 2026-11-24T12:38:46.949482+00:00 #49274 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:38:58.088543+00:00 #49275 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:39:14.194364+00:00 #49276 handoff: {"digest": "98dec6abb02a48c1eee08c426080687b80c1e0f7dbed07a161fc864b355725b3", "files_observed": 9137}
+- 2026-11-24T12:39:35.286740+00:00 #49277 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:39:55.654932+00:00 #49278 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:40:05.034950+00:00 #49279 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:40:23.921381+00:00 #49280 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.f3aidanv.tmp"]}
+- 2026-11-24T12:40:47.008576+00:00 #49281 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:41:04.977004+00:00 #49282 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:41:20.412557+00:00 #49283 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:42:12.726003+00:00 #49284 command_finished: {"exit_code": 3, "changed": []}
+- 2026-11-24T12:42:23.152236+00:00 #49285 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:42:33.551247+00:00 #49286 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:43:10.184345+00:00 #49287 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:43:23.599666+00:00 #49288 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:44:30.045987+00:00 #49289 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:44:45.516543+00:00 #49290 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:45:20.377196+00:00 #49291 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:45:42.280483+00:00 #49292 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:46:16.092828+00:00 #49293 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:46:43.650987+00:00 #49294 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:47:06.181156+00:00 #49295 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:47:18.863849+00:00 #49296 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:48:15.461994+00:00 #49297 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:48:29.776688+00:00 #49298 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:49:29.204083+00:00 #49299 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:50:26.064226+00:00 #49300 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:51:14.141769+00:00 #49301 handoff: {"digest": "08dbb22d225c0dd44201bed702cccd42bf6e68e7aa63571af14727ce1ab58c6b", "files_observed": 9137}
+- 2026-11-24T12:51:42.415233+00:00 #49302 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:51:53.535588+00:00 #49303 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:52:29.794550+00:00 #49304 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:52:48.096989+00:00 #49305 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:53:10.826910+00:00 #49306 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:53:45.723357+00:00 #49307 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:55:28.514166+00:00 #49308 command_started: {"executable": "python.exe"}
+- 2026-11-24T12:55:42.712991+00:00 #49309 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T12:56:39.615889+00:00 #49310 handoff: {"digest": "a00467ede2821588f92e7c17a682c0988e451206af09396f33efa8a225692226", "files_observed": 9138}
+- 2026-11-24T12:56:52.411925+00:00 #49311 closed: {}
+- 2026-11-24T12:59:57.340094+00:00 #49312 started: {"files_observed": 9138}
+- 2026-11-24T13:00:20.706650+00:00 #49313 command_started: {"executable": "powershell"}
+- 2026-11-24T13:00:31.052049+00:00 #49314 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:00:52.748920+00:00 #49315 command_started: {"executable": "powershell"}
+- 2026-11-24T13:01:02.734641+00:00 #49316 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:02:05.242977+00:00 #49317 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:03:08.236699+00:00 #49318 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.jn47ioxp.tmp"]}
+- 2026-11-24T13:03:19.587412+00:00 #49319 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:03:27.142330+00:00 #49320 command_started: {"executable": "powershell"}
+- 2026-11-24T13:03:35.200982+00:00 #49321 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.2m2e41uw.tmp"]}
+- 2026-11-24T13:03:38.064216+00:00 #49322 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.4f6clf9x.tmp", "active-session/.progress.md.ef44q5vl.tmp"]}
+- 2026-11-24T13:04:18.850963+00:00 #49323 command_started: {"executable": "powershell"}
+- 2026-11-24T13:04:29.180231+00:00 #49324 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:05:54.134701+00:00 #49325 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:06:21.030202+00:00 #49326 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:06:42.026716+00:00 #49327 handoff: {"digest": "d7581a7d1016803285dbfd660591473c25b031a3a62321fae2fb12a7c9064280", "files_observed": 9138}
+- 2026-11-24T13:06:52.019736+00:00 #49328 closed: {}
+- 2026-11-24T13:08:03.647237+00:00 #49329 started: {"files_observed": 9138}
+- 2026-11-24T13:08:22.042133+00:00 #49330 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:08:36.915898+00:00 #49331 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T13:09:13.338317+00:00 #49332 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:09:26.309551+00:00 #49333 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:10:07.680918+00:00 #49334 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:10:18.021367+00:00 #49335 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T13:10:53.464948+00:00 #49336 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:13:13.619119+00:00 #49337 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:13:48.707658+00:00 #49338 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:14:01.936462+00:00 #49339 handoff: {"digest": "c332e3697e70c41ff5b9034b90fec292283527b7ec98cfa3df610439275c6b4a", "files_observed": 9138}
+- 2026-11-24T13:14:17.115214+00:00 #49340 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:15:06.986920+00:00 #49341 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:15:23.812514+00:00 #49342 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:16:51.018639+00:00 #49343 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:17:12.796739+00:00 #49344 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:17:38.489550+00:00 #49345 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:17:55.403140+00:00 #49346 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:18:00.766941+00:00 #49347 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:18:29.917656+00:00 #49348 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.0l637io6.tmp"]}
+- 2026-11-24T13:18:48.970301+00:00 #49349 command_started: {"executable": "powershell"}
+- 2026-11-24T13:19:01.222686+00:00 #49350 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:19:20.858289+00:00 #49351 command_started: {"executable": "powershell"}
+- 2026-11-24T13:19:21.561982+00:00 #49352 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:19:32.082166+00:00 #49353 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:20:03.377194+00:00 #49354 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T13:20:12.193542+00:00 #49355 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:20:15.693330+00:00 #49356 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:20:23.972336+00:00 #49357 handoff: {"digest": "21097e45ad67569f1f55b75bf791a3b258a17ab331bc6fbbff3a67d01a3b71e6", "files_observed": 9139}
+- 2026-11-24T13:20:30.818723+00:00 #49358 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.aqo6c0yc.tmp", "active-session/.progress.md.ig0a0vcu.tmp"]}
+- 2026-11-24T13:20:35.952924+00:00 #49359 command_finished: {"exit_code": 2, "changed": ["active-session/.progress.md.4rf67hor.tmp"]}
+- 2026-11-24T13:21:00.922822+00:00 #49360 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:21:01.092016+00:00 #49361 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:21:12.044639+00:00 #49362 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-24T13:21:14.125074+00:00 #49363 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-24T13:21:30.392739+00:00 #49364 command_started: {"executable": "python.exe"}
+- 2026-11-24T13:21:41.053955+00:00 #49365 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:21:45.809765+00:00 #49366 command_started: {"executable": "python.exe"}
+- 2026-11-25T00:21:45.829789+00:00 #49367 command_started: {"executable": "powershell"}
+- 2026-11-25T00:22:03.647000+00:00 #49368 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:22:05.771569+00:00 #49369 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:22:23.936080+00:00 #49370 command_started: {"executable": "powershell"}
+- 2026-11-25T00:22:40.875142+00:00 #49371 command_started: {"executable": "python.exe"}
+- 2026-11-25T00:22:41.329906+00:00 #49372 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:22:54.242949+00:00 #49373 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:23:13.612506+00:00 #49374 command_started: {"executable": "powershell"}
+- 2026-11-25T00:23:27.388947+00:00 #49375 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:23:57.047304+00:00 #49376 command_started: {"executable": "powershell"}
+- 2026-11-25T00:24:14.553139+00:00 #49377 handoff: {"digest": "569f61acc737b26d3b12b61c5dc9d6fab49b3cd0cbf48b7d3975aa06b739a408", "files_observed": 9138}
+- 2026-11-25T00:24:15.305129+00:00 #49378 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:24:41.511056+00:00 #49379 command_started: {"executable": "powershell"}
+- 2026-11-25T00:25:07.791054+00:00 #49380 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:25:20.007855+00:00 #49381 command_started: {"executable": "python.exe"}
+- 2026-11-25T00:25:38.027401+00:00 #49382 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.vo3u7o1o.tmp"]}
+- 2026-11-25T00:25:59.102088+00:00 #49383 command_started: {"executable": "python.exe"}
+- 2026-11-25T00:26:11.130271+00:00 #49384 handoff: {"digest": "2409da447935c646a17c86a84c5059cd65e707ab989a942d3917c7e25b30026d", "files_observed": 9139}
+- 2026-11-25T00:26:24.412840+00:00 #49385 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.cwc7ssk3.tmp"]}
+- 2026-11-25T00:27:01.373524+00:00 #49386 command_started: {"executable": "powershell"}
+- 2026-11-25T00:27:28.957997+00:00 #49387 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:28:10.859267+00:00 #49388 command_started: {"executable": "python.exe"}
+- 2026-11-25T00:28:43.041394+00:00 #49389 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:29:06.540126+00:00 #49390 handoff: {"digest": "0944ae2054c88c158a1e9bbbbdebb9837d352357347a78f770c6930d6f5edd17", "files_observed": 9138}
+- 2026-11-25T00:29:06.942256+00:00 #49391 command_started: {"executable": "python.exe"}
+- 2026-11-25T00:29:34.070618+00:00 #49392 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:30:16.601199+00:00 #49393 command_started: {"executable": "python.exe"}
+- 2026-11-25T00:30:24.321736+00:00 #49394 handoff: {"digest": "914565d59502d2a7d477059c33abedc490d2b01e4ff4c38a572c2a8d7bce0fa6", "files_observed": 9139}
+- 2026-11-25T00:30:52.116991+00:00 #49395 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T00:32:33.901595+00:00 #49396 command_started: {"executable": "powershell"}
+- 2026-11-25T00:33:28.261440+00:00 #49397 handoff: {"digest": "ea469f44c3f64b738230a7cb7bb576a1d8ca2204373c63d935e114144a671dbb", "files_observed": 9139}
+- 2026-11-25T00:34:15.958242+00:00 #49398 command_started: {"executable": "powershell"}
+- 2026-11-25T00:35:52.359385+00:00 #49399 command_started: {"executable": "python.exe"}
+- 2026-11-25T00:41:29.927744+00:00 #49400 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.5mxsxbpv.tmp", "active-session/.progress.md.7eurb69q.tmp", "active-session/.progress.md.voa02iwe.tmp"]}
+- 2026-11-25T00:41:29.947768+00:00 #49401 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.5mxsxbpv.tmp", "active-session/.progress.md.7eurb69q.tmp"]}
+- 2026-11-25T00:41:30.804505+00:00 #49402 handoff: {"digest": "a7ce102f8dfe2608e993e6738dcaaf70e4ee35ae6a71ea91085226854f0ee8d3", "files_observed": 9140}
+- 2026-11-25T00:46:29.746501+00:00 #49403 command_started: {"executable": "python.exe"}
+- 2026-11-25T00:47:15.265747+00:00 #49404 command_started: {"executable": "python.exe"}
+- 2026-11-25T00:51:57.806098+00:00 #49405 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T00:51:57.807098+00:00 #49406 command_finished: {"exit_code": 1, "changed": ["active-session/.progress.md.rlr_vzd_.tmp"]}
+- 2026-11-25T01:12:41.779268+00:00 #49407 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:13:10.695688+00:00 #49408 handoff: {"digest": "8ae022ea47aaa027fe417493a70b081c21b2c4ff27b6deb92211827aff12ff3d", "files_observed": 9140}
+- 2026-11-25T01:13:28.662017+00:00 #49409 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:13:55.937174+00:00 #49410 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T01:13:58.901689+00:00 #49411 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.6llpw3a4.tmp", "active-session/.progress.md.ky46uja7.tmp"]}
+- 2026-11-25T01:16:11.338581+00:00 #49412 handoff: {"digest": "5c5e1b83ebc75870f151d8b2c771a6ca84e43b8b6d6d3ff7fff6b178231b8cef", "files_observed": 9140}
+- 2026-11-25T01:17:06.958561+00:00 #49413 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:19:56.407152+00:00 #49414 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T01:19:56.436284+00:00 #49415 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:20:39.707293+00:00 #49416 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:23:07.200703+00:00 #49417 command_finished: {"exit_code": 0, "changed": ["docs/operations/scholar-browser-pdf-registration-recovery-20261125.md"]}
+- 2026-11-25T01:23:07.258540+00:00 #49418 command_finished: {"exit_code": 1, "changed": ["active-session/.progress.md.86fv9bb9.tmp", "active-session/.progress.md._gavn9_k.tmp", "docs/operations/scholar-browser-pdf-registration-recovery-20261125.md"]}
+- 2026-11-25T01:23:54.743759+00:00 #49419 handoff: {"digest": "48c4b2c4b22efdd7f0f9d8b9281dc2ff3c4ccc6f0eb59dd0e0b9ad333978d8c2", "files_observed": 9141}
+- 2026-11-25T01:24:07.448506+00:00 #49420 closed: {}
+- 2026-11-25T01:24:46.075060+00:00 #49421 started: {"files_observed": 9141}
+- 2026-11-25T01:24:56.155326+00:00 #49422 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:27:54.427436+00:00 #49423 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T01:27:54.534954+00:00 #49424 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:27:54.759091+00:00 #49425 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:30:52.362468+00:00 #49426 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T01:31:02.585026+00:00 #49427 handoff: {"digest": "b1a4bc55548cb4da54f5f46c5f6b1703ccd050f87466e6c4d5a8c54077d0a7c8", "files_observed": 9141}
+- 2026-11-25T01:31:14.274769+00:00 #49428 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T01:31:14.328888+00:00 #49429 closed: {}
+- 2026-11-25T01:42:55.775901+00:00 #49430 started: {"files_observed": 9141}
+- 2026-11-25T01:45:54.262863+00:00 #49431 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:46:54.955426+00:00 #49432 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T01:48:24.239506+00:00 #49433 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:55:13.181838+00:00 #49434 command_started: {"executable": "python.exe"}
+- 2026-11-25T01:56:10.626016+00:00 #49435 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T02:19:54.341056+00:00 #49436 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T05:38:33.346699+00:00 #49437 command_started: {"executable": "python.exe"}
+- 2026-11-25T05:41:31.241498+00:00 #49438 command_started: {"executable": "python.exe"}
+- 2026-11-25T05:42:45.757110+00:00 #49439 command_finished: {"exit_code": 0, "changed": ["active-session/.progress.md.njtr69j6.tmp"]}
+- 2026-11-25T05:42:56.759442+00:00 #49440 handoff: {"digest": "f2346462248d4f0dd1e547769aef6108fed8c9c99f2db4f4319d04e6cc972a87", "files_observed": 9141}
+- 2026-11-25T05:43:09.862139+00:00 #49441 closed: {}
+- 2026-11-25T05:44:39.960409+00:00 #49442 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T05:52:31.558305+00:00 #49443 command_started: {"executable": "python.exe"}
+- 2026-11-25T05:52:43.183966+00:00 #49444 command_finished: {"exit_code": 0, "changed": ["rules/session-lifecycle.md", "src/uuma/session.py", "tests/test_session.py"]}
+- 2026-11-25T05:54:03.835914+00:00 #49445 command_started: {"executable": "python.exe"}
+- 2026-11-25T05:55:23.640083+00:00 #49446 command_started: {"executable": "python.exe"}
+- 2026-11-25T05:56:34.840951+00:00 #49447 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T05:56:46.508337+00:00 #49448 handoff: {"digest": "6be9c09ceb0d5a63e9d17d1b5717e683a4753f2a5aca938f861fe23e4bbea852", "files_observed": 9139}
+- 2026-11-25T06:00:28.033263+00:00 #49449 command_finished: {"exit_code": 4294967295, "changed": []}
+- 2026-11-25T06:00:28.057779+00:00 #49450 handoff: {"digest": "3d51f7f7b5799ab2a42dde0bba6cf5e80c22ce87627e54c7b45cc088c171a2f1", "files_observed": 9139}
+- 2026-11-25T06:01:27.360752+00:00 #49451 closed: {}
+- 2026-11-25T08:15:06.191398+00:00 #49452 started: {"files_observed": 9139}
+- 2026-11-25T08:15:20.705878+00:00 #49453 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:15:20.946339+00:00 #49454 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:15:30.962169+00:00 #49455 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:15:34.292630+00:00 #49456 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:15:41.924387+00:00 #49457 handoff: {"digest": "e1ea8ebf61e1d7ec618f3de4c14a9632545dcaff777b551aeb26659bcd440c0b", "files_observed": 9139}
+- 2026-11-25T08:15:55.125967+00:00 #49458 closed: {}
+- 2026-11-25T08:15:58.501421+00:00 #49459 started: {"files_observed": 9139}
+- 2026-11-25T08:16:01.214516+00:00 #49460 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:16:46.618060+00:00 #49461 handoff: {"digest": "4d3cc3f0b9d02c8d5d77e24779b3c21bcc9b0fb5c91e4d79ecfa222caf99b909", "files_observed": 9139}
+- 2026-11-25T08:16:51.957637+00:00 #49462 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T08:17:12.535749+00:00 #49463 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:17:51.785602+00:00 #49464 handoff: {"digest": "6a47a1809e9fef68dadc02f52bdf6a58775d9a3dd9f6ea722821c47b98e04dac", "files_observed": 9139}
+- 2026-11-25T08:19:20.769699+00:00 #49465 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:19:23.237298+00:00 #49466 handoff: {"digest": "5ce0aaf95c9fa9e4a31ce71e07f595ed7f27a3baec287b22978446a3669bcc51", "files_observed": 9139}
+- 2026-11-25T08:19:28.092078+00:00 #49467 closed: {}
+- 2026-11-25T08:25:36.943561+00:00 #49468 started: {"files_observed": 9139}
+- 2026-11-25T08:25:39.454593+00:00 #49469 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:25:41.924752+00:00 #49470 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:26:25.836429+00:00 #49471 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:26:38.971752+00:00 #49472 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:26:45.160647+00:00 #49473 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:26:46.783632+00:00 #49474 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:29:06.140633+00:00 #49475 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:29:31.247369+00:00 #49476 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:30:22.938745+00:00 #49477 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:30:25.407229+00:00 #49478 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:31:17.911756+00:00 #49479 handoff: {"digest": "975449a045b31a2f364d3d4133a3fadfc368260de19dccc6b52f30d900ef0242", "files_observed": 9139}
+- 2026-11-25T08:32:06.698264+00:00 #49480 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T08:33:23.448622+00:00 #49481 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:33:46.225484+00:00 #49482 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:33:48.675699+00:00 #49483 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:33:51.117625+00:00 #49484 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T08:34:23.884746+00:00 #49485 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T08:35:14.834654+00:00 #49486 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:36:02.688593+00:00 #49487 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:36:05.041485+00:00 #49488 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:36:08.048867+00:00 #49489 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:36:10.425165+00:00 #49490 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:36:13.353202+00:00 #49491 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:36:38.407498+00:00 #49492 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:36:45.274914+00:00 #49493 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:36:46.857547+00:00 #49494 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:36:49.353685+00:00 #49495 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:36:57.260977+00:00 #49496 handoff: {"digest": "93a5fc5f6c06af9addfbeea47f3417918d7dd1edb3efe0cf0325c3225261bd9b", "files_observed": 9139}
+- 2026-11-25T08:37:19.397941+00:00 #49497 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:37:52.261188+00:00 #49498 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:39:33.429495+00:00 #49499 command_started: {"executable": "python.exe"}
+- 2026-11-25T08:39:41.395563+00:00 #49500 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:39:56.260093+00:00 #49501 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:40:27.724824+00:00 #49502 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T08:40:30.267683+00:00 #49503 handoff: {"digest": "e3dd22b7cbd2f76ad37d2d3a0d95aac62424b1470f040016f75d060a655a010e", "files_observed": 9139}
+- 2026-11-25T08:40:35.243086+00:00 #49504 closed: {}
+- 2026-11-25T10:39:19.613049+00:00 #49505 started: {"files_observed": 9139}
+- 2026-11-25T10:39:21.949302+00:00 #49506 command_started: {"executable": "python.exe"}
+- 2026-11-25T10:39:24.293415+00:00 #49507 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T10:39:56.423150+00:00 #49508 command_started: {"executable": "python.exe"}
+- 2026-11-25T10:40:00.867664+00:00 #49509 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T10:40:11.284617+00:00 #49510 command_started: {"executable": "python.exe"}
+- 2026-11-25T10:40:44.860763+00:00 #49511 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T10:41:04.735118+00:00 #49512 command_started: {"executable": "python.exe"}
+- 2026-11-25T10:41:07.076266+00:00 #49513 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T10:41:17.756808+00:00 #49514 handoff: {"digest": "7afd2c058163370a27e5fbcc908f097613292f245228f9e9141d2c3ca3e89c4d", "files_observed": 9139}
+- 2026-11-25T10:41:35.986512+00:00 #49515 command_started: {"executable": "python.exe"}
+- 2026-11-25T10:41:39.644405+00:00 #49516 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T10:42:07.907101+00:00 #49517 command_started: {"executable": "python.exe"}
+- 2026-11-25T10:42:10.421491+00:00 #49518 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T10:42:28.723511+00:00 #49519 handoff: {"digest": "ee6387d4747810527952c6b7ea443b6b04d4b47d945fb6f8020eedaf356027d3", "files_observed": 9139}
+- 2026-11-25T10:42:40.916557+00:00 #49520 command_started: {"executable": "python.exe"}
+- 2026-11-25T10:43:05.205287+00:00 #49521 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T10:43:14.852062+00:00 #49522 command_started: {"executable": "python.exe"}
+- 2026-11-25T10:43:22.215447+00:00 #49523 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T10:44:17.184531+00:00 #49524 command_started: {"executable": "python.exe"}
+- 2026-11-25T10:44:19.598820+00:00 #49525 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T10:44:31.941948+00:00 #49526 handoff: {"digest": "cf244a6e4ac2675252e82f8d0e8e1db54b75c48fe82fc4ec1b140684f22993c2", "files_observed": 9140}
+- 2026-11-25T10:44:39.948080+00:00 #49527 closed: {}
+- 2026-11-25T12:22:18.363814+00:00 #49528 started: {"files_observed": 9140}
+- 2026-11-25T12:22:20.719423+00:00 #49529 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:22:27.279041+00:00 #49530 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T12:22:55.054050+00:00 #49531 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:22:57.395021+00:00 #49532 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T12:25:59.599428+00:00 #49533 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:26:07.409703+00:00 #49534 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T12:26:35.635222+00:00 #49535 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:26:38.360038+00:00 #49536 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T12:27:17.973486+00:00 #49537 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:27:45.942794+00:00 #49538 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T12:28:17.165404+00:00 #49539 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:28:23.848160+00:00 #49540 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T12:29:54.098977+00:00 #49541 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:33:04.901371+00:00 #49542 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T12:33:07.201667+00:00 #49543 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:33:22.702137+00:00 #49544 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T12:33:51.326003+00:00 #49545 handoff: {"digest": "8d95bb900ee80d87a4f4c5c79392ac9bc724eddc87ec258750e5adb0c492eea9", "files_observed": 9140}
+- 2026-11-25T12:34:13.244003+00:00 #49546 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:37:06.267519+00:00 #49547 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T12:37:39.228676+00:00 #49548 handoff: {"digest": "7a4fd2cd966413514bd329d49e78d5edaa2ee89b0e1110ba041a9ebfacfb54fa", "files_observed": 9140}
+- 2026-11-25T12:37:54.774045+00:00 #49549 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:38:28.442886+00:00 #49550 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T12:38:36.455566+00:00 #49551 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:38:48.339894+00:00 #49552 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T12:40:31.286356+00:00 #49553 command_started: {"executable": "powershell"}
+- 2026-11-25T12:40:33.785433+00:00 #49554 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T12:40:57.017808+00:00 #49555 handoff: {"digest": "71bc73a6f3cbda669bc8b03682daf4517cb461b015edb9e6cc15ff8f19e2267f", "files_observed": 9140}
+- 2026-11-25T12:41:14.787589+00:00 #49556 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:41:26.509693+00:00 #49557 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T12:41:38.563128+00:00 #49558 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:41:50.821199+00:00 #49559 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T12:43:17.966662+00:00 #49560 command_started: {"executable": "python.exe"}
+- 2026-11-25T12:43:20.360872+00:00 #49561 command_finished: {"exit_code": 0, "changed": ["docs/operations/scholar-paper-cap-existing-pdf-fix-20261125.md"]}
+- 2026-11-25T12:44:02.222849+00:00 #49562 handoff: {"digest": "6cab8600428f94992208eedb0f6543d9258551fda8ba99c15f18ff8caf0c43e9", "files_observed": 9140}
+- 2026-11-25T12:44:30.893948+00:00 #49563 closed: {}
+- 2026-11-25T13:35:47.305963+00:00 #49564 started: {"files_observed": 9140}
+- 2026-11-25T13:35:49.640109+00:00 #49565 command_started: {"executable": "python.exe"}
+- 2026-11-25T13:35:52.021566+00:00 #49566 command_finished: {"exit_code": 0, "changed": ["AGENTS.md", "rules/scholar-pipeline-execution.md"]}
+- 2026-11-25T13:36:03.130279+00:00 #49567 handoff: {"digest": "320bdc9b3905c8f19165a574b0c2fba945829ce5fb14693782bd5202e4948b3b", "files_observed": 9141}
+- 2026-11-25T13:36:18.636043+00:00 #49568 closed: {}
+- 2026-11-25T13:37:19.750771+00:00 #49569 started: {"files_observed": 9141}
+- 2026-11-25T13:37:41.660312+00:00 #49570 command_started: {"executable": "ssh"}
+- 2026-11-25T13:37:52.701221+00:00 #49571 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T13:38:04.695564+00:00 #49572 command_started: {"executable": "ssh"}
+- 2026-11-25T13:38:14.710883+00:00 #49573 command_finished: {"exit_code": 127, "changed": []}
+- 2026-11-25T13:38:30.279651+00:00 #49574 command_started: {"executable": "ssh"}
+- 2026-11-25T13:38:41.394073+00:00 #49575 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T13:38:58.410884+00:00 #49576 command_started: {"executable": "ssh"}
+- 2026-11-25T13:39:09.080508+00:00 #49577 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T13:39:25.029748+00:00 #49578 command_started: {"executable": "ssh"}
+- 2026-11-25T13:39:35.248277+00:00 #49579 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T13:39:50.864240+00:00 #49580 command_started: {"executable": "ssh"}
+- 2026-11-25T13:40:01.293967+00:00 #49581 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T13:40:17.781101+00:00 #49582 command_started: {"executable": "ssh"}
+- 2026-11-25T13:40:27.859688+00:00 #49583 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T13:40:44.354545+00:00 #49584 command_started: {"executable": "ssh"}
+- 2026-11-25T13:40:54.409798+00:00 #49585 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T13:41:13.108523+00:00 #49586 command_started: {"executable": "ssh"}
+- 2026-11-25T13:41:30.285028+00:00 #49587 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T13:41:50.898660+00:00 #49588 command_started: {"executable": "ssh"}
+- 2026-11-25T13:42:02.309763+00:00 #49589 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-25T13:42:20.049134+00:00 #49590 command_started: {"executable": "ssh"}
+- 2026-11-25T13:42:29.992379+00:00 #49591 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-25T13:42:55.676049+00:00 #49592 handoff: {"digest": "e557d1344f703f63a91a77113124536b3a68e70138b85df42ee2e8ed14dc50ea", "files_observed": 9141}
+- 2026-11-25T13:43:12.379018+00:00 #49593 closed: {}
+- 2026-11-26T01:23:32.587465+00:00 #49594 started: {"files_observed": 9141}
+- 2026-11-26T01:23:58.197584+00:00 #49595 command_started: {"executable": "ssh"}
+- 2026-11-26T01:24:10.119629+00:00 #49596 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T01:24:43.302743+00:00 #49597 command_started: {"executable": "ssh"}
+- 2026-11-26T01:24:53.801649+00:00 #49598 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T01:25:18.542582+00:00 #49599 command_started: {"executable": "ssh"}
+- 2026-11-26T01:25:29.123965+00:00 #49600 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T01:25:48.840822+00:00 #49601 command_started: {"executable": "ssh"}
+- 2026-11-26T01:25:59.294729+00:00 #49602 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T01:26:41.751211+00:00 #49603 command_started: {"executable": "ssh"}
+- 2026-11-26T01:27:16.852104+00:00 #49604 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T01:27:38.599054+00:00 #49605 command_started: {"executable": "ssh"}
+- 2026-11-26T01:27:49.939362+00:00 #49606 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T01:28:16.872248+00:00 #49607 command_started: {"executable": "ssh"}
+- 2026-11-26T01:28:31.126984+00:00 #49608 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T01:29:07.942465+00:00 #49609 command_started: {"executable": "ssh"}
+- 2026-11-26T01:29:22.319921+00:00 #49610 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T01:29:52.243974+00:00 #49611 command_started: {"executable": "ssh"}
+- 2026-11-26T01:30:06.905331+00:00 #49612 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T01:30:38.680678+00:00 #49613 command_started: {"executable": "ssh"}
+- 2026-11-26T01:30:49.433599+00:00 #49614 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T01:31:23.620026+00:00 #49615 handoff: {"digest": "aa23a242e1f71ef59805e0f3f542d94c244309a13004f40553b81d8fdb0b1145", "files_observed": 9141}
+- 2026-11-26T01:31:38.014084+00:00 #49616 closed: {}
+- 2026-11-26T04:28:06.988813+00:00 #49617 started: {"files_observed": 9141}
+- 2026-11-26T04:28:34.911362+00:00 #49618 command_started: {"executable": "ssh"}
+- 2026-11-26T04:28:45.807885+00:00 #49619 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T04:29:15.747865+00:00 #49620 handoff: {"digest": "3c6bd8fc43dc2db46d0a19ace67bb1ebc88bba157b10ae03528f8dfabbcfddbc", "files_observed": 9141}
+- 2026-11-26T04:29:31.548036+00:00 #49621 closed: {}
+- 2026-11-26T06:28:59.036102+00:00 #49622 started: {"files_observed": 9141}
+- 2026-11-26T06:29:25.404465+00:00 #49623 command_started: {"executable": "ssh"}
+- 2026-11-26T06:29:35.925309+00:00 #49624 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T06:30:10.239672+00:00 #49625 command_started: {"executable": "ssh"}
+- 2026-11-26T06:30:20.547627+00:00 #49626 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T06:30:40.904175+00:00 #49627 command_started: {"executable": "ssh"}
+- 2026-11-26T06:30:51.490051+00:00 #49628 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T06:31:18.788830+00:00 #49629 handoff: {"digest": "194cda328d98900a39b45354e46682a8cf14e7103b6c1271d80988de3c7719ba", "files_observed": 9141}
+- 2026-11-26T06:31:35.220891+00:00 #49630 closed: {}
+- 2026-11-26T06:32:44.811168+00:00 #49631 started: {"files_observed": 9141}
+- 2026-11-26T06:33:01.008709+00:00 #49632 command_started: {"executable": "rg"}
+- 2026-11-26T06:33:10.908424+00:00 #49633 command_finished: {"exit_code": 2, "changed": []}
+- 2026-11-26T06:33:51.461926+00:00 #49634 handoff: {"digest": "654c26511819ca865e2c3e3ad691b8b0f198c432baa96a42950d46f28ee4efc6", "files_observed": 9141}
+- 2026-11-26T06:33:53.838436+00:00 #49635 closed: {}
+- 2026-11-26T07:26:25.229890+00:00 #49636 started: {"files_observed": 9141}
+- 2026-11-26T07:27:01.846365+00:00 #49637 command_started: {"executable": "powershell"}
+- 2026-11-26T07:27:12.017340+00:00 #49638 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T07:31:16.307745+00:00 #49639 command_started: {"executable": "python.exe"}
+- 2026-11-26T07:31:57.626433+00:00 #49640 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T07:34:44.669569+00:00 #49641 command_started: {"executable": "python.exe"}
+- 2026-11-26T07:34:47.467316+00:00 #49642 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T07:35:19.703346+00:00 #49643 command_started: {"executable": "python.exe"}
+- 2026-11-26T07:35:54.024553+00:00 #49644 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T07:47:13.473454+00:00 #49645 command_started: {"executable": "python.exe"}
+- 2026-11-26T07:48:27.481991+00:00 #49646 command_finished: {"exit_code": 15, "changed": []}
+- 2026-11-26T07:53:06.549250+00:00 #49647 command_started: {"executable": "python.exe"}
+- 2026-11-26T07:54:15.453081+00:00 #49648 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T07:55:42.139151+00:00 #49649 command_started: {"executable": "python.exe"}
+- 2026-11-26T07:56:16.079014+00:00 #49650 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T07:59:57.156496+00:00 #49651 command_started: {"executable": "python.exe"}
+- 2026-11-26T07:59:59.971074+00:00 #49652 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T08:00:49.817246+00:00 #49653 handoff: {"digest": "deb8dc652680527e974c1d7bcc3093a097e7debda9a107c70d3a4942296f7e4c", "files_observed": 9141}
+- 2026-11-26T08:00:52.222792+00:00 #49654 closed: {}
+- 2026-11-26T08:52:05.894192+00:00 #49655 started: {"files_observed": 9141}
+- 2026-11-26T08:53:30.374233+00:00 #49656 command_started: {"executable": "python.exe"}
+- 2026-11-26T08:53:48.784566+00:00 #49657 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T08:55:13.064734+00:00 #49658 command_started: {"executable": "python.exe"}
+- 2026-11-26T08:55:26.028924+00:00 #49659 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T08:55:28.407734+00:00 #49660 command_started: {"executable": "python.exe"}
+- 2026-11-26T08:55:40.568198+00:00 #49661 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T08:55:42.951234+00:00 #49662 command_started: {"executable": "python.exe"}
+- 2026-11-26T08:55:55.359800+00:00 #49663 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T08:57:32.102533+00:00 #49664 command_started: {"executable": "python.exe"}
+- 2026-11-26T08:57:36.819819+00:00 #49665 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T08:58:09.436849+00:00 #49666 command_started: {"executable": "python.exe"}
+- 2026-11-26T08:59:04.184691+00:00 #49667 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T09:00:56.696926+00:00 #49668 handoff: {"digest": "2344287e26575afe2657bf2903116432720d38d835663844df1da415d3f62c29", "files_observed": 9141}
+- 2026-11-26T09:00:59.085844+00:00 #49669 closed: {}
+- 2026-11-26T10:20:20.353197+00:00 #49670 started: {"files_observed": 9141}
+- 2026-11-26T10:34:24.962178+00:00 #49671 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:37:13.932865+00:00 #49672 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:37:18.172316+00:00 #49673 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:37:38.820112+00:00 #49674 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:37:41.313497+00:00 #49675 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:37:50.534029+00:00 #49676 command_started: {"executable": "rg"}
+- 2026-11-26T10:37:52.972910+00:00 #49677 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:38:02.612296+00:00 #49678 command_started: {"executable": "rg"}
+- 2026-11-26T10:38:05.103220+00:00 #49679 command_finished: {"exit_code": 2, "changed": []}
+- 2026-11-26T10:38:19.204758+00:00 #49680 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:38:21.705111+00:00 #49681 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:38:30.363418+00:00 #49682 command_started: {"executable": "rg"}
+- 2026-11-26T10:38:32.786370+00:00 #49683 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:38:44.506833+00:00 #49684 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:38:47.032191+00:00 #49685 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:38:58.446008+00:00 #49686 command_started: {"executable": "rg"}
+- 2026-11-26T10:39:00.886739+00:00 #49687 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:39:14.503810+00:00 #49688 command_started: {"executable": "rg"}
+- 2026-11-26T10:39:16.898834+00:00 #49689 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:39:43.471261+00:00 #49690 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:39:50.583716+00:00 #49691 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:39:55.744730+00:00 #49692 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:40:02.601400+00:00 #49693 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:40:05.079784+00:00 #49694 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:40:31.681337+00:00 #49695 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:40:49.069985+00:00 #49696 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:41:01.023574+00:00 #49697 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:41:10.938171+00:00 #49698 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:41:13.377004+00:00 #49699 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:41:29.140536+00:00 #49700 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:41:31.553676+00:00 #49701 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:41:54.880684+00:00 #49702 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:42:03.163255+00:00 #49703 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:42:14.443466+00:00 #49704 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:42:16.873316+00:00 #49705 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:42:29.176169+00:00 #49706 command_started: {"executable": "rg"}
+- 2026-11-26T10:42:31.553775+00:00 #49707 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:42:43.169189+00:00 #49708 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:42:45.615408+00:00 #49709 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T10:42:55.860741+00:00 #49710 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:42:58.294955+00:00 #49711 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:43:16.467587+00:00 #49712 command_started: {"executable": "rg"}
+- 2026-11-26T10:43:18.851939+00:00 #49713 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:43:21.650652+00:00 #49714 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:43:41.762291+00:00 #49715 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:43:44.185622+00:00 #49716 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:44:02.626926+00:00 #49717 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:44:05.085597+00:00 #49718 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:44:13.671561+00:00 #49719 command_started: {"executable": "rg"}
+- 2026-11-26T10:44:16.031568+00:00 #49720 command_finished: {"exit_code": 2, "changed": []}
+- 2026-11-26T10:44:19.051775+00:00 #49721 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:44:28.734481+00:00 #49722 command_started: {"executable": "rg"}
+- 2026-11-26T10:44:31.133360+00:00 #49723 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:44:41.252483+00:00 #49724 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:44:43.672981+00:00 #49725 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T10:44:53.796995+00:00 #49726 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:44:56.228917+00:00 #49727 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:45:10.765285+00:00 #49728 command_started: {"executable": "rg"}
+- 2026-11-26T10:45:13.150847+00:00 #49729 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:45:32.311436+00:00 #49730 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:45:34.705346+00:00 #49731 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:45:57.022804+00:00 #49732 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:46:14.373640+00:00 #49733 command_started: {"executable": "rg"}
+- 2026-11-26T10:46:16.757405+00:00 #49734 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:46:38.554168+00:00 #49735 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:46:40.968766+00:00 #49736 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:47:14.991878+00:00 #49737 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:47:26.891060+00:00 #49738 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:47:39.091942+00:00 #49739 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:47:41.500909+00:00 #49740 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:48:33.569573+00:00 #49741 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:48:36.087191+00:00 #49742 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:49:04.500965+00:00 #49743 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:49:06.912233+00:00 #49744 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:49:24.854143+00:00 #49745 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:49:27.325187+00:00 #49746 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:49:33.993309+00:00 #49747 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:49:48.205640+00:00 #49748 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:49:51.156467+00:00 #49749 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T10:49:53.551589+00:00 #49750 command_started: {"executable": "git"}
+- 2026-11-26T10:49:55.942504+00:00 #49751 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:50:10.740410+00:00 #49752 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:50:13.153353+00:00 #49753 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:50:44.746571+00:00 #49754 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:50:47.170487+00:00 #49755 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:50:59.737479+00:00 #49756 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T10:51:40.597114+00:00 #49757 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:51:43.036094+00:00 #49758 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:52:51.753211+00:00 #49759 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:52:54.258122+00:00 #49760 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:53:22.850833+00:00 #49761 handoff: {"digest": "9d9cd46096f0001c436ae144156275abd247401926b14586be6cd1326ba0a963", "files_observed": 9141}
+- 2026-11-26T10:53:25.229882+00:00 #49762 closed: {}
+- 2026-11-26T10:56:19.015617+00:00 #49763 started: {"files_observed": 9141}
+- 2026-11-26T10:57:11.997293+00:00 #49764 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T10:57:14.941171+00:00 #49765 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T10:57:33.080508+00:00 #49766 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T10:57:35.697127+00:00 #49767 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T10:57:38.552559+00:00 #49768 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:57:46.959015+00:00 #49769 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:57:52.466441+00:00 #49770 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T10:57:55.707304+00:00 #49771 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:58:49.115017+00:00 #49772 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:59:25.172071+00:00 #49773 command_started: {"executable": "python.exe"}
+- 2026-11-26T10:59:32.527054+00:00 #49774 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T10:59:39.496814+00:00 #49775 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:59:48.892241+00:00 #49776 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T10:59:51.456221+00:00 #49777 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T10:59:54.381486+00:00 #49778 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T10:59:57.282654+00:00 #49779 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T11:00:12.783972+00:00 #49780 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T11:00:15.784760+00:00 #49781 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T11:00:18.613328+00:00 #49782 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T11:00:21.412294+00:00 #49783 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:00:50.436657+00:00 #49784 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T11:00:54.970672+00:00 #49785 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:01:31.656555+00:00 #49786 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:01:45.151339+00:00 #49787 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:03:19.066891+00:00 #49788 command_started: {"executable": "powershell"}
+- 2026-11-26T11:03:29.652598+00:00 #49789 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T11:04:17.049481+00:00 #49790 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:04:19.439716+00:00 #49791 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:04:22.256654+00:00 #49792 handoff: {"digest": "70c5bbc9949ac8c54fd8a0563015d1b23b34228560cab02ac326154e88818f04", "files_observed": 9141}
+- 2026-11-26T11:04:42.882275+00:00 #49793 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:05:13.565309+00:00 #49794 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T11:05:16.143623+00:00 #49795 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:05:16.404496+00:00 #49796 command_started: {"executable": "powershell"}
+- 2026-11-26T11:05:30.535745+00:00 #49797 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:05:41.757699+00:00 #49798 command_started: {"executable": "powershell"}
+- 2026-11-26T11:05:45.548247+00:00 #49799 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:05:51.827154+00:00 #49800 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T11:05:52.836547+00:00 #49801 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T11:06:04.103130+00:00 #49802 command_started: {"executable": "powershell"}
+- 2026-11-26T11:06:08.346680+00:00 #49803 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:06:15.211712+00:00 #49804 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:06:15.621304+00:00 #49805 command_finished: {"exit_code": 15, "changed": []}
+- 2026-11-26T11:06:15.686420+00:00 #49806 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:06:25.423170+00:00 #49807 command_started: {"executable": "powershell"}
+- 2026-11-26T11:06:35.818813+00:00 #49808 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:06:36.284840+00:00 #49809 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:06:48.469668+00:00 #49810 command_started: {"executable": "powershell"}
+- 2026-11-26T11:06:58.774157+00:00 #49811 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:07:09.583390+00:00 #49812 command_started: {"executable": "powershell"}
+- 2026-11-26T11:07:19.882616+00:00 #49813 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T11:07:30.629108+00:00 #49814 command_started: {"executable": "powershell"}
+- 2026-11-26T11:07:41.276962+00:00 #49815 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:08:18.260054+00:00 #49816 command_started: {"executable": "powershell"}
+- 2026-11-26T11:08:28.564888+00:00 #49817 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:08:51.622056+00:00 #49818 command_started: {"executable": "powershell"}
+- 2026-11-26T11:09:02.205246+00:00 #49819 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:09:12.369572+00:00 #49820 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:09:15.013994+00:00 #49821 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:09:20.200407+00:00 #49822 command_finished: {"exit_code": 15, "changed": []}
+- 2026-11-26T11:09:20.257477+00:00 #49823 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:09:25.902315+00:00 #49824 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:10:01.269938+00:00 #49825 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:10:35.881033+00:00 #49826 command_started: {"executable": "powershell"}
+- 2026-11-26T11:10:50.439157+00:00 #49827 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:10:56.704504+00:00 #49828 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:11:08.468627+00:00 #49829 command_started: {"executable": "powershell"}
+- 2026-11-26T11:11:17.158063+00:00 #49830 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:11:19.412854+00:00 #49831 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:11:30.533417+00:00 #49832 command_started: {"executable": "powershell"}
+- 2026-11-26T11:11:41.374240+00:00 #49833 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:12:06.375751+00:00 #49834 command_started: {"executable": "powershell"}
+- 2026-11-26T11:12:17.249228+00:00 #49835 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:12:20.819521+00:00 #49836 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T11:12:23.606270+00:00 #49837 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:12:36.866940+00:00 #49838 command_started: {"executable": "powershell"}
+- 2026-11-26T11:12:43.860543+00:00 #49839 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:12:46.656297+00:00 #49840 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:12:48.413430+00:00 #49841 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:13:26.505715+00:00 #49842 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:13:34.410318+00:00 #49843 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:13:37.004544+00:00 #49844 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:13:37.117937+00:00 #49845 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:13:48.135972+00:00 #49846 command_started: {"executable": "powershell"}
+- 2026-11-26T11:13:58.838385+00:00 #49847 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T11:14:32.503995+00:00 #49848 command_started: {"executable": "powershell"}
+- 2026-11-26T11:14:46.186534+00:00 #49849 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:15:17.130802+00:00 #49850 command_started: {"executable": "powershell"}
+- 2026-11-26T11:15:28.026818+00:00 #49851 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:15:43.885368+00:00 #49852 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:15:50.343020+00:00 #49853 command_finished: {"exit_code": 15, "changed": []}
+- 2026-11-26T11:15:50.418847+00:00 #49854 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:16:13.483670+00:00 #49855 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T11:16:16.020856+00:00 #49856 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:16:26.813166+00:00 #49857 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:16:29.245178+00:00 #49858 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T11:16:35.860532+00:00 #49859 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:16:38.384869+00:00 #49860 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T11:16:47.627882+00:00 #49861 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:16:50.274246+00:00 #49862 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:17:00.697126+00:00 #49863 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:17:03.345651+00:00 #49864 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:17:05.916754+00:00 #49865 handoff: {"digest": "730deddaa8f467df5ba1204342cdb0d34f38462fc59257d9039f5c99ba9c7482", "files_observed": 9141}
+- 2026-11-26T11:17:08.484903+00:00 #49866 closed: {}
+- 2026-11-26T11:18:07.975037+00:00 #49867 started: {"files_observed": 9141}
+- 2026-11-26T11:18:30.859803+00:00 #49868 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:18:33.334476+00:00 #49869 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:18:36.232330+00:00 #49870 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T11:18:38.840403+00:00 #49871 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:19:08.262910+00:00 #49872 command_started: {"executable": "python.exe"}
+- 2026-11-26T11:19:18.460856+00:00 #49873 command_started: {"executable": "git"}
+- 2026-11-26T11:19:20.939501+00:00 #49874 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:19:26.949969+00:00 #49875 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T11:19:56.221886+00:00 #49876 handoff: {"digest": "db8436f03b73ffaf6a69eb5071110f0b47c6b2165a28ce564a9efc2fc2ff9b34", "files_observed": 9141}
+- 2026-11-26T11:19:58.649428+00:00 #49877 closed: {}
+- 2026-11-26T12:20:50.428469+00:00 #49878 started: {"files_observed": 9141}
+- 2026-11-26T12:21:08.972277+00:00 #49879 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:21:17.842487+00:00 #49880 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:21:18.944267+00:00 #49881 command_started: {"executable": "rg"}
+- 2026-11-26T12:21:21.359080+00:00 #49882 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:21:32.537268+00:00 #49883 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T12:21:35.141860+00:00 #49884 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:21:37.947768+00:00 #49885 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:21:51.184828+00:00 #49886 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:22:35.851756+00:00 #49887 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T12:22:38.400567+00:00 #49888 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T12:22:45.382355+00:00 #49889 command_started: {"executable": "rg"}
+- 2026-11-26T12:22:47.735383+00:00 #49890 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:24:45.779105+00:00 #49891 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:25:46.732264+00:00 #49892 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T12:25:49.494817+00:00 #49893 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:26:17.965468+00:00 #49894 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:26:23.914309+00:00 #49895 command_finished: {"exit_code": 15, "changed": []}
+- 2026-11-26T12:26:23.934234+00:00 #49896 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:26:35.059441+00:00 #49897 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:26:52.793138+00:00 #49898 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T12:27:51.288058+00:00 #49899 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:27:59.609941+00:00 #49900 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:28:40.254746+00:00 #49901 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:28:51.491560+00:00 #49902 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:29:06.437098+00:00 #49903 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:29:08.859416+00:00 #49904 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:29:35.417073+00:00 #49905 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:29:37.864198+00:00 #49906 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:29:40.682114+00:00 #49907 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:29:43.104218+00:00 #49908 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:30:13.399074+00:00 #49909 handoff: {"digest": "e87bbd5c272b41069ca7b14e92237e88fd8423aa6456bc6cf32c14d777556cb5", "files_observed": 9141}
+- 2026-11-26T12:30:15.787090+00:00 #49910 closed: {}
+- 2026-11-26T12:31:52.928913+00:00 #49911 started: {"files_observed": 9141}
+- 2026-11-26T12:32:24.725269+00:00 #49912 command_started: {"executable": "powershell"}
+- 2026-11-26T12:32:35.730400+00:00 #49913 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:32:57.459256+00:00 #49914 command_started: {"executable": "powershell"}
+- 2026-11-26T12:33:07.857548+00:00 #49915 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:33:21.668655+00:00 #49916 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:33:38.738290+00:00 #49917 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:33:43.674201+00:00 #49918 command_started: {"executable": "powershell"}
+- 2026-11-26T12:33:54.902085+00:00 #49919 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T12:34:52.739047+00:00 #49920 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:35:22.586795+00:00 #49921 command_started: {"executable": "powershell"}
+- 2026-11-26T12:35:23.893521+00:00 #49922 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:35:34.432174+00:00 #49923 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:36:28.075883+00:00 #49924 command_started: {"executable": "powershell"}
+- 2026-11-26T12:36:38.686558+00:00 #49925 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:36:58.048334+00:00 #49926 command_started: {"executable": "powershell"}
+- 2026-11-26T12:36:58.100320+00:00 #49927 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:37:09.242741+00:00 #49928 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:37:16.276210+00:00 #49929 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:37:42.773776+00:00 #49930 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:37:53.178948+00:00 #49931 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:38:06.417516+00:00 #49932 command_started: {"executable": "powershell"}
+- 2026-11-26T12:38:17.845844+00:00 #49933 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:38:47.790627+00:00 #49934 command_started: {"executable": "powershell"}
+- 2026-11-26T12:38:58.325176+00:00 #49935 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:39:11.788271+00:00 #49936 handoff: {"digest": "809d097c62714b632e4bae22a3b107fcaadf16d9e372906896f53c0b567c2da2", "files_observed": 9141}
+- 2026-11-26T12:39:14.229737+00:00 #49937 closed: {}
+- 2026-11-26T12:40:04.633147+00:00 #49938 started: {"files_observed": 9141}
+- 2026-11-26T12:40:14.896773+00:00 #49939 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:40:27.181847+00:00 #49940 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:41:46.729999+00:00 #49941 command_started: {"executable": "powershell"}
+- 2026-11-26T12:41:57.740235+00:00 #49942 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:42:14.951158+00:00 #49943 command_started: {"executable": "powershell"}
+- 2026-11-26T12:42:25.581683+00:00 #49944 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:42:48.223192+00:00 #49945 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:42:59.423517+00:00 #49946 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:43:10.009023+00:00 #49947 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:43:12.592429+00:00 #49948 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:43:34.605552+00:00 #49949 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:43:37.491918+00:00 #49950 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:43:55.030081+00:00 #49951 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:43:57.671994+00:00 #49952 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:44:00.185632+00:00 #49953 handoff: {"digest": "a4b99c2efdd9ebfedb5d0dab6d7b0031febee14551f6a5f9b3eed5d90e4985c0", "files_observed": 9141}
+- 2026-11-26T12:44:03.600173+00:00 #49954 closed: {}
+- 2026-11-26T12:44:34.067146+00:00 #49955 started: {"files_observed": 9141}
+- 2026-11-26T12:44:36.680213+00:00 #49956 handoff: {"digest": "944e4ff398df2b7853456bc4cbd06c2089b74b023beed1ee20414fb3c2be4862", "files_observed": 9141}
+- 2026-11-26T12:44:39.237079+00:00 #49957 closed: {}
+- 2026-11-26T12:49:39.103733+00:00 #49958 started: {"files_observed": 9141}
+- 2026-11-26T12:50:00.834992+00:00 #49959 command_started: {"executable": "rg"}
+- 2026-11-26T12:50:03.717591+00:00 #49960 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:50:06.677104+00:00 #49961 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T12:50:09.366493+00:00 #49962 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:51:40.466256+00:00 #49963 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T12:51:43.247687+00:00 #49964 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:51:46.197493+00:00 #49965 command_started: {"executable": "git"}
+- 2026-11-26T12:51:48.621733+00:00 #49966 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:53:10.809910+00:00 #49967 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T12:53:13.487839+00:00 #49968 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:54:25.990047+00:00 #49969 command_started: {"executable": "python.exe"}
+- 2026-11-26T12:54:28.413184+00:00 #49970 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T12:54:31.378992+00:00 #49971 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T12:54:37.503511+00:00 #49972 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T12:55:06.171110+00:00 #49973 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T12:55:25.897940+00:00 #49974 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T15:36:44.668609+00:00 #49975 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T15:36:44.724051+00:00 #49976 command_started: {"executable": "powershell"}
+- 2026-11-26T15:36:49.588723+00:00 #49977 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T15:36:55.226967+00:00 #49978 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:36:58.997002+00:00 #49979 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:37:01.414786+00:00 #49980 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:37:04.249883+00:00 #49981 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T15:37:06.805432+00:00 #49982 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:37:07.361615+00:00 #49983 command_started: {"executable": "powershell"}
+- 2026-11-26T15:37:18.176604+00:00 #49984 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T15:37:21.941842+00:00 #49985 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T15:37:41.226460+00:00 #49986 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:38:11.393067+00:00 #49987 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:38:21.267877+00:00 #49988 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T15:38:36.653315+00:00 #49989 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:38:39.514901+00:00 #49990 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:38:42.476201+00:00 #49991 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T15:38:51.081202+00:00 #49992 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:38:54.695267+00:00 #49993 command_started: {"executable": "powershell"}
+- 2026-11-26T15:39:04.852104+00:00 #49994 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:39:10.185112+00:00 #49995 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:39:12.649685+00:00 #49996 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:39:15.450001+00:00 #49997 command_started: {"executable": "rg"}
+- 2026-11-26T15:39:17.810063+00:00 #49998 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:39:21.815230+00:00 #49999 command_started: {"executable": "powershell"}
+- 2026-11-26T15:39:31.814438+00:00 #50000 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T15:39:57.845237+00:00 #50001 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:40:02.084802+00:00 #50002 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:40:12.195235+00:00 #50003 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T15:40:32.454425+00:00 #50004 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T15:40:32.467164+00:00 #50005 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:40:44.029999+00:00 #50006 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:41:11.771247+00:00 #50007 command_started: {"executable": "powershell"}
+- 2026-11-26T15:41:21.799546+00:00 #50008 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:41:22.436974+00:00 #50009 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T15:41:24.970695+00:00 #50010 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:41:50.259640+00:00 #50011 command_started: {"executable": "powershell"}
+- 2026-11-26T15:41:58.537574+00:00 #50012 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:42:00.329670+00:00 #50013 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:42:40.369566+00:00 #50014 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:42:40.692995+00:00 #50015 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:42:59.823499+00:00 #50016 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:43:54.672901+00:00 #50017 handoff: {"digest": "4af92120cff8569713a34d588490a176dc9f57cdd703cdb9f098308d66f73e24", "files_observed": 9141}
+- 2026-11-26T15:43:59.320785+00:00 #50018 closed: {}
+- 2026-11-26T15:44:31.635719+00:00 #50019 started: {"files_observed": 9141}
+- 2026-11-26T15:44:33.993935+00:00 #50020 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:44:36.373095+00:00 #50021 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:45:06.589034+00:00 #50022 command_started: {"executable": "git"}
+- 2026-11-26T15:45:08.937351+00:00 #50023 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:45:11.274403+00:00 #50024 handoff: {"digest": "fc3c3af70fa24c55f22e0e76312145cad051cd79b881ec0916a826137744c20a", "files_observed": 9141}
+- 2026-11-26T15:45:15.936160+00:00 #50025 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:45:18.391291+00:00 #50026 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:45:29.744752+00:00 #50027 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T15:45:32.307993+00:00 #50028 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:45:59.961979+00:00 #50029 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T15:46:02.476313+00:00 #50030 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:46:39.685330+00:00 #50031 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:46:43.609586+00:00 #50032 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:48:01.582887+00:00 #50033 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:48:05.901345+00:00 #50034 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:48:52.435413+00:00 #50035 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:48:54.994549+00:00 #50036 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:49:59.466313+00:00 #50037 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:50:02.890883+00:00 #50038 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:50:40.089771+00:00 #50039 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:50:42.540833+00:00 #50040 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-26T15:50:54.992884+00:00 #50041 command_started: {"executable": "powershell.exe"}
+- 2026-11-26T15:50:57.600848+00:00 #50042 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:51:37.739006+00:00 #50043 command_started: {"executable": "python.exe"}
+- 2026-11-26T15:51:40.176931+00:00 #50044 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-26T15:52:46.085431+00:00 #50045 handoff: {"digest": "31159afd69d39b6e9b81927fd2afee24c92795f64fcb62e548be7dfa64293887", "files_observed": 9141}
+- 2026-11-26T15:52:48.672129+00:00 #50046 closed: {}
+- 2026-11-27T00:12:07.061302+00:00 #50047 started: {"files_observed": 9141}
+- 2026-11-27T00:12:41.813367+00:00 #50048 command_started: {"executable": "powershell"}
+- 2026-11-27T00:12:52.240743+00:00 #50049 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:13:19.309297+00:00 #50050 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:13:29.546275+00:00 #50051 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:14:27.732616+00:00 #50052 command_started: {"executable": "powershell"}
+- 2026-11-27T00:14:38.205560+00:00 #50053 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:15:10.745103+00:00 #50054 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:15:21.470414+00:00 #50055 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:15:35.547699+00:00 #50056 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:15:38.118941+00:00 #50057 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:16:11.721625+00:00 #50058 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:16:14.196892+00:00 #50059 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:16:16.553617+00:00 #50060 handoff: {"digest": "24d6f763879ea60ad3992439b15582aeb3ca7d48b977b559b4f3ee40c9c8322f", "files_observed": 9141}
+- 2026-11-27T00:16:18.961939+00:00 #50061 closed: {}
+- 2026-11-27T00:16:34.330074+00:00 #50062 started: {"files_observed": 9141}
+- 2026-11-27T00:16:36.756848+00:00 #50063 handoff: {"digest": "9d5d8d7f012e667bcfa153fc4485826f3bcdb27a19cbe4d0d93a4807c4283dd2", "files_observed": 9141}
+- 2026-11-27T00:16:39.181791+00:00 #50064 closed: {}
+- 2026-11-27T00:19:01.953313+00:00 #50065 started: {"files_observed": 9141}
+- 2026-11-27T00:19:04.351097+00:00 #50066 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:19:06.917177+00:00 #50067 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:19:49.847093+00:00 #50068 command_started: {"executable": "powershell.exe"}
+- 2026-11-27T00:19:52.418598+00:00 #50069 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:20:27.541045+00:00 #50070 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:20:30.012541+00:00 #50071 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:20:32.882511+00:00 #50072 command_started: {"executable": "powershell.exe"}
+- 2026-11-27T00:20:35.557643+00:00 #50073 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:22:17.887453+00:00 #50074 handoff: {"digest": "42a18596e8c7c8b3b2ec822e3171d9c56033e91fd5a9febc5c37b089913daf7f", "files_observed": 9141}
+- 2026-11-27T00:22:20.283606+00:00 #50075 closed: {}
+- 2026-11-27T00:45:27.224323+00:00 #50076 started: {"files_observed": 9141}
+- 2026-11-27T00:45:50.817369+00:00 #50077 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:45:55.124094+00:00 #50078 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:46:16.964202+00:00 #50079 command_started: {"executable": "powershell.exe"}
+- 2026-11-27T00:46:20.552146+00:00 #50080 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:46:33.187677+00:00 #50081 command_started: {"executable": "powershell.exe"}
+- 2026-11-27T00:46:35.790600+00:00 #50082 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T00:46:52.778406+00:00 #50083 command_started: {"executable": "powershell.exe"}
+- 2026-11-27T00:46:55.395680+00:00 #50084 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:47:24.166053+00:00 #50085 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:47:27.528825+00:00 #50086 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:47:37.004539+00:00 #50087 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:47:39.517567+00:00 #50088 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:48:07.426313+00:00 #50089 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:48:10.134578+00:00 #50090 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:48:49.571251+00:00 #50091 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:48:52.061080+00:00 #50092 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:49:10.922955+00:00 #50093 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:49:13.442264+00:00 #50094 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:49:36.152292+00:00 #50095 command_started: {"executable": "powershell.exe"}
+- 2026-11-27T00:49:38.756886+00:00 #50096 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:49:50.678518+00:00 #50097 command_started: {"executable": "powershell.exe"}
+- 2026-11-27T00:49:53.374092+00:00 #50098 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:50:04.537371+00:00 #50099 command_started: {"executable": "powershell.exe"}
+- 2026-11-27T00:50:07.223134+00:00 #50100 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:52:25.266127+00:00 #50101 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:52:27.996686+00:00 #50102 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:52:43.541238+00:00 #50103 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:52:46.357979+00:00 #50104 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:53:04.381764+00:00 #50105 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:53:06.970652+00:00 #50106 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:53:15.638252+00:00 #50107 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:53:18.064206+00:00 #50108 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T00:53:27.772719+00:00 #50109 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:53:30.410646+00:00 #50110 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:53:41.261169+00:00 #50111 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:53:43.760345+00:00 #50112 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:55:08.822663+00:00 #50113 command_started: {"executable": "powershell"}
+- 2026-11-27T00:55:20.381849+00:00 #50114 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:55:49.133095+00:00 #50115 command_started: {"executable": "powershell"}
+- 2026-11-27T00:56:00.426705+00:00 #50116 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:56:27.350014+00:00 #50117 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:56:43.441852+00:00 #50118 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:56:55.269239+00:00 #50119 command_started: {"executable": "powershell"}
+- 2026-11-27T00:57:06.395653+00:00 #50120 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:57:17.826935+00:00 #50121 command_started: {"executable": "git"}
+- 2026-11-27T00:57:28.686699+00:00 #50122 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:57:51.948062+00:00 #50123 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:57:54.460934+00:00 #50124 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:58:02.618186+00:00 #50125 command_started: {"executable": "powershell"}
+- 2026-11-27T00:58:05.372847+00:00 #50126 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:58:13.279553+00:00 #50127 command_started: {"executable": "powershell"}
+- 2026-11-27T00:58:15.971104+00:00 #50128 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:58:29.644933+00:00 #50129 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:58:32.183444+00:00 #50130 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T00:58:42.409098+00:00 #50131 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:58:44.075227+00:00 #50132 command_started: {"executable": "powershell"}
+- 2026-11-27T00:58:45.066012+00:00 #50133 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:58:55.074827+00:00 #50134 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:58:57.234427+00:00 #50135 command_started: {"executable": "powershell"}
+- 2026-11-27T00:59:00.211251+00:00 #50136 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:59:14.785796+00:00 #50137 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:59:17.367290+00:00 #50138 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:59:31.807223+00:00 #50139 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:59:34.303448+00:00 #50140 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T00:59:55.759570+00:00 #50141 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:59:57.217092+00:00 #50142 command_started: {"executable": "python.exe"}
+- 2026-11-27T00:59:58.564425+00:00 #50143 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:00:17.574125+00:00 #50144 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T01:00:18.999892+00:00 #50145 command_started: {"executable": "powershell"}
+- 2026-11-27T01:00:21.915933+00:00 #50146 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T01:00:35.276383+00:00 #50147 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:00:37.937004+00:00 #50148 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:00:56.242044+00:00 #50149 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:01:05.464441+00:00 #50150 command_started: {"executable": "node"}
+- 2026-11-27T01:01:08.209381+00:00 #50151 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:01:11.210590+00:00 #50152 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:01:14.073884+00:00 #50153 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:01:16.571141+00:00 #50154 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:01:31.127519+00:00 #50155 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:01:33.971600+00:00 #50156 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:01:34.067372+00:00 #50157 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:01:37.151860+00:00 #50158 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:01:39.951357+00:00 #50159 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:01:51.317908+00:00 #50160 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:01:54.091250+00:00 #50161 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:02:09.800532+00:00 #50162 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:02:09.886453+00:00 #50163 command_started: {"executable": "powershell"}
+- 2026-11-27T01:02:12.687641+00:00 #50164 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:02:19.216690+00:00 #50165 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:02:21.460545+00:00 #50166 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T01:02:24.202118+00:00 #50167 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:02:27.127806+00:00 #50168 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:02:38.717603+00:00 #50169 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:02:41.211957+00:00 #50170 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:02:52.222392+00:00 #50171 command_started: {"executable": "powershell"}
+- 2026-11-27T01:03:07.650698+00:00 #50172 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:03:21.836460+00:00 #50173 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:03:24.365090+00:00 #50174 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:03:27.552618+00:00 #50175 command_started: {"executable": "powershell"}
+- 2026-11-27T01:03:38.566396+00:00 #50176 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:03:45.831640+00:00 #50177 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:03:48.540656+00:00 #50178 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:03:51.656807+00:00 #50179 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:03:54.286214+00:00 #50180 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:04:28.982877+00:00 #50181 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:04:31.930545+00:00 #50182 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:04:34.427380+00:00 #50183 handoff: {"digest": "20d20efd983a8c8ffe9863db4f3f3df3b4a7a34b45454f617deb1c28671aa8ce", "files_observed": 9141}
+- 2026-11-27T01:04:36.881215+00:00 #50184 closed: {}
+- 2026-11-27T01:05:07.088431+00:00 #50185 started: {"files_observed": 9141}
+- 2026-11-27T01:05:55.168417+00:00 #50186 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:06:56.784052+00:00 #50187 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T01:07:45.212696+00:00 #50188 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:07:56.339597+00:00 #50189 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T01:08:32.767571+00:00 #50190 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:08:43.387150+00:00 #50191 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T01:08:57.356264+00:00 #50192 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:09:10.848188+00:00 #50193 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:09:47.992960+00:00 #50194 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:12:47.032925+00:00 #50195 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:13:03.590402+00:00 #50196 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T01:13:04.098507+00:00 #50197 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:13:19.013694+00:00 #50198 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:14:49.693634+00:00 #50199 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:14:59.881908+00:00 #50200 command_started: {"executable": "powershell"}
+- 2026-11-27T01:15:10.093353+00:00 #50201 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:15:29.262801+00:00 #50202 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:18:16.081118+00:00 #50203 command_started: {"executable": "powershell"}
+- 2026-11-27T01:18:18.730334+00:00 #50204 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:18:38.498195+00:00 #50205 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:18:50.838952+00:00 #50206 handoff: {"digest": "59a0069b3e7b54011c17a958e00151c4040d42ebf90a743009833d96979fd5c5", "files_observed": 9141}
+- 2026-11-27T01:18:55.376425+00:00 #50207 command_started: {"executable": "powershell"}
+- 2026-11-27T01:18:58.573138+00:00 #50208 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:19:07.659031+00:00 #50209 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:19:10.079384+00:00 #50210 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:19:21.295920+00:00 #50211 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:19:48.036143+00:00 #50212 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:20:05.524360+00:00 #50213 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:20:07.972563+00:00 #50214 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:20:25.886310+00:00 #50215 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:21:22.505613+00:00 #50216 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:21:26.662631+00:00 #50217 command_finished: {"exit_code": 2, "changed": []}
+- 2026-11-27T01:21:33.636948+00:00 #50218 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:21:38.995932+00:00 #50219 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T01:21:42.431934+00:00 #50220 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:21:54.497796+00:00 #50221 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:21:59.714088+00:00 #50222 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:22:08.873720+00:00 #50223 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:22:23.109368+00:00 #50224 command_started: {"executable": "powershell"}
+- 2026-11-27T01:22:24.960810+00:00 #50225 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:22:25.723750+00:00 #50226 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:22:48.000770+00:00 #50227 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:22:53.236394+00:00 #50228 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:23:15.537773+00:00 #50229 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:23:22.847079+00:00 #50230 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:23:36.521019+00:00 #50231 handoff: {"digest": "b8a75172c35e75366bf6ed211f66001bfac5454533afc2d7f3a642235273e1fe", "files_observed": 9141}
+- 2026-11-27T01:23:41.253032+00:00 #50232 closed: {}
+- 2026-11-27T01:23:46.055705+00:00 #50233 started: {"files_observed": 9141}
+- 2026-11-27T01:23:48.508933+00:00 #50234 command_started: {"executable": "powershell"}
+- 2026-11-27T01:23:51.192819+00:00 #50235 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:24:20.435757+00:00 #50236 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:25:35.505180+00:00 #50237 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:25:37.943382+00:00 #50238 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:26:22.965933+00:00 #50239 command_finished: {"exit_code": 2, "changed": []}
+- 2026-11-27T01:27:34.492643+00:00 #50240 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:27:39.696659+00:00 #50241 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:27:56.532896+00:00 #50242 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:28:03.582356+00:00 #50243 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:28:06.400616+00:00 #50244 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:28:16.139409+00:00 #50245 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:28:42.998716+00:00 #50246 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:29:10.380578+00:00 #50247 command_started: {"executable": "powershell"}
+- 2026-11-27T01:29:12.960980+00:00 #50248 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:29:38.079638+00:00 #50249 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:29:40.605094+00:00 #50250 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:29:40.628113+00:00 #50251 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:30:18.889908+00:00 #50252 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:30:28.431529+00:00 #50253 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:31:03.936844+00:00 #50254 command_started: {"executable": "python.exe"}
+- 2026-11-27T01:31:06.431264+00:00 #50255 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T01:31:49.967085+00:00 #50256 handoff: {"digest": "51d0664ff129ed5911b62b8c3744d3adcfa9273ca3705b9a78723ca220924054", "files_observed": 9141}
+- 2026-11-27T01:31:52.327896+00:00 #50257 closed: {}
+- 2026-11-27T01:37:15.893687+00:00 #50258 started: {"files_observed": 9141}
+- 2026-11-27T01:37:43.835932+00:00 #50259 command_started: {"executable": "powershell"}
+- 2026-11-27T01:37:54.816302+00:00 #50260 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T04:47:53.792329+00:00 #50261 command_started: {"executable": "python.exe"}
+- 2026-11-27T04:47:53.944264+00:00 #50262 command_started: {"executable": "powershell"}
+- 2026-11-27T04:48:07.796922+00:00 #50263 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T04:48:08.170539+00:00 #50264 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T04:49:36.192724+00:00 #50265 handoff: {"digest": "56a0e9528d43f4da1a7753a15b5ad102fea8da2e384a154360e8b055f178989a", "files_observed": 9141}
+- 2026-11-27T04:49:40.858019+00:00 #50266 closed: {}
+- 2026-11-27T08:52:00.892365+00:00 #50267 started: {"files_observed": 9141}
+- 2026-11-27T08:52:54.193333+00:00 #50268 command_started: {"executable": "powershell"}
+- 2026-11-27T08:53:04.990026+00:00 #50269 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T08:54:17.470037+00:00 #50270 command_started: {"executable": "powershell"}
+- 2026-11-27T08:54:28.225749+00:00 #50271 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T08:56:16.635171+00:00 #50272 command_started: {"executable": "powershell"}
+- 2026-11-27T08:56:27.308491+00:00 #50273 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T08:57:04.820513+00:00 #50274 command_started: {"executable": "python.exe"}
+- 2026-11-27T08:57:15.800493+00:00 #50275 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T08:57:27.036217+00:00 #50276 command_started: {"executable": "powershell"}
+- 2026-11-27T08:57:38.135453+00:00 #50277 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T08:57:49.632830+00:00 #50278 command_started: {"executable": "python.exe"}
+- 2026-11-27T08:58:04.243820+00:00 #50279 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T08:58:26.219554+00:00 #50280 command_started: {"executable": "python.exe"}
+- 2026-11-27T08:58:36.624089+00:00 #50281 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T08:59:48.379545+00:00 #50282 command_started: {"executable": "powershell"}
+- 2026-11-27T08:59:58.867307+00:00 #50283 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:06:49.132876+00:00 #50284 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:07:22.417342+00:00 #50285 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T09:08:16.812215+00:00 #50286 command_started: {"executable": "powershell"}
+- 2026-11-27T09:08:27.237554+00:00 #50287 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:09:33.823662+00:00 #50288 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:09:47.311873+00:00 #50289 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:10:33.650682+00:00 #50290 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:10:57.297613+00:00 #50291 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T09:12:31.900775+00:00 #50292 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:12:45.857314+00:00 #50293 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T09:15:02.274901+00:00 #50294 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:15:35.540559+00:00 #50295 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:16:05.695030+00:00 #50296 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:16:17.169780+00:00 #50297 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:18:53.996060+00:00 #50298 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:19:21.596230+00:00 #50299 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:19:39.759935+00:00 #50300 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:19:52.176599+00:00 #50301 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:25:40.799366+00:00 #50302 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:26:07.488560+00:00 #50303 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:26:30.352878+00:00 #50304 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:26:42.333666+00:00 #50305 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:29:31.700638+00:00 #50306 command_started: {"executable": "powershell"}
+- 2026-11-27T09:29:42.590821+00:00 #50307 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:30:18.357920+00:00 #50308 command_started: {"executable": "powershell"}
+- 2026-11-27T09:30:29.008275+00:00 #50309 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:32:27.878170+00:00 #50310 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:32:56.363095+00:00 #50311 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:33:58.680942+00:00 #50312 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:34:11.411284+00:00 #50313 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T09:37:42.324398+00:00 #50314 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:37:52.693328+00:00 #50315 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:40:31.802170+00:00 #50316 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:40:58.263277+00:00 #50317 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:41:41.992533+00:00 #50318 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:42:03.122793+00:00 #50319 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:42:13.675225+00:00 #50320 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T09:42:26.217025+00:00 #50321 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:42:34.465342+00:00 #50322 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T09:42:36.735415+00:00 #50323 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T09:43:03.032135+00:00 #50324 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:43:13.222557+00:00 #50325 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:43:13.401625+00:00 #50326 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:43:55.667783+00:00 #50327 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:44:03.126639+00:00 #50328 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T09:44:37.042253+00:00 #50329 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:45:44.274484+00:00 #50330 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:46:05.667394+00:00 #50331 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:46:28.786994+00:00 #50332 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:46:39.315197+00:00 #50333 handoff: {"digest": "9ce3a66ec8316e56c36cce38d80cdf6dbb307c1c036fec7c3836fb13f5c22c68", "files_observed": 9141}
+- 2026-11-27T09:46:51.815103+00:00 #50334 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:46:59.275734+00:00 #50335 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:47:16.004229+00:00 #50336 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:47:43.373436+00:00 #50337 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:47:56.808902+00:00 #50338 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:48:11.473202+00:00 #50339 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:48:21.464598+00:00 #50340 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:48:43.969725+00:00 #50341 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:48:54.489695+00:00 #50342 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:49:50.730977+00:00 #50343 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:50:04.183429+00:00 #50344 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T09:50:29.861227+00:00 #50345 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:50:48.866825+00:00 #50346 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:50:59.247056+00:00 #50347 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:51:13.306852+00:00 #50348 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:51:50.425820+00:00 #50349 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:52:04.244720+00:00 #50350 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:52:14.918302+00:00 #50351 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:52:25.806180+00:00 #50352 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:52:37.262353+00:00 #50353 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:52:51.409648+00:00 #50354 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:53:22.583953+00:00 #50355 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:54:22.674753+00:00 #50356 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:54:47.677056+00:00 #50357 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:55:24.423433+00:00 #50358 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:56:11.618170+00:00 #50359 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:56:26.438643+00:00 #50360 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:56:40.573942+00:00 #50361 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:57:07.269064+00:00 #50362 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:58:28.049792+00:00 #50363 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:59:21.282429+00:00 #50364 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T09:59:32.939389+00:00 #50365 command_started: {"executable": "python.exe"}
+- 2026-11-27T09:59:43.397353+00:00 #50366 handoff: {"digest": "54d808ddc293226072f1719491977f699d97052dea28ceb40dd3d5c1376fb54e", "files_observed": 9141}
+- 2026-11-27T09:59:55.859193+00:00 #50367 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T10:00:07.835328+00:00 #50368 command_started: {"executable": "python.exe"}
+- 2026-11-27T10:00:18.997018+00:00 #50369 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T10:00:34.156593+00:00 #50370 command_started: {"executable": "python.exe"}
+- 2026-11-27T10:00:45.182002+00:00 #50371 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T10:00:57.110555+00:00 #50372 command_started: {"executable": "python.exe"}
+- 2026-11-27T10:01:10.636751+00:00 #50373 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T10:01:43.999575+00:00 #50374 command_started: {"executable": "python.exe"}
+- 2026-11-27T10:01:54.441505+00:00 #50375 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T10:02:26.211732+00:00 #50376 handoff: {"digest": "71b8fef9d380bdcfc185fa995be4e4c20474c498ad5a120a2537524a5978a7cb", "files_observed": 9141}
+- 2026-11-27T10:02:30.871604+00:00 #50377 closed: {}
+- 2026-11-27T11:10:50.760683+00:00 #50378 started: {"files_observed": 9141}
+- 2026-11-27T11:11:15.610782+00:00 #50379 command_started: {"executable": "powershell"}
+- 2026-11-27T11:11:27.348511+00:00 #50380 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:11:54.918952+00:00 #50381 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:12:08.470603+00:00 #50382 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:12:28.580988+00:00 #50383 command_started: {"executable": "powershell"}
+- 2026-11-27T11:12:39.631602+00:00 #50384 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:12:57.400762+00:00 #50385 command_started: {"executable": "powershell"}
+- 2026-11-27T11:13:08.277564+00:00 #50386 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:13:30.889414+00:00 #50387 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:13:43.058517+00:00 #50388 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T11:14:24.044294+00:00 #50389 command_started: {"executable": "powershell"}
+- 2026-11-27T11:14:35.254763+00:00 #50390 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:15:34.909999+00:00 #50391 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:16:10.676649+00:00 #50392 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T11:16:25.209881+00:00 #50393 command_started: {"executable": "powershell"}
+- 2026-11-27T11:16:37.264924+00:00 #50394 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T11:17:22.138832+00:00 #50395 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:17:37.545122+00:00 #50396 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T11:17:56.761254+00:00 #50397 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:18:14.093198+00:00 #50398 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:18:47.794062+00:00 #50399 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:18:57.396220+00:00 #50400 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T11:19:56.020122+00:00 #50401 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:20:06.846136+00:00 #50402 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T11:20:28.922266+00:00 #50403 command_started: {"executable": "powershell"}
+- 2026-11-27T11:20:40.962265+00:00 #50404 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:21:18.000149+00:00 #50405 handoff: {"digest": "a39cd3622475064d0a4360b22ff70fb6187bc274d648fbb9417cbd46b8acad57", "files_observed": 9141}
+- 2026-11-27T11:21:42.930835+00:00 #50406 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:24:03.579751+00:00 #50407 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:24:52.280405+00:00 #50408 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:25:05.769392+00:00 #50409 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:25:22.080872+00:00 #50410 command_started: {"executable": "powershell"}
+- 2026-11-27T11:25:33.158621+00:00 #50411 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:26:07.740601+00:00 #50412 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:26:20.296252+00:00 #50413 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T11:26:52.898430+00:00 #50414 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:27:42.031274+00:00 #50415 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:27:57.146099+00:00 #50416 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:28:23.877616+00:00 #50417 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:29:09.354850+00:00 #50418 handoff: {"digest": "9dc53ae77aa431e22fe5307eb2b712ab4013b1f07245301a44c89cf3527d8ff7", "files_observed": 9141}
+- 2026-11-27T11:29:32.043860+00:00 #50419 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:30:16.156064+00:00 #50420 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T11:30:53.679374+00:00 #50421 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:31:09.863773+00:00 #50422 command_started: {"executable": "powershell"}
+- 2026-11-27T11:31:22.177732+00:00 #50423 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:31:45.226854+00:00 #50424 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:31:48.524671+00:00 #50425 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:32:00.847683+00:00 #50426 handoff: {"digest": "1b70fde5d9bd98e92f7c360f455b3949a566fde7b28f02f0ad7e807b5cf7c026", "files_observed": 9141}
+- 2026-11-27T11:32:05.732781+00:00 #50427 command_started: {"executable": "powershell"}
+- 2026-11-27T11:32:17.971572+00:00 #50428 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:32:23.819535+00:00 #50429 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:32:29.287195+00:00 #50430 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:33:02.438513+00:00 #50431 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:33:11.763799+00:00 #50432 command_started: {"executable": "powershell"}
+- 2026-11-27T11:33:17.062049+00:00 #50433 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:33:23.509654+00:00 #50434 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:33:40.117395+00:00 #50435 command_started: {"executable": "powershell"}
+- 2026-11-27T11:33:50.976372+00:00 #50436 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:34:10.500745+00:00 #50437 command_started: {"executable": "python.exe"}
+- 2026-11-27T11:34:31.579610+00:00 #50438 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T11:34:45.188113+00:00 #50439 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T14:54:41.810084+00:00 #50440 command_started: {"executable": "powershell"}
+- 2026-11-27T14:54:57.835846+00:00 #50441 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T14:55:15.445102+00:00 #50442 handoff: {"digest": "ab2ca76f91f27024e6725d9cff254ec586147e126ffe3b7cb54efa2c528f8e94", "files_observed": 9141}
+- 2026-11-27T14:55:27.422110+00:00 #50443 closed: {}
+- 2026-11-27T14:56:00.656366+00:00 #50444 started: {"files_observed": 9141}
+- 2026-11-27T14:56:31.328471+00:00 #50445 command_started: {"executable": "powershell"}
+- 2026-11-27T14:56:56.844956+00:00 #50446 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T14:57:19.434865+00:00 #50447 command_started: {"executable": "powershell"}
+- 2026-11-27T14:57:29.527167+00:00 #50448 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T14:57:45.042203+00:00 #50449 command_started: {"executable": "powershell"}
+- 2026-11-27T14:57:55.856948+00:00 #50450 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T14:58:14.693635+00:00 #50451 command_started: {"executable": "powershell"}
+- 2026-11-27T14:58:24.898311+00:00 #50452 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T14:58:41.071299+00:00 #50453 command_started: {"executable": "powershell"}
+- 2026-11-27T14:58:51.268150+00:00 #50454 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T14:59:41.866512+00:00 #50455 command_started: {"executable": "powershell"}
+- 2026-11-27T14:59:52.075453+00:00 #50456 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:00:37.792664+00:00 #50457 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:00:48.757775+00:00 #50458 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T15:01:13.380028+00:00 #50459 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:02:43.787206+00:00 #50460 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:02:43.891410+00:00 #50461 command_started: {"executable": "powershell"}
+- 2026-11-27T15:02:54.732377+00:00 #50462 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:03:57.189411+00:00 #50463 command_started: {"executable": "powershell"}
+- 2026-11-27T15:04:07.360072+00:00 #50464 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:05:50.535746+00:00 #50465 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:06:02.454979+00:00 #50466 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T15:07:00.041937+00:00 #50467 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:07:33.268421+00:00 #50468 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:08:42.934210+00:00 #50469 command_started: {"executable": "powershell"}
+- 2026-11-27T15:08:56.387995+00:00 #50470 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:10:35.387638+00:00 #50471 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:10:51.979637+00:00 #50472 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:11:44.029480+00:00 #50473 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:13:09.910579+00:00 #50474 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T15:13:41.942173+00:00 #50475 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:13:51.924269+00:00 #50476 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:14:24.365399+00:00 #50477 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:14:36.198761+00:00 #50478 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:14:43.284087+00:00 #50479 command_started: {"executable": "powershell"}
+- 2026-11-27T15:14:53.852894+00:00 #50480 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:15:24.149984+00:00 #50481 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:15:30.001644+00:00 #50482 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:15:34.206632+00:00 #50483 command_finished: {"exit_code": 1, "changed": ["rules/testing-contracts.md"]}
+- 2026-11-27T15:15:42.455007+00:00 #50484 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:15:54.753207+00:00 #50485 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:16:04.878011+00:00 #50486 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:16:30.812987+00:00 #50487 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:17:08.536662+00:00 #50488 handoff: {"digest": "e2781ef8abb0dd169f994eff8fa0938e4095ae69f4e6de33e528d514be43c087", "files_observed": 9141}
+- 2026-11-27T15:17:21.077098+00:00 #50489 closed: {}
+- 2026-11-27T15:17:49.595611+00:00 #50490 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:19:34.421760+00:00 #50491 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:19:45.940900+00:00 #50492 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T15:20:43.980030+00:00 #50493 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:21:09.830280+00:00 #50494 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:22:12.789388+00:00 #50495 command_started: {"executable": "powershell"}
+- 2026-11-27T15:22:30.454908+00:00 #50496 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:23:45.734660+00:00 #50497 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:23:57.604629+00:00 #50498 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:25:23.729646+00:00 #50499 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:26:52.356110+00:00 #50500 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:27:17.525092+00:00 #50501 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:27:33.299936+00:00 #50502 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T15:29:57.248487+00:00 #50503 handoff: {"digest": "704527c8c7cf4ad66a50d3985aa4daa436d5a238936239fef32b05e3fc5c7028", "files_observed": 9141}
+- 2026-11-27T15:32:03.873527+00:00 #50504 command_started: {"executable": "python.exe"}
+- 2026-11-27T15:32:27.032059+00:00 #50505 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-27T19:55:19.919401+00:00 #50506 command_started: {"executable": "python.exe"}
+- 2026-11-27T19:55:32.612956+00:00 #50507 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T19:56:47.189184+00:00 #50508 command_started: {"executable": "python.exe"}
+- 2026-11-27T19:57:00.150640+00:00 #50509 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T19:57:20.722559+00:00 #50510 command_started: {"executable": "python.exe"}
+- 2026-11-27T19:57:30.652609+00:00 #50511 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T19:58:07.342087+00:00 #50512 command_started: {"executable": "python.exe"}
+- 2026-11-27T19:58:22.886896+00:00 #50513 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T19:58:44.723267+00:00 #50514 command_started: {"executable": "python.exe"}
+- 2026-11-27T19:58:56.546589+00:00 #50515 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T19:59:44.773168+00:00 #50516 command_started: {"executable": "py-spy.exe"}
+- 2026-11-27T19:59:55.137915+00:00 #50517 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T20:00:36.395211+00:00 #50518 command_started: {"executable": "python.exe"}
+- 2026-11-27T20:00:46.835177+00:00 #50519 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T20:02:37.446976+00:00 #50520 command_started: {"executable": "python.exe"}
+- 2026-11-27T20:02:48.127343+00:00 #50521 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T20:04:32.728490+00:00 #50522 command_started: {"executable": "python.exe"}
+- 2026-11-27T20:05:19.497052+00:00 #50523 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T20:06:05.190412+00:00 #50524 handoff: {"digest": "51541934c641fc2071c470e0a807ccd56985ad46cbd144683c80626dc1caeb75", "files_observed": 9141}
+- 2026-11-27T20:06:25.408986+00:00 #50525 command_started: {"executable": "python.exe"}
+- 2026-11-27T20:06:50.612867+00:00 #50526 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T20:08:16.530319+00:00 #50527 command_started: {"executable": "python.exe"}
+- 2026-11-27T20:09:58.481748+00:00 #50528 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T20:10:49.290388+00:00 #50529 command_started: {"executable": "python.exe"}
+- 2026-11-27T20:11:26.248673+00:00 #50530 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T20:13:21.873617+00:00 #50531 command_started: {"executable": "python.exe"}
+- 2026-11-27T20:13:31.466023+00:00 #50532 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T20:14:34.872730+00:00 #50533 command_started: {"executable": "python.exe"}
+- 2026-11-27T20:14:44.733995+00:00 #50534 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-27T20:15:14.959089+00:00 #50535 handoff: {"digest": "59e1231c84589427a07e9e4bb62f399d0dff4bf95c4adfc27872762543b2bb32", "files_observed": 9141}
+- 2026-11-27T20:15:19.599956+00:00 #50536 closed: {}
+- 2026-11-28T02:23:59.791605+00:00 #50537 started: {"files_observed": 9141}
+- 2026-11-28T02:24:25.150378+00:00 #50538 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:24:42.262754+00:00 #50539 command_started: {"executable": "powershell"}
+- 2026-11-28T02:24:52.450200+00:00 #50540 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T02:24:52.707531+00:00 #50541 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:25:06.521269+00:00 #50542 command_started: {"executable": "powershell"}
+- 2026-11-28T02:25:16.399221+00:00 #50543 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T02:25:33.252994+00:00 #50544 command_started: {"executable": "powershell"}
+- 2026-11-28T02:25:47.020982+00:00 #50545 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T02:26:17.100963+00:00 #50546 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:26:34.111428+00:00 #50547 command_started: {"executable": "powershell"}
+- 2026-11-28T02:26:45.045622+00:00 #50548 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T02:27:02.697503+00:00 #50549 command_started: {"executable": "powershell"}
+- 2026-11-28T02:27:13.141490+00:00 #50550 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:27:28.709969+00:00 #50551 command_started: {"executable": "powershell"}
+- 2026-11-28T02:27:39.537596+00:00 #50552 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:27:40.267544+00:00 #50553 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:27:53.305283+00:00 #50554 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:28:10.768012+00:00 #50555 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:28:19.956920+00:00 #50556 command_started: {"executable": "powershell"}
+- 2026-11-28T02:28:30.305020+00:00 #50557 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:28:44.041619+00:00 #50558 command_started: {"executable": "powershell"}
+- 2026-11-28T02:28:54.321331+00:00 #50559 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T02:29:12.375126+00:00 #50560 command_started: {"executable": "powershell"}
+- 2026-11-28T02:29:23.519789+00:00 #50561 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:30:20.100475+00:00 #50562 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:30:47.360734+00:00 #50563 command_started: {"executable": "powershell"}
+- 2026-11-28T02:30:57.438051+00:00 #50564 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:30:58.568915+00:00 #50565 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:31:15.310100+00:00 #50566 command_started: {"executable": "powershell"}
+- 2026-11-28T02:31:25.326447+00:00 #50567 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:31:46.726488+00:00 #50568 command_started: {"executable": "powershell"}
+- 2026-11-28T02:32:17.700081+00:00 #50569 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T02:32:42.619559+00:00 #50570 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:33:06.876373+00:00 #50571 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:33:26.121176+00:00 #50572 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:33:36.856875+00:00 #50573 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:33:45.418842+00:00 #50574 command_started: {"executable": "powershell"}
+- 2026-11-28T02:33:57.612507+00:00 #50575 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:34:11.551447+00:00 #50576 command_started: {"executable": "powershell"}
+- 2026-11-28T02:34:22.284870+00:00 #50577 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:34:44.069614+00:00 #50578 command_started: {"executable": "powershell"}
+- 2026-11-28T02:34:59.041680+00:00 #50579 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:35:10.430495+00:00 #50580 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:35:28.448740+00:00 #50581 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:35:51.663490+00:00 #50582 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:35:52.751432+00:00 #50583 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:36:03.519529+00:00 #50584 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:36:13.571706+00:00 #50585 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:36:39.734582+00:00 #50586 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:37:00.941702+00:00 #50587 command_started: {"executable": "powershell"}
+- 2026-11-28T02:37:15.191974+00:00 #50588 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:37:23.737162+00:00 #50589 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:37:58.684962+00:00 #50590 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:38:14.488945+00:00 #50591 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:38:20.394558+00:00 #50592 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:38:26.518265+00:00 #50593 command_started: {"executable": "powershell"}
+- 2026-11-28T02:38:36.786332+00:00 #50594 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:38:37.453728+00:00 #50595 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:38:59.839027+00:00 #50596 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:39:16.273909+00:00 #50597 command_started: {"executable": "powershell"}
+- 2026-11-28T02:39:26.335825+00:00 #50598 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:39:29.614710+00:00 #50599 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:39:55.595214+00:00 #50600 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:40:19.450054+00:00 #50601 command_started: {"executable": "powershell"}
+- 2026-11-28T02:40:20.008788+00:00 #50602 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T02:40:30.231719+00:00 #50603 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:40:50.267210+00:00 #50604 command_started: {"executable": "powershell"}
+- 2026-11-28T02:41:04.337239+00:00 #50605 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:41:22.233221+00:00 #50606 command_started: {"executable": "powershell"}
+- 2026-11-28T02:41:32.716924+00:00 #50607 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:41:42.301867+00:00 #50608 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:41:48.729287+00:00 #50609 command_started: {"executable": "powershell"}
+- 2026-11-28T02:41:59.047797+00:00 #50610 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:42:01.597372+00:00 #50611 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:42:31.481789+00:00 #50612 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:42:41.654500+00:00 #50613 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:43:37.397248+00:00 #50614 handoff: {"digest": "7e89f076cefbbe0608d649b781d345d0535d1407023cd85c0507c55ee82fe4a4", "files_observed": 9141}
+- 2026-11-28T02:43:49.529022+00:00 #50615 closed: {}
+- 2026-11-28T02:51:01.009618+00:00 #50616 started: {"files_observed": 9141}
+- 2026-11-28T02:51:47.846258+00:00 #50617 command_started: {"executable": "python.exe"}
+- 2026-11-28T02:52:18.669838+00:00 #50618 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:52:34.346871+00:00 #50619 command_started: {"executable": "powershell"}
+- 2026-11-28T02:52:44.258112+00:00 #50620 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T02:53:04.221907+00:00 #50621 handoff: {"digest": "26672a632b0aca580fce788762844ee7f12ab4c2ce2a7a3036a23c1761acd25a", "files_observed": 9141}
+- 2026-11-28T02:53:16.240672+00:00 #50622 closed: {}
+- 2026-11-28T13:52:37.625594+00:00 #50623 started: {"files_observed": 9141}
+- 2026-11-28T13:53:04.053248+00:00 #50624 command_started: {"executable": "powershell"}
+- 2026-11-28T13:53:14.353338+00:00 #50625 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T17:44:27.850363+00:00 #50626 command_started: {"executable": "powershell"}
+- 2026-11-28T17:44:28.617425+00:00 #50627 command_started: {"executable": "python.exe"}
+- 2026-11-28T17:44:45.641858+00:00 #50628 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T17:44:57.253724+00:00 #50629 command_started: {"executable": "python.exe"}
+- 2026-11-28T17:45:01.772229+00:00 #50630 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T17:45:09.599697+00:00 #50631 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T17:45:37.368014+00:00 #50632 command_started: {"executable": "python.exe"}
+- 2026-11-28T17:45:50.867781+00:00 #50633 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T17:46:09.367638+00:00 #50634 command_started: {"executable": "python.exe"}
+- 2026-11-28T17:46:48.258940+00:00 #50635 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T17:47:11.520057+00:00 #50636 command_started: {"executable": "powershell"}
+- 2026-11-28T17:47:45.415348+00:00 #50637 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T17:48:37.616216+00:00 #50638 command_started: {"executable": "powershell"}
+- 2026-11-28T17:49:56.050309+00:00 #50639 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T17:50:06.511330+00:00 #50640 handoff: {"digest": "1bb665d1f9f2d57f617ca4ae77b5958957b6d0fffd5de1654de9df9d6eb78553", "files_observed": 9141}
+- 2026-11-28T17:50:18.680101+00:00 #50641 command_started: {"executable": "python.exe"}
+- 2026-11-28T17:51:36.287647+00:00 #50642 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T17:52:11.825479+00:00 #50643 handoff: {"digest": "0c73bef880bcd905a61f5bfdabdbd40c75e5da336c0415a73629f05b1119fa7f", "files_observed": 9141}
+- 2026-11-28T17:52:24.168134+00:00 #50644 command_started: {"executable": "python.exe"}
+- 2026-11-28T17:52:52.093738+00:00 #50645 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T17:53:02.389345+00:00 #50646 command_started: {"executable": "python.exe"}
+- 2026-11-28T17:53:12.743670+00:00 #50647 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-28T17:54:04.337051+00:00 #50648 command_started: {"executable": "powershell"}
+- 2026-11-28T17:54:58.130836+00:00 #50649 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T17:55:09.214216+00:00 #50650 handoff: {"digest": "42ccbb28a9651564e15ed139cec8cc867d0b0e86c1aa9efd60bda3d42ec4f24f", "files_observed": 9141}
+- 2026-11-28T17:55:21.427694+00:00 #50651 command_started: {"executable": "python.exe"}
+- 2026-11-28T17:55:49.396059+00:00 #50652 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T17:55:59.753392+00:00 #50653 command_started: {"executable": "python.exe"}
+- 2026-11-28T17:56:10.192770+00:00 #50654 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-28T17:56:20.588020+00:00 #50655 handoff: {"digest": "6459aced5cae0cdcf8ecd0034660338db31995ac41479141fe05a62336fd5243", "files_observed": 9141}
+- 2026-11-28T17:56:32.666779+00:00 #50656 closed: {}
+- 2026-11-29T10:56:42.515645+00:00 #50657 started: {"files_observed": 9141}
+- 2026-11-29T10:57:26.862322+00:00 #50658 command_started: {"executable": "python.exe"}
+- 2026-11-29T10:57:57.645333+00:00 #50659 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T10:58:34.432469+00:00 #50660 command_started: {"executable": "python.exe"}
+- 2026-11-29T10:58:44.394803+00:00 #50661 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T10:58:54.474634+00:00 #50662 handoff: {"digest": "262db20d8cb2d52874eda780ed9194818cb439a65275990e59e1b67be2a12bc3", "files_observed": 9141}
+- 2026-11-29T10:59:06.888860+00:00 #50663 closed: {}
+- 2026-11-29T11:43:26.836512+00:00 #50664 started: {"files_observed": 9141}
+- 2026-11-29T11:44:09.664202+00:00 #50665 command_started: {"executable": "python.exe"}
+- 2026-11-29T11:44:21.074029+00:00 #50666 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T11:44:38.087534+00:00 #50667 handoff: {"digest": "e1519e9971dbe17b4b3488f6f155d42dcf12c8a92be5b590ab886428e161216e", "files_observed": 9141}
+- 2026-11-29T11:44:50.822138+00:00 #50668 closed: {}
+- 2026-11-29T12:11:29.684255+00:00 #50669 started: {"files_observed": 9141}
+- 2026-11-29T12:11:52.317550+00:00 #50670 command_started: {"executable": "powershell"}
+- 2026-11-29T12:12:02.496480+00:00 #50671 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T15:42:40.177501+00:00 #50672 command_started: {"executable": "python.exe"}
+- 2026-11-29T15:42:54.916733+00:00 #50673 handoff: {"digest": "853696d7dfa190a436758df95f3a9f8bbc6f6f921f2b395dbb5bd64467ed680b", "files_observed": 9141}
+- 2026-11-29T15:43:11.156832+00:00 #50674 closed: {}
+- 2026-11-29T23:16:09.527097+00:00 #50675 started: {"files_observed": 9141}
+- 2026-11-29T23:16:28.241151+00:00 #50676 command_started: {"executable": "python.exe"}
+- 2026-11-29T23:16:39.965279+00:00 #50677 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T23:17:05.931816+00:00 #50678 command_started: {"executable": "python.exe"}
+- 2026-11-29T23:17:16.182163+00:00 #50679 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T23:17:27.086236+00:00 #50680 handoff: {"digest": "2eb9ceab120ab2ac9cdcccdb33db1b1deaa76159b31873f0e3adcd2ba025179b", "files_observed": 9141}
+- 2026-11-29T23:17:39.871616+00:00 #50681 closed: {}
+- 2026-11-29T23:24:50.531297+00:00 #50682 started: {"files_observed": 9141}
+- 2026-11-29T23:26:02.352008+00:00 #50683 command_started: {"executable": "python.exe"}
+- 2026-11-29T23:26:12.713054+00:00 #50684 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T23:26:40.328229+00:00 #50685 command_started: {"executable": "python.exe"}
+- 2026-11-29T23:26:50.519122+00:00 #50686 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T23:27:00.891260+00:00 #50687 handoff: {"digest": "86b59a8e108925646a79aedcccc10341ec57c57894a1200b2d5d58810164d7d1", "files_observed": 9141}
+- 2026-11-29T23:27:13.022814+00:00 #50688 closed: {}
+- 2026-11-29T23:29:44.154957+00:00 #50689 started: {"files_observed": 9141}
+- 2026-11-29T23:30:39.376114+00:00 #50690 command_started: {"executable": "python.exe"}
+- 2026-11-29T23:30:51.599371+00:00 #50691 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T23:31:30.000623+00:00 #50692 command_started: {"executable": "python.exe"}
+- 2026-11-29T23:31:45.133732+00:00 #50693 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T23:32:30.973634+00:00 #50694 command_started: {"executable": "python.exe"}
+- 2026-11-29T23:32:42.752511+00:00 #50695 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T23:32:53.911675+00:00 #50696 handoff: {"digest": "64df7dd6d8be03145457c17e8359572d4f490897538ae6dad085b3a293e70a8b", "files_observed": 9141}
+- 2026-11-29T23:33:13.060527+00:00 #50697 closed: {}
+- 2026-11-29T23:50:58.907541+00:00 #50698 started: {"files_observed": 9141}
+- 2026-11-29T23:52:21.883342+00:00 #50699 command_started: {"executable": "powershell"}
+- 2026-11-29T23:52:32.217278+00:00 #50700 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T23:52:53.303412+00:00 #50701 command_started: {"executable": "powershell"}
+- 2026-11-29T23:53:03.918307+00:00 #50702 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-29T23:59:19.020593+00:00 #50703 command_started: {"executable": "python.exe"}
+- 2026-11-30T00:00:02.281492+00:00 #50704 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-30T00:02:57.134138+00:00 #50705 command_started: {"executable": "python.exe"}
+- 2026-11-30T00:03:25.264919+00:00 #50706 command_started: {"executable": "python.exe"}
+- 2026-11-30T00:03:25.655664+00:00 #50707 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-30T00:04:00.921517+00:00 #50708 command_started: {"executable": "python.exe"}
+- 2026-11-30T00:04:14.254904+00:00 #50709 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T00:04:34.386489+00:00 #50710 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T00:05:18.610126+00:00 #50711 command_started: {"executable": "python.exe"}
+- 2026-11-30T00:05:30.789192+00:00 #50712 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T00:06:33.109548+00:00 #50713 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:00:19.839249+00:00 #50714 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:00:35.522447+00:00 #50715 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T02:01:09.489755+00:00 #50716 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:01:47.824632+00:00 #50717 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T02:02:27.079731+00:00 #50718 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:02:38.187854+00:00 #50719 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T02:05:20.661998+00:00 #50720 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:05:38.154107+00:00 #50721 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T02:06:33.116097+00:00 #50722 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:07:37.150808+00:00 #50723 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-30T02:08:50.088757+00:00 #50724 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:10:05.602599+00:00 #50725 command_finished: {"exit_code": 4294967295, "changed": []}
+- 2026-11-30T02:10:10.183833+00:00 #50726 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:10:24.879604+00:00 #50727 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T02:10:33.576934+00:00 #50728 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:10:49.417464+00:00 #50729 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T02:11:02.334436+00:00 #50730 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:11:18.485767+00:00 #50731 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T02:11:26.482815+00:00 #50732 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:11:41.261139+00:00 #50733 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T02:13:13.649977+00:00 #50734 command_started: {"executable": "python.exe"}
+- 2026-11-30T02:13:42.098634+00:00 #50735 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:00:43.960972+00:00 #50736 command_started: {"executable": "powershell.exe"}
+- 2026-11-30T09:01:01.178260+00:00 #50737 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:01:34.145125+00:00 #50738 command_started: {"executable": "powershell.exe"}
+- 2026-11-30T09:01:45.311875+00:00 #50739 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:02:06.754716+00:00 #50740 command_started: {"executable": "python.exe"}
+- 2026-11-30T09:02:41.199687+00:00 #50741 command_finished: {"exit_code": 28, "changed": []}
+- 2026-11-30T09:03:00.893917+00:00 #50742 command_started: {"executable": "python.exe"}
+- 2026-11-30T09:03:12.139055+00:00 #50743 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:03:52.216096+00:00 #50744 command_started: {"executable": "python.exe"}
+- 2026-11-30T09:04:03.507643+00:00 #50745 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:04:42.219824+00:00 #50746 handoff: {"digest": "dbbbacd0f4b587b11d634c432c9ddd7e420abb8958decd043df0bebcdccb8edb", "files_observed": 9141}
+- 2026-11-30T09:04:52.134600+00:00 #50747 closed: {}
+- 2026-11-30T09:32:31.974767+00:00 #50748 started: {"files_observed": 9141}
+- 2026-11-30T09:33:12.051198+00:00 #50749 command_started: {"executable": "powershell.exe"}
+- 2026-11-30T09:33:22.648932+00:00 #50750 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:33:42.758765+00:00 #50751 command_started: {"executable": "powershell.exe"}
+- 2026-11-30T09:33:53.015362+00:00 #50752 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:34:34.678846+00:00 #50753 command_started: {"executable": "python.exe"}
+- 2026-11-30T09:34:44.880125+00:00 #50754 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:35:20.461826+00:00 #50755 command_started: {"executable": "python.exe"}
+- 2026-11-30T09:35:31.179764+00:00 #50756 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:37:29.407824+00:00 #50757 command_started: {"executable": "python.exe"}
+- 2026-11-30T09:37:39.387620+00:00 #50758 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-30T09:37:57.743378+00:00 #50759 command_started: {"executable": "powershell.exe"}
+- 2026-11-30T09:38:11.445174+00:00 #50760 command_finished: {"exit_code": 1, "changed": []}
+- 2026-11-30T09:41:02.513343+00:00 #50761 command_started: {"executable": "powershell.exe"}
+- 2026-11-30T09:41:14.657535+00:00 #50762 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:42:41.872856+00:00 #50763 command_started: {"executable": "powershell.exe"}
+- 2026-11-30T09:42:56.357339+00:00 #50764 command_finished: {"exit_code": 0, "changed": []}
+- 2026-11-30T09:46:31.584647+00:00 #50765 command_started: {"executable": "powershell.exe"}
+- 2026-11-30T09:46:41.796042+00:00 #50766 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T02:36:27.627432+00:00 #50767 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:36:43.475471+00:00 #50768 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T02:36:48.979823+00:00 #50769 command_started: {"executable": "ssh"}
+- 2026-12-01T02:37:00.340847+00:00 #50770 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:37:02.721439+00:00 #50771 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:37:05.860670+00:00 #50772 command_started: {"executable": "git"}
+- 2026-12-01T02:37:09.496893+00:00 #50773 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:37:14.113520+00:00 #50774 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:37:15.679594+00:00 #50775 command_started: {"executable": "rg"}
+- 2026-12-01T02:37:17.209289+00:00 #50776 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:37:23.440129+00:00 #50777 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:37:27.326324+00:00 #50778 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T02:37:29.325303+00:00 #50779 command_started: {"executable": "git"}
+- 2026-12-01T02:37:33.053364+00:00 #50780 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:37:35.070713+00:00 #50781 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:37:40.923651+00:00 #50782 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:37:48.482362+00:00 #50783 command_started: {"executable": "pwsh"}
+- 2026-12-01T02:37:50.056757+00:00 #50784 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:37:52.392995+00:00 #50785 command_started: {"executable": "git"}
+- 2026-12-01T02:38:00.640839+00:00 #50786 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:38:04.058662+00:00 #50787 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:38:07.785024+00:00 #50788 handoff: {"digest": "a9fba08c09bfe9532e80bf01db6e4339c790b38d6b4288d4246b6620e3614eb0", "files_observed": 9141}
+- 2026-12-01T02:38:13.888750+00:00 #50789 command_started: {"executable": "pwsh"}
+- 2026-12-01T02:38:15.751463+00:00 #50790 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:38:19.964938+00:00 #50791 command_started: {"executable": "git"}
+- 2026-12-01T02:38:25.919055+00:00 #50792 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:38:31.194595+00:00 #50793 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:38:33.917493+00:00 #50794 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:38:45.001083+00:00 #50795 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T02:38:45.871266+00:00 #50796 handoff: {"digest": "a9fba08c09bfe9532e80bf01db6e4339c790b38d6b4288d4246b6620e3614eb0", "files_observed": 9141}
+- 2026-12-01T02:38:46.400540+00:00 #50797 command_started: {"executable": "git"}
+- 2026-12-01T02:38:46.858259+00:00 #50798 command_started: {"executable": "pwsh"}
+- 2026-12-01T02:38:50.999160+00:00 #50799 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:38:53.354066+00:00 #50800 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:38:57.831589+00:00 #50801 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:38:58.751536+00:00 #50802 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:38:59.253180+00:00 #50803 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:39:05.103668+00:00 #50804 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T02:39:10.237270+00:00 #50805 command_started: {"executable": "git"}
+- 2026-12-01T02:39:14.339653+00:00 #50806 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:39:17.155843+00:00 #50807 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:39:24.369993+00:00 #50808 command_finished: {"exit_code": 2, "changed": []}
+- 2026-12-01T02:39:28.172058+00:00 #50809 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:39:44.647722+00:00 #50810 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:39:46.566588+00:00 #50811 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:39:57.370004+00:00 #50812 command_finished: {"exit_code": 0, "changed": ["AGENTS.md", "src/uuma/observatory/static/app.js", "tests/test_observatory_wisdom_history.py"]}
+- 2026-12-01T02:39:57.403025+00:00 #50813 command_finished: {"exit_code": 0, "changed": ["AGENTS.md", "src/uuma/observatory/static/app.js", "tests/test_observatory_wisdom_history.py"]}
+- 2026-12-01T02:39:59.361062+00:00 #50814 command_finished: {"exit_code": 0, "changed": ["AGENTS.md", "src/uuma/observatory/static/app.js", "tests/test_observatory_wisdom_history.py"]}
+- 2026-12-01T02:40:02.797348+00:00 #50815 handoff: {"digest": "7084bc03c8d36554f4b3c2411185f63e8ce47317b940f159737e6d1e3ebd49f5", "files_observed": 9141}
+- 2026-12-01T02:40:05.571134+00:00 #50816 closed: {}
+- 2026-12-01T02:40:23.033115+00:00 #50817 started: {"files_observed": 9141}
+- 2026-12-01T02:40:40.616096+00:00 #50818 command_started: {"executable": "git"}
+- 2026-12-01T02:40:51.041497+00:00 #50819 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:41:01.501379+00:00 #50820 command_started: {"executable": "git"}
+- 2026-12-01T02:41:12.072243+00:00 #50821 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:41:23.010907+00:00 #50822 command_started: {"executable": "git"}
+- 2026-12-01T02:41:25.468982+00:00 #50823 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:41:34.217214+00:00 #50824 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:41:47.124397+00:00 #50825 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:41:49.768163+00:00 #50826 command_started: {"executable": "git"}
+- 2026-12-01T02:42:04.361127+00:00 #50827 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:42:21.474211+00:00 #50828 command_started: {"executable": "git"}
+- 2026-12-01T02:42:31.805196+00:00 #50829 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:42:43.705377+00:00 #50830 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:42:51.864845+00:00 #50831 handoff: {"digest": "cafb172c413d0c8982736d9ed78e28685e4f208a170cbe2016c2ac63c02a8755", "files_observed": 9141}
+- 2026-12-01T02:43:02.167766+00:00 #50832 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:43:19.455633+00:00 #50833 handoff: {"digest": "435d8a61da772d26100f58f38c55f7cc80956c634d233317eb5b42ac037d55f9", "files_observed": 9141}
+- 2026-12-01T02:43:29.998266+00:00 #50834 closed: {}
+- 2026-12-01T02:44:46.490799+00:00 #50835 started: {"files_observed": 9141}
+- 2026-12-01T02:45:01.270393+00:00 #50836 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:45:20.676534+00:00 #50837 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:45:35.485389+00:00 #50838 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:45:53.349879+00:00 #50839 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:46:06.768689+00:00 #50840 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:46:24.443808+00:00 #50841 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:47:19.423842+00:00 #50842 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:47:35.249736+00:00 #50843 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:47:39.911151+00:00 #50844 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:47:51.313474+00:00 #50845 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T02:48:02.945996+00:00 #50846 command_started: {"executable": "python.exe"}
+- 2026-12-01T02:48:20.039518+00:00 #50847 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T03:05:03.027180+00:00 #50848 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:05:21.716610+00:00 #50849 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T03:05:52.074705+00:00 #50850 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:06:55.681522+00:00 #50851 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T03:07:18.303404+00:00 #50852 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:07:28.839349+00:00 #50853 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T03:07:41.568058+00:00 #50854 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:08:45.567796+00:00 #50855 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T03:10:22.246247+00:00 #50856 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:10:49.627316+00:00 #50857 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T03:12:54.222881+00:00 #50858 handoff: {"digest": "127a389ddc7c008da3cebffc53a3ffcadbd46f65049e091f0ee5a112db6a4b78", "files_observed": 9141}
+- 2026-12-01T03:13:07.066974+00:00 #50859 closed: {}
+- 2026-12-01T03:21:35.045605+00:00 #50860 started: {"files_observed": 9141}
+- 2026-12-01T03:23:19.602277+00:00 #50861 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:23:33.070473+00:00 #50862 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T03:24:28.374578+00:00 #50863 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:24:43.402443+00:00 #50864 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T03:25:37.597504+00:00 #50865 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:25:52.826627+00:00 #50866 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T03:26:17.762630+00:00 #50867 handoff: {"digest": "646ce4d8b06f2bafe8268e343ba6564736cd0f5346a03325ac40e4d695048285", "files_observed": 9141}
+- 2026-12-01T03:26:30.361765+00:00 #50868 closed: {}
+- 2026-12-01T03:29:33.211973+00:00 #50869 started: {"files_observed": 9141}
+- 2026-12-01T03:32:19.943965+00:00 #50870 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:32:44.267881+00:00 #50871 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T03:33:10.462116+00:00 #50872 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:33:20.999460+00:00 #50873 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T03:36:44.273818+00:00 #50874 handoff: {"digest": "2e2b9b34bc1c6091f480fbb46e2789127aebd2d0ed2a3324de8efc7823a55f6d", "files_observed": 9141}
+- 2026-12-01T03:37:51.996302+00:00 #50875 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:38:11.352673+00:00 #50876 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T03:38:29.623022+00:00 #50877 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:39:33.335702+00:00 #50878 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T03:40:10.426250+00:00 #50879 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:40:52.864423+00:00 #50880 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T03:41:11.704600+00:00 #50881 command_started: {"executable": "python.exe"}
+- 2026-12-01T03:41:31.619626+00:00 #50882 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T03:41:52.775519+00:00 #50883 handoff: {"digest": "6fe9868946fa693a7f1d2b2ae741d25e8bc15b51b409eb0a1877e2f9b82fe296", "files_observed": 9141}
+- 2026-12-01T03:42:05.356386+00:00 #50884 closed: {}
+- 2026-12-01T04:19:13.584475+00:00 #50885 started: {"files_observed": 9141}
+- 2026-12-01T04:19:44.928063+00:00 #50886 command_started: {"executable": "python.exe"}
+- 2026-12-01T04:19:57.394496+00:00 #50887 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T04:20:11.817844+00:00 #50888 handoff: {"digest": "53c65e3452f3a4091e105aea9c26eb06667c340772ec11f2d9d4be6aa582c9ba", "files_observed": 9141}
+- 2026-12-01T04:20:24.281530+00:00 #50889 closed: {}
+- 2026-12-01T04:22:58.772981+00:00 #50890 started: {"files_observed": 9141}
+- 2026-12-01T04:24:15.839431+00:00 #50891 command_started: {"executable": "python.exe"}
+- 2026-12-01T04:24:30.108212+00:00 #50892 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T04:25:36.411658+00:00 #50893 command_started: {"executable": "rg"}
+- 2026-12-01T04:25:46.559576+00:00 #50894 command_finished: {"exit_code": 2, "changed": []}
+- 2026-12-01T04:26:09.015965+00:00 #50895 command_started: {"executable": "rg"}
+- 2026-12-01T04:26:19.345806+00:00 #50896 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T04:26:47.215867+00:00 #50897 handoff: {"digest": "3e03e8cfb56e76021e19bb67001c8a15203e2d0accaba6b30371cd8ee731d4a6", "files_observed": 9141}
+- 2026-12-01T04:26:59.741948+00:00 #50898 closed: {}
+- 2026-12-01T10:48:28.868599+00:00 #50899 started: {"files_observed": 9141}
+- 2026-12-01T10:49:02.376760+00:00 #50900 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T10:49:12.906151+00:00 #50901 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T10:49:44.315526+00:00 #50902 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T10:49:54.845426+00:00 #50903 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T10:50:36.575430+00:00 #50904 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T10:50:54.924728+00:00 #50905 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T10:51:39.913437+00:00 #50906 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T10:51:51.043955+00:00 #50907 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T10:52:31.703682+00:00 #50908 handoff: {"digest": "23e08f60f4504daadcfcea9ad16b0630b8b0d58c1423dd019d2094525b1d4dec", "files_observed": 9141}
+- 2026-12-01T10:52:54.086708+00:00 #50909 closed: {}
+- 2026-12-01T10:55:20.268590+00:00 #50910 started: {"files_observed": 9141}
+- 2026-12-01T10:55:44.068961+00:00 #50911 command_started: {"executable": "python.exe"}
+- 2026-12-01T10:56:16.385215+00:00 #50912 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T10:56:38.090747+00:00 #50913 command_started: {"executable": "python.exe"}
+- 2026-12-01T10:56:45.594755+00:00 #50914 command_started: {"executable": "powershell"}
+- 2026-12-01T10:56:50.502539+00:00 #50915 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T10:57:01.005037+00:00 #50916 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T10:57:14.567965+00:00 #50917 command_started: {"executable": "powershell"}
+- 2026-12-01T10:57:26.263483+00:00 #50918 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T10:57:37.123250+00:00 #50919 handoff: {"digest": "c3d6fd925fa9387c0ca536ed04f670923ffad81d36d51c74d5264295e6a1631b", "files_observed": 9141}
+- 2026-12-01T10:57:49.780827+00:00 #50920 closed: {}
+- 2026-12-01T10:59:27.823556+00:00 #50921 started: {"files_observed": 9141}
+- 2026-12-01T11:00:25.719695+00:00 #50922 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:00:36.707618+00:00 #50923 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:00:56.479155+00:00 #50924 handoff: {"digest": "7336b5e285e32e2a8ee550bf8ae04727a9763304c39389fb49391b316cbfc551", "files_observed": 9141}
+- 2026-12-01T11:01:08.943247+00:00 #50925 closed: {}
+- 2026-12-01T11:04:42.541332+00:00 #50926 started: {"files_observed": 9141}
+- 2026-12-01T11:05:14.201379+00:00 #50927 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:05:24.705747+00:00 #50928 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:08:54.565797+00:00 #50929 handoff: {"digest": "683612a711ffb90087af4d5c387cfba79660139f84d1d736e9ca5c1071140bee", "files_observed": 9143}
+- 2026-12-01T11:09:07.631264+00:00 #50930 closed: {}
+- 2026-12-01T11:09:42.108705+00:00 #50931 started: {"files_observed": 9143}
+- 2026-12-01T11:09:58.533623+00:00 #50932 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:10:24.416403+00:00 #50933 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:10:27.407275+00:00 #50934 command_finished: {"exit_code": 0, "changed": ["tests/test_live_work_loop.py"]}
+- 2026-12-01T11:10:41.226469+00:00 #50935 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T11:10:51.806933+00:00 #50936 handoff: {"digest": "f33e0a087ac4e6fa2f4c17e5400738d25870175bdfa82fdd659c47c6ac2ad429", "files_observed": 9144}
+- 2026-12-01T11:11:04.282378+00:00 #50937 closed: {}
+- 2026-12-01T11:11:35.839729+00:00 #50938 started: {"files_observed": 9144}
+- 2026-12-01T11:14:09.713754+00:00 #50939 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:14:11.060503+00:00 #50940 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:14:20.320608+00:00 #50941 command_finished: {"exit_code": 0, "changed": ["tests/test_live_work_loop.py"]}
+- 2026-12-01T11:14:28.036652+00:00 #50942 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:14:50.962762+00:00 #50943 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:15:03.049370+00:00 #50944 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:15:30.314500+00:00 #50945 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:15:43.390146+00:00 #50946 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:16:01.799924+00:00 #50947 command_started: {"executable": "git"}
+- 2026-12-01T11:16:11.871393+00:00 #50948 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:16:12.170734+00:00 #50949 command_finished: {"exit_code": 0, "changed": ["docs/operations/live-work-loop.md"]}
+- 2026-12-01T11:16:30.497400+00:00 #50950 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:16:59.492628+00:00 #50951 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:17:17.131933+00:00 #50952 command_finished: {"exit_code": 0, "changed": ["profiles/orchestrator/SOUL.addendum.md", "src/uuma/live_work.py", "src/uuma/live_work_api.py", "src/uuma/mcp_control.py"]}
+- 2026-12-01T11:17:18.731646+00:00 #50953 command_started: {"executable": "powershell"}
+- 2026-12-01T11:17:29.671956+00:00 #50954 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:17:37.014550+00:00 #50955 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:18:00.944514+00:00 #50956 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:18:23.634046+00:00 #50957 command_started: {"executable": "powershell"}
+- 2026-12-01T11:18:30.678119+00:00 #50958 handoff: {"digest": "adc4a74929202a17ede416b5f6aec19ec73ad8cfd941ee6eca7505de4388ff10", "files_observed": 9146}
+- 2026-12-01T11:18:35.332636+00:00 #50959 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:20:32.709157+00:00 #50960 command_started: {"executable": "powershell"}
+- 2026-12-01T11:20:43.730638+00:00 #50961 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:20:53.239927+00:00 #50962 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:21:13.487866+00:00 #50963 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:21:16.443103+00:00 #50964 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:21:26.809713+00:00 #50965 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T11:21:29.866853+00:00 #50966 command_started: {"executable": "powershell"}
+- 2026-12-01T11:21:36.508290+00:00 #50967 handoff: {"digest": "82e79f5d92f2c477549f98be4a21d72c2ccdaf76d4f757294aad499d1a5e66b4", "files_observed": 9146}
+- 2026-12-01T11:21:41.319904+00:00 #50968 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:21:59.132749+00:00 #50969 handoff: {"digest": "2c9c13d1a56ac9b8b9c853b21fb73c257609be1f2011f25f13446e8f012fe0fa", "files_observed": 9146}
+- 2026-12-01T11:22:17.913312+00:00 #50970 handoff: {"digest": "9d5ff73de98541d7071609dab87bff8e5a846cbc9060b7dc8043b8acb9fe803f", "files_observed": 9146}
+- 2026-12-01T11:22:18.644942+00:00 #50971 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:22:26.548034+00:00 #50972 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:22:35.512324+00:00 #50973 command_finished: {"exit_code": 0, "changed": ["docs/operations/live-work-loop.md", "tests/test_live_work_loop.py"]}
+- 2026-12-01T11:22:50.036716+00:00 #50974 handoff: {"digest": "8988622156279aeab2d50e1f1b1020c7737c3daa46869eb03766f66057ca01c5", "files_observed": 9146}
+- 2026-12-01T11:22:50.164175+00:00 #50975 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:22:52.500389+00:00 #50976 closed: {}
+- 2026-12-01T11:23:05.353116+00:00 #50977 started: {"files_observed": 9146}
+- 2026-12-01T11:23:15.784817+00:00 #50978 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:23:33.591202+00:00 #50979 command_finished: {"exit_code": 0, "changed": ["docs/operations/live-work-loop.md", "src/uuma/live_work.py", "src/uuma/yonc_assignments.py", "tests/test_live_work_loop.py"]}
+- 2026-12-01T11:23:52.250416+00:00 #50980 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:24:00.470306+00:00 #50981 handoff: {"digest": "4a1eb78f75623af9452063d6033e352b0fcd8e6424aa7e8f9dcc3ca4097eb3c5", "files_observed": 9146}
+- 2026-12-01T11:24:13.694042+00:00 #50982 closed: {}
+- 2026-12-01T11:24:16.639041+00:00 #50983 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:24:26.071883+00:00 #50984 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:24:39.986007+00:00 #50985 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:25:09.618209+00:00 #50986 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:25:20.165710+00:00 #50987 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:25:48.446805+00:00 #50988 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:26:11.728357+00:00 #50989 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:26:34.015746+00:00 #50990 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:26:44.786434+00:00 #50991 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:27:33.176392+00:00 #50992 handoff: {"digest": "2d163d50c45e5e16dd02b6e88ddaf5d684aea6d68c3aa68f174b6fccd0a05565", "files_observed": 9146}
+- 2026-12-01T11:27:43.398463+00:00 #50993 closed: {}
+- 2026-12-01T11:29:15.366424+00:00 #50994 started: {"files_observed": 9146}
+- 2026-12-01T11:31:14.213943+00:00 #50995 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:31:26.516895+00:00 #50996 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:32:10.480675+00:00 #50997 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:32:21.746236+00:00 #50998 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:32:27.885704+00:00 #50999 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:33:04.195105+00:00 #51000 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:33:14.626796+00:00 #51001 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:33:18.633884+00:00 #51002 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:33:54.641076+00:00 #51003 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:34:13.246642+00:00 #51004 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:34:20.883595+00:00 #51005 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:34:38.796156+00:00 #51006 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:34:50.757851+00:00 #51007 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:35:15.139333+00:00 #51008 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:35:25.669636+00:00 #51009 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:35:44.977889+00:00 #51010 handoff: {"digest": "8d3401fd8c3f0a3cc6e1b295e9c872780a27f75199097937f11ed3a2e80fa2fb", "files_observed": 9147}
+- 2026-12-01T11:35:55.400570+00:00 #51011 command_finished: {"exit_code": 1, "changed": ["docs/plans/yonc-live-work-review-flow.md"]}
+- 2026-12-01T11:35:55.435368+00:00 #51012 closed: {}
+- 2026-12-01T11:36:31.685840+00:00 #51013 started: {"files_observed": 9147}
+- 2026-12-01T11:37:06.656615+00:00 #51014 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:37:22.776962+00:00 #51015 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:37:26.947625+00:00 #51016 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T11:37:33.874728+00:00 #51017 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T11:37:43.736158+00:00 #51018 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:38:41.197993+00:00 #51019 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:38:53.718989+00:00 #51020 command_started: {"executable": "python"}
+- 2026-12-01T11:38:55.792419+00:00 #51021 command_started: {"executable": "python.exe"}
+- 2026-12-01T11:39:06.255961+00:00 #51022 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:39:13.997962+00:00 #51023 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:39:58.711435+00:00 #51024 handoff: {"digest": "d6d7b252864d8ec69af82d2d75de1d106a1881256f912a40e63e95b454a662a0", "files_observed": 9147}
+- 2026-12-01T11:39:58.730945+00:00 #51025 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:40:01.197073+00:00 #51026 closed: {}
+- 2026-12-01T11:40:25.322662+00:00 #51027 started: {"files_observed": 9147}
+- 2026-12-01T11:40:33.732732+00:00 #51028 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:40:55.979009+00:00 #51029 command_started: {"executable": "python"}
+- 2026-12-01T11:41:04.809246+00:00 #51030 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:41:15.491095+00:00 #51031 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:41:29.947991+00:00 #51032 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:41:55.197327+00:00 #51033 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:42:08.244384+00:00 #51034 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:42:31.965602+00:00 #51035 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:42:36.192826+00:00 #51036 command_started: {"executable": "python"}
+- 2026-12-01T11:42:48.625470+00:00 #51037 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:42:51.074285+00:00 #51038 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:43:01.741090+00:00 #51039 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:43:01.811631+00:00 #51040 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:43:32.955659+00:00 #51041 command_started: {"executable": "python"}
+- 2026-12-01T11:43:44.141951+00:00 #51042 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T11:44:15.556298+00:00 #51043 command_started: {"executable": "python"}
+- 2026-12-01T11:44:41.859551+00:00 #51044 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:45:04.928746+00:00 #51045 handoff: {"digest": "b79c068e6999a9bef86d193f1effeae8f4ecbd31e58fe2a618db7b6cc38733a8", "files_observed": 9147}
+- 2026-12-01T11:45:17.383894+00:00 #51046 closed: {}
+- 2026-12-01T11:51:13.603157+00:00 #51047 started: {"files_observed": 9147}
+- 2026-12-01T11:52:30.245064+00:00 #51048 handoff: {"digest": "3f8cf4e2eaaa2060e7b24afba8f11163c65ca5e5c683cd661ddc9d9e6492b7d1", "files_observed": 9147}
+- 2026-12-01T11:52:42.944383+00:00 #51049 closed: {}
+- 2026-12-01T11:53:59.449329+00:00 #51050 started: {"files_observed": 9147}
+- 2026-12-01T11:55:08.563588+00:00 #51051 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:55:19.297134+00:00 #51052 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:56:26.315930+00:00 #51053 command_started: {"executable": "python"}
+- 2026-12-01T11:56:37.533604+00:00 #51054 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:58:00.555263+00:00 #51055 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T11:58:11.859442+00:00 #51056 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:58:38.925309+00:00 #51057 command_started: {"executable": "python"}
+- 2026-12-01T11:58:49.634721+00:00 #51058 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T11:59:13.155515+00:00 #51059 command_started: {"executable": "python"}
+- 2026-12-01T11:59:23.888797+00:00 #51060 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T12:00:08.027877+00:00 #51061 handoff: {"digest": "6e01271f317c907d7c959fb02c18c03c8e2afbba968ee27dfd18475e0fed5cb5", "files_observed": 9147}
+- 2026-12-01T12:00:20.974489+00:00 #51062 closed: {}
+- 2026-12-01T12:54:08.265780+00:00 #51063 started: {"files_observed": 9147}
+- 2026-12-01T12:55:01.276865+00:00 #51064 handoff: {"digest": "cccd9a46e6aa02ed85f88c7eab91816267a09c66f708c24e5bc57de4165ed5a7", "files_observed": 9147}
+- 2026-12-01T12:55:23.012484+00:00 #51065 closed: {}
+- 2026-12-01T13:21:30.070076+00:00 #51066 started: {"files_observed": 9147}
+- 2026-12-01T13:23:00.457397+00:00 #51067 command_started: {"executable": "python.exe"}
+- 2026-12-01T13:24:17.863462+00:00 #51068 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T13:24:27.402092+00:00 #51069 command_started: {"executable": "python.exe"}
+- 2026-12-01T13:25:49.782803+00:00 #51070 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T13:26:01.008553+00:00 #51071 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T13:27:57.051298+00:00 #51072 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T13:28:01.435689+00:00 #51073 command_started: {"executable": "python"}
+- 2026-12-01T13:28:08.355487+00:00 #51074 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-01T13:28:13.130626+00:00 #51075 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T13:28:37.023856+00:00 #51076 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T13:28:47.651607+00:00 #51077 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T13:28:48.501035+00:00 #51078 command_started: {"executable": "python"}
+- 2026-12-01T13:28:59.597763+00:00 #51079 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T13:29:14.745160+00:00 #51080 handoff: {"digest": "7e58177026a4aea6c8f498d68fc76e2b79cc818a521a8575f3aa7f856dbf185d", "files_observed": 9147}
+- 2026-12-01T13:29:25.612281+00:00 #51081 closed: {}
+- 2026-12-01T13:29:55.723391+00:00 #51082 started: {"files_observed": 9147}
+- 2026-12-01T13:30:06.599875+00:00 #51083 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T13:30:17.764777+00:00 #51084 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T13:30:36.454859+00:00 #51085 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T13:30:47.311217+00:00 #51086 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T13:31:09.559852+00:00 #51087 handoff: {"digest": "137fc6a0f985b621cca5d3f9e5796ddd081d8a91ab5dc4f2cc87cdb5a9f52021", "files_observed": 9147}
+- 2026-12-01T13:31:23.118547+00:00 #51088 closed: {}
+- 2026-12-01T13:33:22.290566+00:00 #51089 started: {"files_observed": 9147}
+- 2026-12-01T13:34:18.160137+00:00 #51090 handoff: {"digest": "1721c1c915f7e5aa73960df64561b51b03a73f8095debed443b0de9e3e8a2666", "files_observed": 9147}
+- 2026-12-01T13:34:28.706787+00:00 #51091 closed: {}
+- 2026-12-01T13:36:32.510544+00:00 #51092 started: {"files_observed": 9147}
+- 2026-12-01T13:37:01.489472+00:00 #51093 command_started: {"executable": "python.exe"}
+- 2026-12-01T13:37:25.598731+00:00 #51094 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T13:38:13.704839+00:00 #51095 handoff: {"digest": "86a13631024fa344a215d0a278b58506fd336423e34ea80a8537593b701d3c64", "files_observed": 9147}
+- 2026-12-01T13:38:24.722408+00:00 #51096 closed: {}
+- 2026-12-01T13:48:37.542156+00:00 #51097 started: {"files_observed": 9147}
+- 2026-12-01T13:49:34.513442+00:00 #51098 command_started: {"executable": "pwsh"}
+- 2026-12-01T13:49:54.725758+00:00 #51099 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T13:49:58.383011+00:00 #51100 command_started: {"executable": "python"}
+- 2026-12-01T13:50:09.905814+00:00 #51101 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T13:50:40.084286+00:00 #51102 handoff: {"digest": "aae1daae1b7e6eb2808a0c32bbd5f46ce7bd862ff8f7f4a25a0dab412655a25b", "files_observed": 9147}
+- 2026-12-01T13:50:50.963760+00:00 #51103 closed: {}
+- 2026-12-01T13:51:59.616091+00:00 #51104 started: {"files_observed": 9147}
+- 2026-12-01T13:52:11.549061+00:00 #51105 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T13:52:37.663082+00:00 #51106 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T13:52:53.577834+00:00 #51107 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T13:53:06.070210+00:00 #51108 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T13:53:22.815633+00:00 #51109 handoff: {"digest": "7d119f34067d24bdcb8cbe07372c7ea48af7a8e888bfc60f08e8a8028fcc9536", "files_observed": 9147}
+- 2026-12-01T13:53:36.669638+00:00 #51110 closed: {}
+- 2026-12-01T13:55:04.950321+00:00 #51111 started: {"files_observed": 9147}
+- 2026-12-01T13:59:58.125560+00:00 #51112 command_started: {"executable": "python"}
+- 2026-12-01T14:00:09.371631+00:00 #51113 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:01:50.040192+00:00 #51114 command_started: {"executable": "python.exe"}
+- 2026-12-01T14:02:01.741461+00:00 #51115 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:02:39.750043+00:00 #51116 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T14:02:44.479947+00:00 #51117 command_started: {"executable": "python"}
+- 2026-12-01T14:02:52.201513+00:00 #51118 handoff: {"digest": "6ef1f5ef9dfb5f687b92a747745d11f0e31b4b8df441e495a66cdec6a6897b83", "files_observed": 9147}
+- 2026-12-01T14:02:52.482207+00:00 #51119 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:02:56.792901+00:00 #51120 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:03:13.212458+00:00 #51121 command_started: {"executable": "python"}
+- 2026-12-01T14:03:17.989408+00:00 #51122 handoff: {"digest": "525334d5464dfce566db51c32e606237c60c6df63f9832f87677abcf1e92ec25", "files_observed": 9147}
+- 2026-12-01T14:03:20.643656+00:00 #51123 closed: {}
+- 2026-12-01T14:03:27.499659+00:00 #51124 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:03:43.854549+00:00 #51125 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T14:03:55.537879+00:00 #51126 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:04:37.734231+00:00 #51127 command_started: {"executable": "python.exe"}
+- 2026-12-01T14:04:49.166418+00:00 #51128 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:05:39.085443+00:00 #51129 handoff: {"digest": "bbc4e09ad194aaa2b2dfc17937c47f36bf80e4ccf04f7cba3e2b88a853e601d2", "files_observed": 9147}
+- 2026-12-01T14:05:44.569311+00:00 #51130 handoff: {"digest": "f2c534e8034046b5c4368ff8ac0db448b5e8a94d40ea1da2adf095592ee20e4c", "files_observed": 9147}
+- 2026-12-01T14:05:47.074211+00:00 #51131 closed: {}
+- 2026-12-01T14:05:57.535647+00:00 #51132 started: {"files_observed": 9147}
+- 2026-12-01T14:06:08.947435+00:00 #51133 handoff: {"digest": "eb6db43379993a511bf4d7380bb383acb85d85a634b22660ff61cf8f72fccc43", "files_observed": 9147}
+- 2026-12-01T14:06:22.175111+00:00 #51134 closed: {}
+- 2026-12-01T14:13:13.940574+00:00 #51135 started: {"files_observed": 9147}
+- 2026-12-01T14:15:55.841716+00:00 #51136 command_started: {"executable": "python"}
+- 2026-12-01T14:16:08.603101+00:00 #51137 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:16:36.776163+00:00 #51138 command_started: {"executable": "python"}
+- 2026-12-01T14:16:48.910382+00:00 #51139 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:17:15.538923+00:00 #51140 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T14:17:40.406508+00:00 #51141 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:17:55.910837+00:00 #51142 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T14:18:04.736975+00:00 #51143 command_started: {"executable": "python"}
+- 2026-12-01T14:18:08.908929+00:00 #51144 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:18:22.910154+00:00 #51145 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:18:52.869667+00:00 #51146 handoff: {"digest": "d0074a35436b3af9d6a089ecf6e9aa3536969d3453834fbf85320be693264b7c", "files_observed": 9147}
+- 2026-12-01T14:19:07.543903+00:00 #51147 closed: {}
+- 2026-12-01T14:24:48.141645+00:00 #51148 started: {"files_observed": 9147}
+- 2026-12-01T14:28:30.077582+00:00 #51149 command_started: {"executable": "git"}
+- 2026-12-01T14:28:30.106613+00:00 #51150 command_started: {"executable": "python.exe"}
+- 2026-12-01T14:30:51.599486+00:00 #51151 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:30:51.754022+00:00 #51152 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:35:16.034643+00:00 #51153 command_started: {"executable": "pwsh.exe"}
+- 2026-12-01T14:38:15.181372+00:00 #51154 command_started: {"executable": "python.exe"}
+- 2026-12-01T14:38:24.219305+00:00 #51155 command_finished: {"exit_code": 0, "changed": ["tests/test_live_work_loop.py"]}
+- 2026-12-01T14:38:47.133755+00:00 #51156 handoff: {"digest": "052bdebb5b143e353f67ece3e8315022f9c00c45e05cdd667b7af7a53c89ed4c", "files_observed": 9147}
+- 2026-12-01T14:38:49.824244+00:00 #51157 closed: {}
+- 2026-12-01T14:39:51.436913+00:00 #51158 started: {"files_observed": 9147}
+- 2026-12-01T14:40:13.036030+00:00 #51159 command_started: {"executable": "python.exe"}
+- 2026-12-01T14:41:02.545935+00:00 #51160 command_started: {"executable": "pwsh.exe"}
+- 2026-12-01T14:41:21.864385+00:00 #51161 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:41:47.632125+00:00 #51162 command_finished: {"exit_code": 0, "changed": ["tests/test_live_work_loop.py"]}
+- 2026-12-01T14:42:48.484933+00:00 #51163 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T14:43:07.890527+00:00 #51164 handoff: {"digest": "10de4d99847b146e209c18f4b4c7beb70123ab073c2a0627364d2c3a9fcd22f9", "files_observed": 9147}
+- 2026-12-01T14:43:20.730125+00:00 #51165 closed: {}
+- 2026-12-01T15:20:36.311375+00:00 #51166 started: {"files_observed": 9147}
+- 2026-12-01T23:52:16.810827+00:00 #51167 command_started: {"executable": "pwsh.exe"}
+- 2026-12-01T23:52:16.816339+00:00 #51168 command_started: {"executable": "python.exe"}
+- 2026-12-01T23:52:22.697747+00:00 #51169 command_started: {"executable": "python.exe"}
+- 2026-12-01T23:52:28.508042+00:00 #51170 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T23:52:32.196186+00:00 #51171 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T23:52:35.715400+00:00 #51172 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T23:52:50.965501+00:00 #51173 command_started: {"executable": "python.exe"}
+- 2026-12-01T23:53:04.714392+00:00 #51174 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T23:53:09.325459+00:00 #51175 handoff: {"digest": "c72490f6bcd74fd0f3c772c245cf6c8d2246bdba731c3442ef4201a1eb40f378", "files_observed": 9147}
+- 2026-12-01T23:53:22.122407+00:00 #51176 closed: {}
+- 2026-12-01T23:53:59.338723+00:00 #51177 started: {"files_observed": 9147}
+- 2026-12-01T23:54:56.164262+00:00 #51178 handoff: {"digest": "b6359dcba01db2472af1a4380191cb0d09abe53ba98fcea653016bdb5684ad8e", "files_observed": 9148}
+- 2026-12-01T23:54:58.503157+00:00 #51179 closed: {}
+- 2026-12-01T23:55:35.330944+00:00 #51180 started: {"files_observed": 9148}
+- 2026-12-01T23:55:45.919997+00:00 #51181 command_started: {"executable": "python.exe"}
+- 2026-12-01T23:55:58.887549+00:00 #51182 command_finished: {"exit_code": 0, "changed": ["scripts/install-wisdom-view-tunnel-task.ps1"]}
+- 2026-12-01T23:56:12.491774+00:00 #51183 command_started: {"executable": "pwsh.exe"}
+- 2026-12-01T23:56:20.579368+00:00 #51184 command_started: {"executable": "python.exe"}
+- 2026-12-01T23:56:23.227273+00:00 #51185 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T23:56:39.387952+00:00 #51186 command_started: {"executable": "pwsh.exe"}
+- 2026-12-01T23:56:50.358825+00:00 #51187 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T23:57:18.392136+00:00 #51188 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T23:57:37.855593+00:00 #51189 handoff: {"digest": "4ed21e6548bef7045fc3317a1e0d52f35851d0fc8aa538385f83c3afb874ecf0", "files_observed": 9148}
+- 2026-12-01T23:57:40.183073+00:00 #51190 closed: {}
+- 2026-12-01T23:58:06.851561+00:00 #51191 started: {"files_observed": 9148}
+- 2026-12-01T23:58:17.426804+00:00 #51192 handoff: {"digest": "96c728aede0071c7588fdc8ccbee3cbdc5eedc934cb0b6555de893d3a3b6cae7", "files_observed": 9148}
+- 2026-12-01T23:58:30.798974+00:00 #51193 command_started: {"executable": "powershell.exe"}
+- 2026-12-01T23:58:42.680142+00:00 #51194 command_started: {"executable": "python.exe"}
+- 2026-12-01T23:59:44.457956+00:00 #51195 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-01T23:59:56.186497+00:00 #51196 handoff: {"digest": "cb1ceaa5b492ab43bb31dd3f19d23aa8984bd936a96d0e617e785941f3a38f84", "files_observed": 9148}
+- 2026-12-01T23:59:58.549083+00:00 #51197 closed: {}
+- 2026-12-02T00:00:04.753479+00:00 #51198 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-02T00:00:31.841152+00:00 #51199 handoff: {"digest": "7d8d9a60fd6e002ce29af7a1c055311823f35aad1ba241ae821b9a5dd702939f", "files_observed": 9148}
+- 2026-12-02T00:00:44.458408+00:00 #51200 closed: {}
+- 2026-12-02T00:01:12.045903+00:00 #51201 started: {"files_observed": 9148}
+- 2026-12-02T00:01:31.451279+00:00 #51202 command_started: {"executable": "python.exe"}
+- 2026-12-02T00:02:21.479786+00:00 #51203 command_started: {"executable": "powershell.exe"}
+- 2026-12-02T00:02:32.085811+00:00 #51204 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-02T00:02:50.933864+00:00 #51205 command_started: {"executable": "powershell.exe"}
+- 2026-12-02T00:03:03.407263+00:00 #51206 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-02T00:03:31.395598+00:00 #51207 command_started: {"executable": "powershell.exe"}
+- 2026-12-02T00:03:44.876282+00:00 #51208 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-02T00:03:54.771388+00:00 #51209 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-02T00:04:06.449801+00:00 #51210 handoff: {"digest": "c437b54041b65b515dc31d8d9cfede1d95a5c24d4a5902ab193b10bfead2b238", "files_observed": 9148}
+- 2026-12-02T00:04:19.176923+00:00 #51211 closed: {}
+- 2026-12-02T00:44:56.529716+00:00 #51212 started: {"files_observed": 9148}
+- 2026-12-02T00:45:16.526114+00:00 #51213 command_started: {"executable": "python.exe"}
+- 2026-12-02T00:46:03.134458+00:00 #51214 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-02T00:46:18.713161+00:00 #51215 handoff: {"digest": "3951ed1cbe8de21d403bb4c91ad2c661c8f2df7d0622fdc30e28ec4cf3bb3369", "files_observed": 9148}
+- 2026-12-02T00:46:20.996208+00:00 #51216 closed: {}
+- 2026-12-03T02:17:01.199098+00:00 #51217 started: {"files_observed": 9148}
+- 2026-12-03T02:17:01.404755+00:00 #51218 started: {"files_observed": 9148}
+- 2026-12-03T02:17:17.850516+00:00 #51219 command_started: {"executable": "python"}
+- 2026-12-03T02:17:28.711979+00:00 #51220 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:17:49.335445+00:00 #51221 command_started: {"executable": "python"}
+- 2026-12-03T02:18:03.652093+00:00 #51222 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:18:44.098643+00:00 #51223 command_started: {"executable": "python"}
+- 2026-12-03T02:18:55.032681+00:00 #51224 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:19:34.191079+00:00 #51225 command_started: {"executable": "python"}
+- 2026-12-03T02:19:45.164914+00:00 #51226 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:20:34.740975+00:00 #51227 command_started: {"executable": "pwsh.exe"}
+- 2026-12-03T02:20:46.134123+00:00 #51228 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:21:01.436483+00:00 #51229 command_started: {"executable": "python"}
+- 2026-12-03T02:21:13.075277+00:00 #51230 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:21:31.382028+00:00 #51231 command_started: {"executable": "pwsh.exe"}
+- 2026-12-03T02:21:36.357966+00:00 #51232 command_started: {"executable": "python"}
+- 2026-12-03T02:21:43.318103+00:00 #51233 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:21:48.481501+00:00 #51234 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:26:56.230232+00:00 #51235 command_started: {"executable": "git"}
+- 2026-12-03T02:27:07.025284+00:00 #51236 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:28:40.369406+00:00 #51237 command_started: {"executable": "python.exe"}
+- 2026-12-03T02:29:03.995848+00:00 #51238 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T02:29:52.696919+00:00 #51239 command_started: {"executable": "python.exe"}
+- 2026-12-03T02:30:04.651437+00:00 #51240 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:30:26.317287+00:00 #51241 command_started: {"executable": "python.exe"}
+- 2026-12-03T02:30:37.197173+00:00 #51242 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:31:00.022285+00:00 #51243 command_started: {"executable": "python.exe"}
+- 2026-12-03T02:31:12.579373+00:00 #51244 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T02:31:35.965833+00:00 #51245 command_started: {"executable": "python.exe"}
+- 2026-12-03T02:31:55.399406+00:00 #51246 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T02:32:35.482840+00:00 #51247 command_started: {"executable": "python.exe"}
+- 2026-12-03T02:32:56.057208+00:00 #51248 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:33:12.396564+00:00 #51249 command_started: {"executable": "git"}
+- 2026-12-03T02:33:23.175574+00:00 #51250 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:33:41.032545+00:00 #51251 command_started: {"executable": "git"}
+- 2026-12-03T02:33:51.790514+00:00 #51252 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:34:03.414406+00:00 #51253 handoff: {"digest": "617ac98004fd801fa825a16d1b81677df690a8058f17fee008458cc71e406d7d", "files_observed": 9148}
+- 2026-12-03T02:34:16.241450+00:00 #51254 closed: {}
+- 2026-12-03T02:52:07.644519+00:00 #51255 started: {"files_observed": 9148}
+- 2026-12-03T02:56:59.245619+00:00 #51256 command_started: {"executable": "python.exe"}
+- 2026-12-03T02:57:37.077443+00:00 #51257 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:57:45.877895+00:00 #51258 command_started: {"executable": "python.exe"}
+- 2026-12-03T02:58:14.362500+00:00 #51259 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:58:35.308192+00:00 #51260 command_started: {"executable": "git"}
+- 2026-12-03T02:58:55.458094+00:00 #51261 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:59:00.563252+00:00 #51262 command_started: {"executable": "git"}
+- 2026-12-03T02:59:15.386673+00:00 #51263 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T02:59:34.723660+00:00 #51264 handoff: {"digest": "ea8cd8dd5dc7b590505baa00b5a645ce8bb6e5b9c340da3c650a4db1f4503e37", "files_observed": 9148}
+- 2026-12-03T02:59:54.150629+00:00 #51265 closed: {}
+- 2026-12-03T03:19:02.553545+00:00 #51266 started: {"files_observed": 9148}
+- 2026-12-03T03:21:49.635943+00:00 #51267 command_started: {"executable": "python.exe"}
+- 2026-12-03T03:22:01.854766+00:00 #51268 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T03:22:44.538802+00:00 #51269 command_started: {"executable": "python.exe"}
+- 2026-12-03T03:22:59.624372+00:00 #51270 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T03:24:02.740295+00:00 #51271 command_started: {"executable": "python.exe"}
+- 2026-12-03T03:24:28.750180+00:00 #51272 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T03:24:59.192125+00:00 #51273 command_started: {"executable": "python.exe"}
+- 2026-12-03T03:25:13.766234+00:00 #51274 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T03:25:24.863567+00:00 #51275 command_started: {"executable": "python.exe"}
+- 2026-12-03T03:25:58.029334+00:00 #51276 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T03:26:12.649983+00:00 #51277 command_started: {"executable": "python.exe"}
+- 2026-12-03T03:26:39.155689+00:00 #51278 handoff: {"digest": "74dbe2f7909ca7ef6dd4a55b2a1d6e3bf9a23a085539401b88dd0b2bd674b776", "files_observed": 9148}
+- 2026-12-03T03:27:05.172204+00:00 #51279 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T03:27:18.298977+00:00 #51280 command_started: {"executable": "python.exe"}
+- 2026-12-03T03:27:43.554151+00:00 #51281 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T03:28:00.409563+00:00 #51282 handoff: {"digest": "e77f72fcc5ddac6816a2efaf1c239f2f30cef7e0e46e1b863b14501f797169af", "files_observed": 9148}
+- 2026-12-03T03:28:14.545044+00:00 #51283 closed: {}
+- 2026-12-03T04:09:23.588860+00:00 #51284 started: {"files_observed": 9148}
+- 2026-12-03T04:09:34.731753+00:00 #51285 command_started: {"executable": "python.exe"}
+- 2026-12-03T04:09:58.488324+00:00 #51286 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:10:56.377522+00:00 #51287 command_started: {"executable": "python.exe"}
+- 2026-12-03T04:11:07.531158+00:00 #51288 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:11:30.882759+00:00 #51289 handoff: {"digest": "ff41724135af89a64444d27926abb90720fdd7a6d57b3c3dedc206b4eb54b0e0", "files_observed": 9148}
+- 2026-12-03T04:11:43.976268+00:00 #51290 closed: {}
+- 2026-12-03T04:13:28.263981+00:00 #51291 started: {"files_observed": 9148}
+- 2026-12-03T04:19:28.605144+00:00 #51292 command_started: {"executable": "python.exe"}
+- 2026-12-03T04:19:40.278118+00:00 #51293 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T04:20:09.435995+00:00 #51294 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T04:20:21.336402+00:00 #51295 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:20:43.194421+00:00 #51296 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T04:20:55.064065+00:00 #51297 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:21:02.028262+00:00 #51298 command_started: {"executable": "python.exe"}
+- 2026-12-03T04:21:18.253568+00:00 #51299 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T04:21:25.750515+00:00 #51300 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:21:30.102147+00:00 #51301 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:21:33.609528+00:00 #51302 command_started: {"executable": "git"}
+- 2026-12-03T04:21:44.987644+00:00 #51303 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:21:51.409079+00:00 #51304 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T04:22:03.154850+00:00 #51305 handoff: {"digest": "c263dbae9ae9bc1ab1984107875a9d487dad826b08c04057bd1ff973954f9ad0", "files_observed": 9148}
+- 2026-12-03T04:22:03.323038+00:00 #51306 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:22:28.190396+00:00 #51307 handoff: {"digest": "a471cb35e173757afafd96d83d60e6bba15c1e86cffc51cb9e87cbb77800e82b", "files_observed": 9148}
+- 2026-12-03T04:22:34.215706+00:00 #51308 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T04:22:45.701765+00:00 #51309 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T04:23:59.778358+00:00 #51310 handoff: {"digest": "b20cd469e5c6f32a4ec155110a5f0d51807ed7988c8f8b6f38ebeafdc2fdaf89", "files_observed": 9148}
+- 2026-12-03T04:24:09.579539+00:00 #51311 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T04:24:25.881577+00:00 #51312 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:24:46.008980+00:00 #51313 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T04:24:58.833964+00:00 #51314 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:25:30.864511+00:00 #51315 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T04:25:48.457325+00:00 #51316 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:26:14.043164+00:00 #51317 handoff: {"digest": "3f5e2aec84d715b3c76fb8a98cd171c00a4477befd1f1f8e7d55744bbd7283d1", "files_observed": 9148}
+- 2026-12-03T04:26:25.053871+00:00 #51318 closed: {}
+- 2026-12-03T04:27:42.296835+00:00 #51319 started: {"files_observed": 9148}
+- 2026-12-03T04:28:50.904742+00:00 #51320 command_started: {"executable": "python.exe"}
+- 2026-12-03T04:29:10.214603+00:00 #51321 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T04:29:22.708167+00:00 #51322 handoff: {"digest": "fa9a2f3dba3ce73d273d2551db23d250030a7acb739e1658a37038650c819662", "files_observed": 9148}
+- 2026-12-03T04:29:25.304181+00:00 #51323 closed: {}
+- 2026-12-03T05:27:23.275871+00:00 #51324 started: {"files_observed": 9148}
+- 2026-12-03T05:27:42.008291+00:00 #51325 command_started: {"executable": "python.exe"}
+- 2026-12-03T05:27:58.464734+00:00 #51326 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T05:28:18.048666+00:00 #51327 handoff: {"digest": "d08eb1fde6d52877dcca481b5451e2689e26d19f244d77ef07246baac37d0626", "files_observed": 9148}
+- 2026-12-03T05:28:20.593194+00:00 #51328 closed: {}
+- 2026-12-03T05:29:59.799315+00:00 #51329 started: {"files_observed": 9148}
+- 2026-12-03T05:35:11.158138+00:00 #51330 command_started: {"executable": "python.exe"}
+- 2026-12-03T05:35:49.671022+00:00 #51331 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T05:36:10.200054+00:00 #51332 command_started: {"executable": "git"}
+- 2026-12-03T05:36:24.442397+00:00 #51333 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T05:36:35.499517+00:00 #51334 command_started: {"executable": "python.exe"}
+- 2026-12-03T05:37:00.706273+00:00 #51335 handoff: {"digest": "56908e4bb455f8d4c68efbde469ee3f66137aa2459acabe3c1b7e72153f7a12f", "files_observed": 9148}
+- 2026-12-03T05:37:36.395292+00:00 #51336 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T05:37:56.199877+00:00 #51337 handoff: {"digest": "eef87821582997a4a01056b08391b1b432e871df440078928164fb85d8154b27", "files_observed": 9148}
+- 2026-12-03T05:37:58.601210+00:00 #51338 closed: {}
+- 2026-12-03T05:44:49.435133+00:00 #51339 started: {"files_observed": 9148}
+- 2026-12-03T05:45:43.032798+00:00 #51340 command_started: {"executable": "powershell"}
+- 2026-12-03T05:46:01.292394+00:00 #51341 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T05:46:13.885212+00:00 #51342 handoff: {"digest": "02d64d788782634643abf9f5ddee284ed4c58b9cf0b4643e33de2cac6392860e", "files_observed": 9148}
+- 2026-12-03T05:46:16.528108+00:00 #51343 closed: {}
+- 2026-12-03T05:46:26.115881+00:00 #51344 started: {"files_observed": 9148}
+- 2026-12-03T05:46:52.875611+00:00 #51345 command_started: {"executable": "python.exe"}
+- 2026-12-03T05:47:30.121834+00:00 #51346 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T05:48:12.312924+00:00 #51347 command_started: {"executable": "python.exe"}
+- 2026-12-03T05:48:27.905440+00:00 #51348 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T05:48:46.234611+00:00 #51349 handoff: {"digest": "6f999a9bb07f632b3d3bdc856b3f31bee2cd802cb5c241fbb73dcd3d04dbd643", "files_observed": 9148}
+- 2026-12-03T05:48:59.577310+00:00 #51350 closed: {}
+- 2026-12-03T05:49:50.383986+00:00 #51351 started: {"files_observed": 9148}
+- 2026-12-03T05:50:02.567703+00:00 #51352 command_started: {"executable": "python.exe"}
+- 2026-12-03T05:50:16.507137+00:00 #51353 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T05:50:31.578509+00:00 #51354 command_started: {"executable": "python.exe"}
+- 2026-12-03T05:50:56.066921+00:00 #51355 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T05:51:07.373714+00:00 #51356 command_started: {"executable": "git"}
+- 2026-12-03T05:51:18.633460+00:00 #51357 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T05:55:32.392236+00:00 #51358 handoff: {"digest": "e7fcad61bae46f8228412484e796626e542c8f417e9bd1c7a9e0dab29323e4cf", "files_observed": 9148}
+- 2026-12-03T05:55:34.739128+00:00 #51359 closed: {}
+- 2026-12-03T06:14:13.397157+00:00 #51360 started: {"files_observed": 9148}
+- 2026-12-03T06:14:42.848607+00:00 #51361 command_started: {"executable": "python.exe"}
+- 2026-12-03T06:14:53.534230+00:00 #51362 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T06:15:17.432248+00:00 #51363 handoff: {"digest": "67e9583447c20d1e5ea3d73ac2f693d66eb692cbd578ef7a8593aaf761f66fd5", "files_observed": 9148}
+- 2026-12-03T06:15:19.731812+00:00 #51364 closed: {}
+- 2026-12-03T06:18:23.979248+00:00 #51365 started: {"files_observed": 9148}
+- 2026-12-03T06:19:02.390305+00:00 #51366 command_started: {"executable": "python.exe"}
+- 2026-12-03T06:19:13.047603+00:00 #51367 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T06:19:24.255744+00:00 #51368 handoff: {"digest": "f940b578d56e4571c6327936defe55a98ad4cef3b60b82d6026ea6e4da3052e3", "files_observed": 9148}
+- 2026-12-03T06:19:26.620212+00:00 #51369 closed: {}
+- 2026-12-03T06:48:10.368061+00:00 #51370 started: {"files_observed": 9148}
+- 2026-12-03T06:51:41.621170+00:00 #51371 command_started: {"executable": "python.exe"}
+- 2026-12-03T06:52:02.422751+00:00 #51372 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:16:19.485815+00:00 #51373 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:17:07.623982+00:00 #51374 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:18:29.388426+00:00 #51375 handoff: {"digest": "0b0bdfada8cc0d00376040d5f758d2a79b5f240f1954f9c669294c1021250e0c", "files_observed": 9148}
+- 2026-12-03T07:18:31.782335+00:00 #51376 closed: {}
+- 2026-12-03T07:18:52.404776+00:00 #51377 started: {"files_observed": 9148}
+- 2026-12-03T07:21:14.973479+00:00 #51378 command_started: {"executable": "pwsh"}
+- 2026-12-03T07:21:26.034812+00:00 #51379 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:21:55.177724+00:00 #51380 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:22:06.407178+00:00 #51381 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:22:27.374038+00:00 #51382 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:22:38.894664+00:00 #51383 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:24:10.441360+00:00 #51384 command_started: {"executable": "pwsh"}
+- 2026-12-03T07:24:22.315513+00:00 #51385 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:25:02.413428+00:00 #51386 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:25:13.151482+00:00 #51387 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:28:16.212890+00:00 #51388 command_started: {"executable": "pwsh"}
+- 2026-12-03T07:28:40.785769+00:00 #51389 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:29:07.328842+00:00 #51390 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:29:24.685640+00:00 #51391 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:29:48.371812+00:00 #51392 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:30:00.585363+00:00 #51393 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:30:11.944718+00:00 #51394 handoff: {"digest": "f3940becda40e4084fa6b67ef1bdb742e2b4af69fb5d19d27810a4644ae46718", "files_observed": 9148}
+- 2026-12-03T07:30:14.483094+00:00 #51395 closed: {}
+- 2026-12-03T07:31:14.366167+00:00 #51396 started: {"files_observed": 9148}
+- 2026-12-03T07:31:25.621224+00:00 #51397 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:33:01.163781+00:00 #51398 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:33:08.202078+00:00 #51399 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:33:22.680067+00:00 #51400 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T07:34:02.140109+00:00 #51401 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:34:16.090471+00:00 #51402 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T07:34:37.742292+00:00 #51403 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:35:04.874246+00:00 #51404 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:35:17.702389+00:00 #51405 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:35:28.840678+00:00 #51406 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T07:35:43.268939+00:00 #51407 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:35:46.931229+00:00 #51408 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:35:58.444694+00:00 #51409 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T07:36:03.005092+00:00 #51410 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T07:36:10.168304+00:00 #51411 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:36:24.953199+00:00 #51412 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T07:37:05.355019+00:00 #51413 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T07:37:16.860983+00:00 #51414 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T07:37:26.522789+00:00 #51415 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:37:28.525073+00:00 #51416 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:37:56.590289+00:00 #51417 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:38:04.172211+00:00 #51418 command_started: {"executable": "powershell.exe"}
+- 2026-12-03T07:38:15.831551+00:00 #51419 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:38:18.232864+00:00 #51420 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:38:30.140772+00:00 #51421 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:39:36.279691+00:00 #51422 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T07:40:55.618927+00:00 #51423 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:41:37.286580+00:00 #51424 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:41:57.733708+00:00 #51425 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:42:03.560671+00:00 #51426 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:45:03.062201+00:00 #51427 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:45:03.066205+00:00 #51428 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:45:59.308966+00:00 #51429 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:46:01.939006+00:00 #51430 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:46:17.436013+00:00 #51431 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T07:47:28.335455+00:00 #51432 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:47:29.740073+00:00 #51433 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:48:04.461044+00:00 #51434 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:49:33.062265+00:00 #51435 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:49:34.113482+00:00 #51436 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:49:52.625225+00:00 #51437 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:50:04.369029+00:00 #51438 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:50:19.916488+00:00 #51439 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:50:26.957289+00:00 #51440 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T07:50:31.189581+00:00 #51441 command_started: {"executable": "pwsh"}
+- 2026-12-03T07:50:48.276692+00:00 #51442 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:51:05.595048+00:00 #51443 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:51:15.793327+00:00 #51444 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:51:34.212145+00:00 #51445 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:51:46.532377+00:00 #51446 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:52:12.636950+00:00 #51447 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:53:00.879288+00:00 #51448 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:53:28.903001+00:00 #51449 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T07:54:03.250684+00:00 #51450 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:54:10.418099+00:00 #51451 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T07:54:16.668426+00:00 #51452 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:54:26.440465+00:00 #51453 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:54:26.456974+00:00 #51454 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:55:29.934039+00:00 #51455 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:55:46.633322+00:00 #51456 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:56:36.257194+00:00 #51457 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:56:45.732552+00:00 #51458 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:57:09.519018+00:00 #51459 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T07:57:49.584198+00:00 #51460 command_started: {"executable": "pwsh"}
+- 2026-12-03T07:58:16.740639+00:00 #51461 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:58:19.311536+00:00 #51462 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:58:42.698292+00:00 #51463 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:58:46.087994+00:00 #51464 command_started: {"executable": "python.exe"}
+- 2026-12-03T07:59:15.503156+00:00 #51465 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T07:59:56.804578+00:00 #51466 handoff: {"digest": "9c7b7a0d70aafc07ead3fe97e534c473c57338565d9171aa66555485326607f8", "files_observed": 9148}
+- 2026-12-03T08:00:05.341836+00:00 #51467 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:00:13.466090+00:00 #51468 command_started: {"executable": "python.exe"}
+- 2026-12-03T08:00:55.311085+00:00 #51469 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:00:56.048090+00:00 #51470 command_started: {"executable": "python.exe"}
+- 2026-12-03T08:01:08.759087+00:00 #51471 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T08:02:19.310757+00:00 #51472 command_started: {"executable": "pwsh"}
+- 2026-12-03T08:02:33.016942+00:00 #51473 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:03:10.962239+00:00 #51474 command_started: {"executable": "python.exe"}
+- 2026-12-03T08:03:16.973950+00:00 #51475 command_started: {"executable": "python.exe"}
+- 2026-12-03T08:03:25.275937+00:00 #51476 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:03:42.854502+00:00 #51477 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T08:04:06.895085+00:00 #51478 command_started: {"executable": "python.exe"}
+- 2026-12-03T08:04:20.633311+00:00 #51479 handoff: {"digest": "b0d1882518114ea354a40786288dea8b474bddd3edfbac4f8a9dd8930534cc24", "files_observed": 9148}
+- 2026-12-03T08:04:23.165776+00:00 #51480 closed: {}
+- 2026-12-03T08:04:58.812999+00:00 #51481 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:06:02.950958+00:00 #51482 command_started: {"executable": "python.exe"}
+- 2026-12-03T08:06:18.335917+00:00 #51483 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:07:33.868211+00:00 #51484 handoff: {"digest": "029dced3e75aee9647bd6867807707d49c91d93ee34a1f797f772d64038463b9", "files_observed": 9148}
+- 2026-12-03T08:07:38.749723+00:00 #51485 closed: {}
+- 2026-12-03T08:20:35.521179+00:00 #51486 started: {"files_observed": 9148}
+- 2026-12-03T08:20:59.230383+00:00 #51487 command_started: {"executable": "python.exe"}
+- 2026-12-03T08:21:10.703739+00:00 #51488 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:21:32.687247+00:00 #51489 handoff: {"digest": "5fb0844a7dbc9c340b0ff35d8e64f42db2f5cb447f6b7a6ff60ef18b671df24d", "files_observed": 9148}
+- 2026-12-03T08:21:35.028622+00:00 #51490 closed: {}
+- 2026-12-03T08:27:07.981976+00:00 #51491 started: {"files_observed": 9148}
+- 2026-12-03T08:27:08.004993+00:00 #51492 started: {"files_observed": 9148}
+- 2026-12-03T08:27:31.200952+00:00 #51493 command_started: {"executable": "powershell"}
+- 2026-12-03T08:27:38.677112+00:00 #51494 command_started: {"executable": "python.exe"}
+- 2026-12-03T08:27:43.381620+00:00 #51495 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:27:55.488621+00:00 #51496 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:28:09.435901+00:00 #51497 command_started: {"executable": "powershell"}
+- 2026-12-03T08:28:21.063037+00:00 #51498 command_finished: {"exit_code": 1, "changed": []}
+- 2026-12-03T08:28:33.922786+00:00 #51499 handoff: {"digest": "503f47306b307e07f2fd2040d0e61c2c9ddf34b297359d6dbd35b031b6b6cb65", "files_observed": 9148}
+- 2026-12-03T08:28:44.129660+00:00 #51500 command_started: {"executable": "powershell"}
+- 2026-12-03T08:29:06.145891+00:00 #51501 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:29:32.802459+00:00 #51502 handoff: {"digest": "464c979951c4eeb8e411e8bd2ed079c058a57d9f1f47402a1dd8dc3714dce1a6", "files_observed": 9148}
+- 2026-12-03T08:29:37.052481+00:00 #51503 command_started: {"executable": "powershell"}
+- 2026-12-03T08:29:37.759352+00:00 #51504 command_started: {"executable": "python.exe"}
+- 2026-12-03T08:29:45.035011+00:00 #51505 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:29:47.761387+00:00 #51506 handoff: {"digest": "a0af2810b8e753d7a5f648ef9166ccc19a65580cb2633e0f85f8ecaf538f95a0", "files_observed": 9148}
+- 2026-12-03T08:29:49.716512+00:00 #51507 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:29:50.401069+00:00 #51508 closed: {}
+- 2026-12-03T08:31:01.526475+00:00 #51509 started: {"files_observed": 9148}
+- 2026-12-03T08:31:12.710577+00:00 #51510 command_started: {"executable": "python.exe"}
+- 2026-12-03T08:31:24.805524+00:00 #51511 command_finished: {"exit_code": 0, "changed": []}
+- 2026-12-03T08:31:36.215032+00:00 #51512 handoff: {"digest": "0c95f5c6cb15c386c69c962b023cd880576f5d8962de88b6a5e8712b9e2f807c", "files_observed": 9148}
+- 2026-12-03T08:31:47.462339+00:00 #51513 closed: {}
+- 2026-12-03T08:43:24.354388+00:00 #51514 started: {"files_observed": 9148}
