@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from uuma.observatory.adapters.scholar_catalog import _job_bucket
+from uuma.observatory.adapters.scholar_catalog import _job_bucket, _resolved_profile_failure
 
 
 @pytest.mark.parametrize(
@@ -39,3 +39,22 @@ def test_scholar_job_counts_distinguish_blockers(status, parent, identity, sched
         """, (status, parent, time, time)).fetchone()
         paper = conn.execute("SELECT ? AS identity_status", (identity,)).fetchone()
     assert _job_bucket(job, paper, now) == expected
+
+
+
+@pytest.mark.parametrize(
+    ("kind", "status", "file_id", "parse_id", "profiles", "resolved"),
+    [
+        ("BUILD_PROFILE", "FAILED_TERMINAL", "f1", "r1", {("p1", "f1", "r1")}, True),
+        ("BUILD_PROFILE", "FAILED_TERMINAL", "f1", "r1", {("p1", "f1", "r2")}, False),
+        ("BUILD_PROFILE", "FAILED_TERMINAL", "f1", None, {("p1", "f1", "r1")}, False),
+        ("BUILD_PROFILE", "NEEDS_HUMAN", "f1", "r1", {("p1", "f1", "r1")}, False),
+        ("SKELETON", "FAILED_TERMINAL", "f1", "r1", {("p1", "f1", "r1")}, False),
+    ],
+)
+def test_resolved_profile_failure_requires_exact_current_source(
+    kind, status, file_id, parse_id, profiles, resolved
+):
+    job = {"kind": kind, "status": status, "paper_id": "p1",
+           "file_version_id": file_id, "parse_run_id": parse_id}
+    assert _resolved_profile_failure(job, profiles) is resolved

@@ -124,6 +124,14 @@ def _job_bucket(job: sqlite3.Row, paper: sqlite3.Row, observed_at: str) -> str |
     return "held"
 
 
+def _resolved_profile_failure(job: sqlite3.Row, profiles: set[tuple]) -> bool:
+    return bool(
+        job["status"] == "FAILED_TERMINAL" and job["kind"] == "BUILD_PROFILE"
+        and job["file_version_id"] and job["parse_run_id"]
+        and (job["paper_id"], job["file_version_id"], job["parse_run_id"]) in profiles
+    )
+
+
 def catalog_progress(conn: sqlite3.Connection) -> dict[str, Any]:
     """Count recorded milestones per paper and unfinished jobs per stage."""
     observed_at = datetime.now(UTC).isoformat()
@@ -164,6 +172,9 @@ def catalog_progress(conn: sqlite3.Connection) -> dict[str, Any]:
         if kind in DEEP_STAGES:
             deep_requested.add(job["paper_id"])
         bucket = _job_bucket(job, paper, observed_at)
+        if _resolved_profile_failure(job, profiles):
+            # A profile for the exact source resolves this historical failure.
+            continue
         if bucket:
             statuses[kind][bucket] += 1
 
