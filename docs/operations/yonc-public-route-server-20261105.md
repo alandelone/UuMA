@@ -2,7 +2,7 @@
 
 Updated: 2026-11-05. Public entry: <https://yonc.95963210.xyz/>.
 
-## Current route
+## Route observed on 2026-11-05
 
 The server Cloudflare connector now publishes `yonc.95963210.xyz` directly to
 `http://127.0.0.1:8766` on the server. Its received configuration version 10 includes
@@ -19,7 +19,7 @@ The dashboard at <https://dash.95963210.xyz/> runs as `cluster-dashboard.service
 Its configuration is `/home/alandelone/services/dashboard/services.yaml` on the server.
 Only the Yonc entry was updated:
 
-| Setting | Current value |
+| Setting | Value observed on 2026-11-05 |
 | --- | --- |
 | Display name | Graph App (Yonc) |
 | Host node | Ubuntu Server |
@@ -46,5 +46,5 @@ remained at version 128 with 691 nodes and its existing database identity.
 For a later rollback, first inspect the current configuration for subsequent edits.
 Restore only the reviewed Yonc entry if needed; do not overwrite newer unrelated
 configuration or restore an old monitoring database. Reverting the monitor entry does
-not revert Cloudflare routing. A workstation forward is not part of the current public
-route. This change does not certify unrelated services or advance the mission gate.
+not revert Cloudflare routing. A workstation forward was not part of the public route at this verification.
+Inspect the active connector and service configuration before a later change. This change does not certify unrelated services or advance the mission gate.

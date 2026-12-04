@@ -19,7 +19,8 @@ or deployment.
 ## Git and availability
 
 The initial copy verified 684 files, preserved the complete repository and passed
-`git fsck --full`. NAS HEAD is `17bc7e9901b9f4822af1e23ef3bdb4a443e41115`, based on
+`git fsck --full`. At the 2026-10-22 verification, NAS HEAD was
+`17bc7e9901b9f4822af1e23ef3bdb4a443e41115`, based on
 `fc383b9bea317d4db66c5135be822f8649fa113b`. No push was performed.
 The one follow-up source change resolves the legacy bridge's paths from its workspace
 and requires a token from the environment; that legacy receiver was never started.
@@ -35,4 +36,5 @@ Private copy, configuration backup and verification receipts are in
 Windows Git trusts only this exact NAS repository through an explicit safe.directory
 entry, because SMB reports the server owner SID. No wildcard trust was added.
 A repeat full Git check over SMB exceeded30seconds; the same check passed locally
-on the server against the identical NAS directory, whose working tree is clean.
+on the server against the identical NAS directory, whose working tree was clean at that time.
+Before working or rolling back, inspect its current status and coordinate the single writer.

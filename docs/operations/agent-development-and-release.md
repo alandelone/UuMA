@@ -218,7 +218,7 @@ Keep parser-only artifact reuse separate from private manual requests. Per-paper
 
 ## Scholar Catalog worker-only runtime override (2026-10-30)
 
-The workstation currently has two fixed-release manifests under
+On 2026-10-30, the workstation had two fixed-release manifests under
 `.uuma-local/scholar-catalog-runtime/` in the UuMA project:
 
 - `active-release.json` supplies Catalog Web, the configured native Catalog MCP launcher,
