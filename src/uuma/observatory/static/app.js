@@ -629,7 +629,7 @@
         const status = pdfStatus[item.status] || item.status;
         const outcome = item.result ? (pdfStatus[item.result] || item.result) : '';
         const attempts = (Array.isArray(item.search_attempts) ? item.search_attempts : [])
-          .map(a => `${a.provider || '来源'}: ${a.outcome || '未知'}`).join('；');
+          .map(a => `${a.provider || '来源'}${a.url ? ` (${a.url})` : ''}: ${a.outcome || '未知'}${a.http_status ? ` HTTP ${a.http_status}` : ''}`).join('；');
         const candidates = (Array.isArray(item.candidates) ? item.candidates : [])
           .map(c => `${c.url || '候选'}: ${c.outcome || '未知'}`).join('；');
         const due = ['RETRY_WAIT', 'RESOURCE_WAIT'].includes(item.status) && item.available_at
