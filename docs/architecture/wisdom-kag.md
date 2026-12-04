@@ -1,5 +1,13 @@
 # Wisdom-Oldman hybrid KAG architecture
 
+> **Deployment scope:** The Windows Docker bootstrap, local compose recovery and idle-stop
+> procedures below describe the earlier workstation configuration. The later server wiring uses
+> a separately managed Bridge and shared OpenSPG service; it explicitly does not use the
+> workstation compose file. Consult the [server wiring record](wisdom-cpu-server-wiring.zh-CN.md)
+> and [agent release runbook](../operations/agent-development-and-release.md), then verify the
+> current unit, owner, environment and release before operating. Do not recreate a workstation
+> knowledge database or receiver for a migrated owner.
+
 Status: implementation contract  
 Backend baseline: OpenSPG/KAG v0.8.0
 
@@ -76,7 +84,7 @@ file only if no key is already in its environment. The key is passed to the brid
 being copied into Hermes YAML, the compose file, logs, or `wisdom.db`. A missing key causes an
 explicit KAG fallback rather than a misleading successful retrieval.
 
-## Runtime bootstrap
+## Historical Windows runtime bootstrap
 
 The supported Windows bootstrap is `deploy/kag/bootstrap.ps1`. It downloads the official OpenSPG
 compose definition, pins the KAG toolkit to v0.8.0, creates an isolated bridge environment, downloads
