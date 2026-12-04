@@ -341,8 +341,10 @@ def install(
         "settings_initialization": settings_receipt,
         "activated": False,
     }
-    evidence = repository / "docs/reviews/honc-architecture-2026-10-13/live-installation-v1.json"
-    evidence.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    evidence = backup / "installation-receipt.json"
+    result["installation_receipt"] = str(evidence)
+    with evidence.open("x", encoding="utf-8") as output:
+        json.dump(result, output, ensure_ascii=False, indent=2)
     return result
 
 

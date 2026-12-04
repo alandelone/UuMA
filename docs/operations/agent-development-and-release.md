@@ -68,6 +68,15 @@ RSTV4、Yonc Graph、eSchematic 保持各自仓库；从当前组件配置核实
 不要直接切整个脏工作区、盲目 merge/cherry-pick 全分支，或让旧迁移快照覆盖后续修复。
 生产曾包含未提交但已有摘要的保留改动；commit 相同也不能证明部署内容相同。
 
+## Honc 旧安装入口回执
+
+源码中的 `uuma.honc.life_setup` 将每次安装回执保存在该次
+`.uuma-local/honc-deployment-backups/<id>/installation-receipt.json`，
+返回结果中的 `installation_receipt` 指出路径。旧版会覆写
+`docs/reviews/honc-architecture-2026-10-13/live-installation-v1.json`；
+该文件是历史验收记录，不作为新安装的输出目标。当前生产 Honc 在服务器，
+是否适用该旧工作站安装入口须先按本手册核对实际发布版本和范围。
+
 ## 3. 日常开发与 Git
 
 默认在工作站改源码，SSH 用于读取服务器和手动部署。需要远程编辑时使用开发副本，
