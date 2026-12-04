@@ -1,5 +1,9 @@
 # Writing Studio 启动与恢复
 
+> **2026-10-21 修复记录：** 下述端口、任务、数据库内容、路径和验证结果均为当时的
+> 观察，不代表当前部署或当前库状态。操作前先确认实际任务、运行版本和数据库归属，
+> 并参照 [发布与恢复规则](operations/agent-development-and-release.md)。
+
 2026-10-21 修复：3000 前端与 8874 Studio API 均已恢复，8875 文献主界面保持运行。
 
 ## 原因与修复
@@ -17,15 +21,16 @@
 
 打开 [Writing Studio](http://127.0.0.1:3000/)，或从
 [Scholar](http://127.0.0.1:8875/) 的“论文工作台”进入。
-当前正式库没有 Track／Manuscript，工作台显示真实空态；没有为验证而创建研究或稿件。
+当时正式库没有 Track／Manuscript，工作台显示空态；没有为该次验证创建研究或稿件。
 
 安装／更新启动任务：
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/install-writing-studio-services.ps1
-Start-ScheduledTask -TaskName 'UuMA Writing Studio Api'
-Start-ScheduledTask -TaskName 'UuMA Writing Studio Web'
 ```
+
+安装会保留原先明确禁用的任务状态。仅在已确认服务归属、维护范围和任务未被有意
+禁用时，才按需启动相应任务；不要为了重复历史验证而启动或重启服务。
 
 前端源码变动后在 `writing-studio` 执行 `npm run build`，再安排仅 Web 服务的维护更新。
 当前运行中的正式构建不应被不相关任务覆盖。安装会备份已有任务定义并保留明确禁用状态。

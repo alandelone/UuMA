@@ -1,5 +1,10 @@
 # Windows agent service recovery
 
+> The recovery observations below are dated 2026-10-19 through 2026-10-21; the Wisdom
+> tunnel instruction was added later. They do not establish the current task definitions,
+> deployed watchdog contents, listening processes or database owner. Inspect those first and
+> follow the [agent release runbook](operations/agent-development-and-release.md) before changes.
+
 Writing Studio 的 3000 前端与 8874 API 自 2026-10-21 起由独立登录任务管理，
 包括子进程退出后自动恢复；见 [Writing Studio 启动与恢复](writing-studio-service-recovery.md)。
 
@@ -42,15 +47,22 @@ The installer preserves intentionally disabled active tasks. To deploy the saved
 `%LOCALAPPDATA%/hermes/gateway-service/Hermes_MultiService_Watchdog.ps1` after
 preserving any local changes to that deployed file.
 
-For a Windows-only read-only health check in a PowerShell process with script
-execution enabled:
+For a Windows-only diagnostic in a PowerShell process with script execution enabled, the
+following checks names present in the repository watchdog. `-DryRun` skips recovery actions,
+but the script may create its log directory and may write a pause message to its log. Inspect
+the actual deployed watchdog separately; it can differ from the repository copy:
 
 ```powershell
 & .\deploy\windows\Hermes_MultiService_Watchdog.ps1 -DryRun -ServiceName @(
     "Scholar Web", "UuMA Observatory", "Live Agent (Voice UI & Runtime)",
-    "AntiGravity Telegram Bridge"
+    "Wisdom Knowledge Graph"
 )
 ```
+
+The script silently skips unknown `-ServiceName` values. The former `AntiGravity Telegram
+Bridge` is absent from this repository's service list, so including that old name does not
+check its status. Confirm that each requested name appears in the output; a port-only check
+does not by itself prove the listener's identity or correct application behavior.
 
 ## Verification and limits
 
@@ -64,8 +76,9 @@ listeners and dispatching their startup tasks. Scholar returned HTTP 200 and a
 new listener; Live Agent rebuilt successfully, retained Gemini mode and started a
 new deployment with both ports available. Repeating the Live task while healthy
 completed with code 0 and reused the existing stack. Observatory returned HTTP 200.
-The Windows reporter then showed 14 UP and the direct bridge DOWN, which is its
-expected intentionally paused state. The shared watchdog reports that item PAUSED.
+At the time of that repair the Windows reporter showed 14 UP and the direct bridge DOWN.
+That historical observation predates removal of the direct bridge from the watchdog; it is
+not a claim that the current watchdog reports that item.
 
 No host reboot, speech/model inference, or Ubuntu 5050 deployment was performed.
 The Windows-hosted Debian WSL dependency was used for Live Agent. Existing Live

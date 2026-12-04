@@ -1,5 +1,9 @@
 # Forge Lab commands on Hermes
 
+> This describes the repository plugin and its migration-era verification, not a live
+> Telegram menu or deployment check. Inspect the actual Forge release and registered menu
+> before acting; see the [agent development and release runbook](operations/agent-development-and-release.md).
+
 The former AntiGravity bridge's local-command concept now runs inside Hermes
 `forge-lab-bot`. AntiGravity Bridge stays disabled, and Hermes remains the sole
 Telegram receiver. Commands are registered as a Forge-only plugin, rather than
