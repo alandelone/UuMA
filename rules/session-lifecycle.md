@@ -2,6 +2,19 @@
 
 Use the repository virtual environment. Commands below are relative to the repository root.
 
+The `uuma` package must be importable in that interpreter. After the normal editable install
+(`python -m pip install -e ".[dev]"`), it is available from the checkout. If the existing
+virtual environment lacks that install, add this checkout's `src` to `PYTHONPATH` for the
+session before the commands below. For example, from the repository root in PowerShell:
+
+```powershell
+$env:PYTHONPATH = (Join-Path (Get-Location) "src") + [IO.Path]::PathSeparator + $env:PYTHONPATH
+.venv/Scripts/python.exe -c "import uuma.session; print(uuma.session.__file__)"
+```
+
+Confirm the printed path belongs to the intended checkout, especially with multiple worktrees.
+In Git Bash use `export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"`.
+
 1. Start: `.venv/Scripts/python.exe -m uuma.session start`.
    If an unfinished session exists, use `resume`, read the handoff and progress, and continue it.
 2. Execute shell work through `.venv/Scripts/python.exe -m uuma.session run -- COMMAND ARGS`.

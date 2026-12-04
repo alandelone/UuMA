@@ -16,7 +16,8 @@ Check the actual service configuration and release before changing or deploying 
 ## Development
 
 Repository work uses the executable session journal described in
-[`rules/session-lifecycle.md`](rules/session-lifecycle.md). With the project Python, run
+[`rules/session-lifecycle.md`](rules/session-lifecycle.md). Make this checkout importable using
+the editable install below or that guide's `PYTHONPATH` setup. With the project Python, run
 `python -m uuma.session start` (or `resume`), execute commands through
 `python -m uuma.session run -- COMMAND ARGS`, then supply a structured `handoff` and run `close`.
 The close gate rejects missing or stale handoffs and returns exit code 2. Command outcomes and
