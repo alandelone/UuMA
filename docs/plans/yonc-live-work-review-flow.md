@@ -1,5 +1,11 @@
 # YONC 背景派工與待驗收流程
 
+> **規劃與實作範圍：**本頁前半記錄期望流程，不代表每項介面或主動提醒已實現。
+> 第一版的已知範圍與後續項目列於文末，操作入口見 [Live Work 說明](../operations/live-work-loop.md)。
+> 目前 UuMA 程式以 Graph 節點和 assignment 狀態投影出 `WAITING_ASYNC`、
+> `REVIEW_NEEDED` 等畫面狀態；不要把這些名稱直接當作 Graph 資料庫狀態。
+> 實際行為與部署版本分別查 [LiveWorkLoop](../../src/uuma/live_work.py) 和執行服務。
+
 原始流程紀錄 · 2026 年 12 月 1 日
 
 當使用者問「我現在應該做什麼？」，Live Agent 從 Project Graph 找到符合當前情境、可推進的 Action。這可以是 L5 Nano-Action，也可以是可直接執行的葉節點 L4。一條工作線需要等待時，使用者可以先做另一條線的事。原線收到結果後，使用者可以選擇何時回去驗收。

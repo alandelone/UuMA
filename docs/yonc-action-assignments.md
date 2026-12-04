@@ -1,5 +1,10 @@
 # Yonc Action assignment backend
 
+> **Recorded batch, 2026-10-20:** This page preserves the assignment contract and that batch's
+> scope. Statements that UI changes or human execution were deferred describe that batch, not
+> every later Yonc or Live Work release. For later flow see [Live Work](operations/live-work-loop.md);
+> inspect current Graph and UuMA source and the deployed release for current behavior.
+
 User decision, 2026-10-20: allocate one existing, already decomposed leaf Action to one
 executor. Reusing another author's documents records sources, not additional executors.
 An Agent delivers work for user review. **All project acceptance is by the user.** There
