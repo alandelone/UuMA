@@ -528,7 +528,12 @@
     try {
       const item = await fetchScholarCatalogItem();
       const panel = inspectorBody.querySelector('.scholar-catalog');
-      if (panel) panel.outerHTML = renderScholarCatalogProgress(item.payload);
+      if (panel) {
+        const pdfDetailsOpen = panel.querySelector('.scholar-pdf-details')?.open;
+        panel.outerHTML = renderScholarCatalogProgress(item.payload);
+        const pdfDetails = inspectorBody.querySelector('.scholar-pdf-details');
+        if (pdfDetails && pdfDetailsOpen) pdfDetails.open = true;
+      }
     } catch (err) {
       scholarCatalogRefreshFailed = true;
       updateScholarCatalogFreshness();
@@ -603,6 +608,40 @@
         </div>`;
     }).join('');
 
+    const pdfPapers = [...(progress.pdf_acquisition?.papers || [])].sort((a, b) =>
+      Number(Boolean(b.browser.length || b.searches.length)) - Number(Boolean(a.browser.length || a.searches.length)));
+    const pdfStatus = {
+      QUEUED: '浏览器等待调度', RUNNING: '处理中', WAITING_HUMAN: '等待人工',
+      UNOBTAINABLE: '出版社未取得', COMPLETED: '浏览器报告完成，PDF 尚未核验',
+      ABORTED: '已停止', FAILED: '浏览器失败', READY: '等待调度',
+      RETRY_WAIT: '等待重试', RESOURCE_WAIT: '等待资源', FAILED_TERMINAL: '搜索失败',
+      CANCELLED: '已取消', SUCCEEDED: '搜索步骤已执行',
+      NO_VERIFIED_REPOSITORY_PDF: '本轮未找到可核验的仓库 PDF',
+      SEARCH_INCOMPLETE: '搜索未完成', BROWSER_QUEUED: '已交给浏览器',
+    };
+    const pdfDetails = pdfPapers.map(paper => {
+      const browser = paper.browser.map(item => {
+        const status = pdfStatus[item.status] || item.status;
+        const reason = item.reason || item.code || '';
+        return `<li>${escapeHtml(item.collection)}（${escapeHtml(item.collection_status)}）：${escapeHtml(status)}${reason ? ` · ${escapeHtml(reason)}` : ''}</li>`;
+      }).join('');
+      const searches = paper.searches.map(item => {
+        const status = pdfStatus[item.status] || item.status;
+        const outcome = item.result ? (pdfStatus[item.result] || item.result) : '';
+        const attempts = (Array.isArray(item.search_attempts) ? item.search_attempts : [])
+          .map(a => `${a.provider || '来源'}: ${a.outcome || '未知'}`).join('；');
+        const candidates = (Array.isArray(item.candidates) ? item.candidates : [])
+          .map(c => `${c.url || '候选'}: ${c.outcome || '未知'}`).join('；');
+        const due = ['RETRY_WAIT', 'RESOURCE_WAIT'].includes(item.status) && item.available_at
+          ? `可重试时间 ${item.available_at}` : '';
+        const evidence = [outcome, item.error_code, due, attempts, candidates].filter(Boolean).join(' · ');
+        return `<li>${escapeHtml(item.collection)}（${escapeHtml(item.collection_status)}）：${escapeHtml(status)}${evidence ? ` · ${escapeHtml(evidence)}` : ''}</li>`;
+      }).join('');
+      const identity = paper.identity_status ? `PDF 身份：${paper.identity_status}` : '尚无登记的 PDF';
+      return `<li><strong>${escapeHtml(paper.title)}</strong>${paper.doi ? ` · ${escapeHtml(paper.doi)}` : ''}
+        <div>${escapeHtml(identity)}</div><ul>${browser}${searches || (!browser ? '<li>没有记录的获取任务</li>' : '')}</ul></li>`;
+    }).join('');
+
     return `
       <section class="detail-block scholar-catalog">
         ${title}
@@ -626,6 +665,8 @@
         </div>
         <p class="scholar-catalog-note">进度条按主库论文计。受阻、等待和处理状态按任务计。</p>
         <div class="scholar-catalog-stages">${rows}</div>
+        ${progress.pdf_acquisition ? `<details class="scholar-catalog-blockers scholar-pdf-details"><summary>未核验 PDF 的论文与获取记录（${count(pdfPapers.length)} 篇）</summary>
+          ${pdfDetails ? `<ul>${pdfDetails}</ul>` : '<p>没有未核验的论文。</p>'}</details>` : ''}
         <dl class="scholar-catalog-details">
           <div><dt>衍生记录隔离</dt><dd>${count(progress.quarantined)} 篇</dd></div>
           <div><dt>尚无 PDF</dt><dd>${count(progress.without_pdf)} 篇</dd></div>

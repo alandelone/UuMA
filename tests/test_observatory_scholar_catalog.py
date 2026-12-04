@@ -1,10 +1,15 @@
+import json
 import sqlite3
 from contextlib import closing
 from datetime import UTC, datetime
 
 import pytest
 
-from uuma.observatory.adapters.scholar_catalog import _job_bucket, _resolved_profile_failure
+from uuma.observatory.adapters.scholar_catalog import (
+    _job_bucket,
+    _pdf_acquisition,
+    _resolved_profile_failure,
+)
 
 
 @pytest.mark.parametrize(
@@ -58,3 +63,40 @@ def test_resolved_profile_failure_requires_exact_current_source(
     job = {"kind": kind, "status": status, "paper_id": "p1",
            "file_version_id": file_id, "parse_run_id": parse_id}
     assert _resolved_profile_failure(job, profiles) is resolved
+
+
+def test_pdf_acquisition_distinguishes_browser_receipts_from_search_results():
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.row_factory = sqlite3.Row
+        conn.executescript("""
+            CREATE TABLE papers(paper_id TEXT, title TEXT, doi TEXT);
+            CREATE TABLE collections(collection_id TEXT, name TEXT, status TEXT);
+            CREATE TABLE browser_acquisition_requests(paper_id TEXT,request_id TEXT,status TEXT,
+                error_json TEXT,updated_at TEXT,collection_id TEXT);
+            CREATE TABLE acquisition_jobs(paper_id TEXT,job_id TEXT,status TEXT,rule_version TEXT,
+                input_json TEXT,result_json TEXT,last_error_code TEXT,last_error_detail TEXT,
+                available_at TEXT,collection_id TEXT,job_type TEXT,updated_at TEXT);
+            INSERT INTO papers VALUES('p1','Needs PDF','10.1/a'),('p2','Verified','10.1/b');
+            INSERT INTO collections VALUES('c1','Active collection','ACTIVE'),('c2','Paused collection','PAUSED');
+            INSERT INTO browser_acquisition_requests VALUES('p1','r1','COMPLETED',NULL,'2026-01-01','c1');
+            INSERT INTO browser_acquisition_requests VALUES('p1','r2','UNOBTAINABLE',
+                '{"scope":"publisher_download","code":"USER_SKIPPED_PUBLISHER"}','2026-01-02','c2');
+        """)
+        failure = {"status": "SEARCH_INCOMPLETE", "search_attempts": [
+            {"provider": "public-index", "outcome": "RATE_LIMIT", "http_status": 429},
+        ]}
+        for job, updated, detail in [("old", "2026-01-01", "{}"),
+                                     ("current", "2026-01-02", json.dumps(failure))]:
+            conn.execute("INSERT INTO acquisition_jobs VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", (
+                "p1", job, "RETRY_WAIT", "public-repository-v3", '{"browser_request_id":"r1"}',
+                None, "REPOSITORY_SEARCH_RETRY", detail, "2026-01-03", "c1", "LOCATE_PDF", updated,
+            ))
+        papers = {"p1": {"quarantined": False, "identity_status": None},
+                  "p2": {"quarantined": False, "identity_status": "VERIFIED"}}
+        result = _pdf_acquisition(conn, papers)
+    assert len(result["papers"]) == 1
+    paper = result["papers"][0]
+    assert {row["status"] for row in paper["browser"]} == {"COMPLETED", "UNOBTAINABLE"}
+    assert paper["searches"][0]["job_id"] == "current"
+    assert paper["searches"][0]["result"] == "SEARCH_INCOMPLETE"
+    assert paper["searches"][0]["search_attempts"][0]["outcome"] == "RATE_LIMIT"

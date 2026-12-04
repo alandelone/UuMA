@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from collections import Counter
 from datetime import UTC, datetime
@@ -132,6 +133,63 @@ def _resolved_profile_failure(job: sqlite3.Row, profiles: set[tuple]) -> bool:
     )
 
 
+def _pdf_acquisition(conn: sqlite3.Connection, papers: dict[str, sqlite3.Row]) -> dict[str, Any]:
+    """Expose the current browser and search evidence for papers without a verified PDF."""
+    missing = {key: row for key, row in papers.items()
+               if not row["quarantined"] and row["identity_status"] != "VERIFIED"}
+    items = {row["paper_id"]: {"paper_id": row["paper_id"], "title": row["title"],
+                               "doi": row["doi"], "identity_status": missing[row["paper_id"]]["identity_status"],
+                               "browser": [], "searches": []}
+             for row in conn.execute("SELECT paper_id,title,doi FROM papers") if row["paper_id"] in missing}
+    def decoded(value: str | None) -> dict[str, Any]:
+        try:
+            parsed = json.loads(value or "{}")
+            return parsed if isinstance(parsed, dict) else {}
+        except (ValueError, TypeError):
+            return {}
+
+    for row in conn.execute("""SELECT r.paper_id,r.request_id,r.status,r.error_json,r.updated_at,
+                                      c.collection_id,c.name AS collection,c.status AS collection_status
+                               FROM browser_acquisition_requests r
+                               JOIN collections c ON c.collection_id=r.collection_id
+                               ORDER BY r.updated_at DESC"""):
+        if row["paper_id"] not in items:
+            continue
+        error = decoded(row["error_json"])
+        items[row["paper_id"]]["browser"].append({
+            "request_id": row["request_id"], "status": row["status"],
+            "collection": row["collection"], "collection_status": row["collection_status"],
+            "code": error.get("code"), "scope": error.get("scope"),
+            "reason": error.get("reason"), "updated_at": row["updated_at"],
+        })
+    seen: set[tuple[str, str]] = set()
+    for row in conn.execute("""SELECT j.paper_id,j.job_id,j.status,j.rule_version,j.input_json,
+                                      j.result_json,j.last_error_code,j.last_error_detail,j.available_at,
+                                      c.collection_id,c.name AS collection,c.status AS collection_status
+                               FROM acquisition_jobs j JOIN collections c ON c.collection_id=j.collection_id
+                               WHERE j.job_type='LOCATE_PDF' ORDER BY j.updated_at DESC,j.job_id DESC"""):
+        paper_id = row["paper_id"]
+        if paper_id not in items:
+            continue
+        source = decoded(row["input_json"])
+        key = (paper_id, source.get("browser_request_id") or row["collection_id"])
+        if key in seen:
+            continue
+        seen.add(key)
+        result = decoded(row["result_json"])
+        failure = decoded(row["last_error_detail"])
+        evidence = result if result.get("search_attempts") or result.get("candidates") else failure
+        items[paper_id]["searches"].append({
+            "job_id": row["job_id"], "request_id": source.get("browser_request_id"),
+            "status": row["status"], "result": result.get("status") or failure.get("status"),
+            "error_code": row["last_error_code"], "available_at": row["available_at"],
+            "collection": row["collection"], "collection_status": row["collection_status"],
+            "search_attempts": evidence.get("search_attempts", []),
+            "candidates": evidence.get("candidates", []),
+        })
+    return {"papers": sorted(items.values(), key=lambda item: (item["title"].casefold(), item["paper_id"]))}
+
+
 def catalog_progress(conn: sqlite3.Connection) -> dict[str, Any]:
     """Count recorded milestones per paper and unfinished jobs per stage."""
     observed_at = datetime.now(UTC).isoformat()
@@ -219,6 +277,7 @@ def catalog_progress(conn: sqlite3.Connection) -> dict[str, Any]:
         "total_papers": len(papers),
         "active_papers": len(active),
         "quarantined": len(papers) - len(active),
+        "pdf_acquisition": _pdf_acquisition(conn, papers),
         "stages": [
             {"kind": kind,
              "completed": (
