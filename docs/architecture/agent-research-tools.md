@@ -145,7 +145,9 @@ Deep Research 按长任务处理。短轮询超时表示结果尚未取得，保
 
 ## 7. 持久化及权限
 
-复用 `uuma.db` 的 Run 和 ChatGPT 请求队列；未来工具的执行控制也遵循该边界。
+Run 由控制平面管理；ChatGPT 请求队列的数据库取决于部署配置。远程 Control 模式默认使用
+独立的 `desktop/chatgpt.db`，显式路径可覆盖；旧本地模式使用 `uuma.db`。
+以 [Bridge 路径选择实现](../../src/uuma/chatgpt_bridge.py) 和实际服务配置为准。
 `wisdom.db` 保存主题、问题、Orbit、资料、知识、文档版本，以及语义化的调用关联和用量。
 两个库通过标识关联，不合并、不跨库联表；Hermes `state.db` 仅承担 Hermes 会话。
 KAG 保持可重建投影。

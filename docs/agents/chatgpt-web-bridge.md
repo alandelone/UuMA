@@ -22,12 +22,16 @@ are separate from the bridge's existing ability to execute an explicitly submitt
 The MCP client derives identity from each Hermes profile. The service repeats the permission check
 and requires a current UuMA Run owned by that identity. A request cannot select another agent's
 account or conversation. These are policy ceilings: an account can only use capabilities found by
-its most recent verification and any capability explicitly confirmed by the user. The current
-`main` account is ready for chat, search, and deep research.
+its most recent verification and any capability explicitly confirmed by the user. Account readiness
+is time-dependent; inspect the current bridge state before use.
 
 ## Runtime
 
-The loopback service owns a durable queue in `uuma.db` and a human dashboard on port 8787. An
+The loopback service owns a durable queue and a human dashboard, defaulting to port 8787.
+The [database-path selector](../../src/uuma/chatgpt_bridge.py) uses an explicit
+`UUMA_CHATGPT_DATABASE_PATH` if configured; otherwise remote Control mode uses
+`<UUMA_DATA_DIR>/desktop/chatgpt.db`, while the legacy local mode uses `uuma.db`.
+Verify the actual service environment and owner before inspecting or backing up a database. An
 account can use either its isolated Playwright browser or the UuMA Chrome extension in an existing
 Chrome profile. Isolated browser profiles live under
 `%LOCALAPPDATA%\UuMA\chatgpt-bridge\profiles`; the extension uses the already signed-in Chrome
@@ -65,8 +69,10 @@ user verifies that the selected account has it. Extension-based Deep Research us
 `/Deepresearch` composer command so it does not depend on the changing internal markup of the `+`
 tools menu.
 
-The installer backs up `uuma.db`, every affected Hermes configuration, and any pre-existing managed
-skill before applying additive tables and profile changes. It installs a limited-user on-demand
+The original installation procedure backed up `uuma.db`, every affected Hermes configuration, and any pre-existing managed
+skill before applying additive tables and profile changes. For a migrated or remote-control setup,
+verify the selected bridge database and backup procedure against the active deployment; do not
+assume the legacy local database owns the queue. The installer installs a limited-user on-demand
 task with no logon trigger, repeating watchdog, or automatic failure restart. Installation leaves
 it stopped unless `-StartNow` is supplied. The first bridge tool call starts the task and waits up
 to 30 seconds for it to become ready. For an account routed through an existing Chrome profile, the
