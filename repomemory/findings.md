@@ -1,5 +1,12 @@
 # Findings
 
+> **Source-path clarification:** In the historical Scholar Catalog runtime entry in this file,
+> `scripts/start-catalog-reading-worker.ps1` and `scripts/install-catalog-reading-task.ps1`
+> refer to the sibling RSTV4 repository, not UuMA. The current tracked files are
+> [start-catalog-reading-worker.ps1](../../RSTV4/scripts/start-catalog-reading-worker.ps1) and
+> [install-catalog-reading-task.ps1](../../RSTV4/scripts/install-catalog-reading-task.ps1).
+> Historical test and release claims remain time-bound; inspect current source and release.
+
 ## 2026-10-25 fresh Scholar parser dependency startup exceeds its preflight window
 
 Confirmed nested-device gap after the controlled same-job retry: five-page

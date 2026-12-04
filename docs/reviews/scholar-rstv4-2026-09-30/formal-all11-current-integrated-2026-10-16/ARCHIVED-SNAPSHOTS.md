@@ -3,3 +3,9 @@
 The 92 archived action snapshots are available in [the original acceptance ZIP](../all11-current-integrated-2026-10-16.zip) under `evidence/scholar-all11-context-v2/action-*-all110.json`. Each archived snapshot keeps its original member path, byte count, and SHA-256 from [the acceptance manifest](manifest.json).
 
 To inspect an archived snapshot, open the ZIP and use the path listed in the manifest. For a complete unpacked copy, extract the ZIP into a separate directory.
+
+The manifest records paths relative to the extracted acceptance package. The 92 action files
+are no longer present at those paths in the UuMA working tree. Tools that verify the manifest by
+opening ordinary files must run against a complete extracted copy of the ZIP. The manifest inside
+the ZIP and the manifest alongside this guide have the same recorded content. Other evidence in
+the working tree continues to have its own original paths.
