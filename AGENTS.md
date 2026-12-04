@@ -12,6 +12,14 @@ the final response. Missing or stale handoff blocks this managed session's compl
 Stages move in one direction: discovery -> design -> execution -> verification -> complete. Only the
 Orchestrator or user review boundary may approve a gate transition.
 
+## Documentation and historical code
+
+Start with [the documentation index](docs/README.md). Treat dated plans, review receipts,
+archived code and CodeGraph results under `docs/reviews/` as historical evidence, not current
+implementation. Resolve symbols against the owning repository current source and verify runtime
+state against the running service. Default ripgrep searches exclude reviews via `.ignore`; use
+`rg --no-ignore` with a specific review path when investigating historical evidence.
+
 ## Project structure
 
 - `src/uuma/` contains Python runtime code; `tests/` contains pytest contracts.

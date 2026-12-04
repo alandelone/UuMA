@@ -1,3 +1,5 @@
+> **Documentation status:** The architecture and deployment descriptions below include historical V1 and pre-cutover material. For current source locations, document authority and verification steps, start with [the documentation index](docs/README.md). Verify live deployment from its owning service.
+
 # UuMA
 
 ## Two-node migration work in progress

@@ -1,3 +1,5 @@
+> **Historical snapshot (2026-10-09):** This map is not a current code index or deployment inventory. Use [the documentation index](README.md), current source and current service configuration. CodeGraph results under `docs/reviews/` are historical evidence, not implementation.
+
 # UuMA 项目全景指南与多 Agent 协同架构白皮书 (Project Map for Agents)
 
 > **面向智能体 (AI Agent) 的项目全景图与角色指引**  
