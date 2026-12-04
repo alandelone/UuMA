@@ -18,9 +18,10 @@ configuration and receipts for deployed behavior. A document date is not proof o
 
 [Reviews](reviews/) contain immutable evidence, archived source and dated test artifacts. They are
 not a source of current implementation. Default ripgrep searches exclude them; search a specific
-review explicitly with `rg --no-ignore PATTERN docs/reviews/...`. CodeGraph excludes reviews through `codegraph.json`. On 2026-12-04 the live index contained
-zero review paths and 200 `src/uuma/` files. Check paths and the index state after configuration
-changes or rebuilds, and resolve symbols in the owning current repository.
+review explicitly with `rg --no-ignore PATTERN docs/reviews/...`. CodeGraph is configured through
+`codegraph.json` to exclude reviews, historical Archify and teamwork artifacts, session material
+and scratch scripts. Verify the index after changing exclusions and resolve symbols in the owning
+current repository.
 Dated plans, ADRs, the old project map, stage-gate reports and earlier handoffs preserve context.
 Read them as time-stamped records, checking decisions and current state against their owner.
 

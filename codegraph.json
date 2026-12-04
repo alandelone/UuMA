@@ -1,3 +1,9 @@
 {
-  "exclude": ["docs/reviews/"]
+  "exclude": [
+    "docs/reviews/",
+    ".archify/",
+    ".agents/teamwork/",
+    "active-session/",
+    "scratch/"
+  ]
 }
