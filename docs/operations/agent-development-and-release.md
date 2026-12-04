@@ -7,7 +7,8 @@
 ## 1. 源码在哪里，实际在哪里运行
 
 UuMA 主开发仓库：`C:/Users/Alandelone/CodeSpace_Local/UuMA`。
-以下目录均相对该仓库；五个 Agent 定义共用一个 Git 仓库，无需每个拆库。
+以下目录均相对该仓库。2026-10-23 迁移时的五个 Agent 定义与后续加入的
+Librarian 定义共用此 Git 仓库。发布前核对当前运行配置和拓扑清单。
 
 | Agent | 工作站开发入口 | 生产节点 | 服务器领域数据根目录 |
 | --- | --- | --- | --- |
@@ -16,6 +17,7 @@ UuMA 主开发仓库：`C:/Users/Alandelone/CodeSpace_Local/UuMA`。
 | Honc | profiles/honc | alandelone-server-001 | ~/.local/share/uuma/production/honc |
 | Wisdom | profiles/wisdom-oldman | alandelone-server-001 | ~/.local/share/uuma/production/wisdom-oldman |
 | Forge | profiles/forge-lab-bot | alandelone-server-001 | ~/.local/share/uuma/production/forge-lab-bot |
+| Librarian | profiles/librarian | alandelone-server-001 | 按实际服务配置核实；见 [实施记录](librarian-implementation-status.md) |
 
 - 部署后的 profile：`~/.local/share/uuma/pilot/home/profiles/<profile-name>`。
 - 共享运行 home：`~/.local/share/uuma/pilot/home`；定义副本不等于开发仓库。
@@ -137,8 +139,10 @@ Forge 原工作站 Notion relay 8775 已停止，并从当前启动清单移除�
 修改 Wisdom 定义通常只涉及其 profile；若定义使用新增工具，还要发布该工具服务。
 修改 Brainstormer Telegram 插件时核对 navigation/state-daemon 是否需要同步升级。
 共享 ControlClient、权限、MCP 或 gateway 变更可能扩大范围，不能仅看文件夹名称。
-每节点一个共享 Hermes gateway；重启 `uuma-hermes-pilot.service` 会影响服务器五个
-Agent，必须在预览中列出全部五个，即使只修改一个 profile。
+每节点一个共享 Hermes gateway；重启 `uuma-hermes-pilot.service` 会影响该 gateway 的
+Agent，必须在预览中列出所有当前受影响的 Agent，即使只修改一个 profile。
+2026-11-04 Librarian 回执记录了六个已配置连接；先核对当前 gateway 和活动任务，
+不能只按迁移时的五个 Agent 估计影响。
 保留 gateway 已固定的 Hermes、UuMA 和 provider-pool 导入路径，不能遗漏账户池修复。
 
 ### B. 应用指定预览

@@ -60,10 +60,12 @@ it does not prove a model response or all agent tools succeed.
 
 ## Restart and evidence
 
-Pause intake for all five agents using the existing deployment owner, wait for
-zero active gateway agents, and then restart their shared gateway. Confirm the
-preflight exits successfully, the actual process has the expected `PYTHONPATH`,
-and all five Telegram adapters reconnect. A single adapter may recover after an
+Identify every agent currently using the shared gateway and pause affected intake
+through its deployment owner. Wait for zero active gateway agents before a restart.
+The later [Librarian deployment record](librarian-implementation-status.md) reports
+six configured connections, so do not assume the original five are the complete
+impact. Confirm the preflight, actual process `PYTHONPATH`, and recovery of all
+affected connections. A single adapter may recover after an
 initial network timeout; record both the timeout and recovery.
 
 On 2026-10-22, preflight succeeded with `AntigravityClient`, three accounts and
