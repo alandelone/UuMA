@@ -1,4 +1,5 @@
-> **Documentation status:** The architecture and deployment descriptions below include historical V1 and pre-cutover material. For current source locations, document authority and verification steps, start with [the documentation index](docs/README.md). Verify live deployment from its owning service.
+> **Documentation entry:** Start with [the documentation index](docs/README.md) for source ownership,
+> historical records and verification steps. Check live deployment with its owning service.
 
 # UuMA
 
@@ -27,116 +28,22 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-Runtime data defaults to `%LOCALAPPDATA%\UuMA`. Override it with
-`UUMA_DATA_DIR`. See `docs/architecture/system-architecture.md` for boundaries
-and invariants.
+On Windows, the code default for `UUMA_DATA_DIR` is `%LOCALAPPDATA%\UuMA`.
+This default does not identify the production owner. Check the running service configuration
+and [release runbook](docs/operations/agent-development-and-release.md) before accessing data.
 
-## Historical local Hermes deployment
+## Operations
 
-> This section describes a historical workstation setup. For current specialist publishing, use the
-> [development and release runbook](docs/operations/agent-development-and-release.md), and verify live configuration.
+The [agent development and release runbook](docs/operations/agent-development-and-release.md)
+covers specialist ownership, manual publishing, service checks and rollback. The
+[operations index](docs/operations/README.md) links component guides and explains how to use
+dated incident and release records. Before executing a historical command, verify its target
+against the current service configuration and authorized scope.
 
-The deployment script creates the four specialist profiles by cloning the current `default`
-profile, preserves its model/provider credentials, installs the correct UuMA MCP boundary, removes
-inherited `xhs` access from specialists, disables specialist computer/terminal/delegation toolsets,
-removes unrelated cloned credentials, installs the audit observer, and creates the `uuma-control`
-Kanban board. Managed SOUL sections are updated without overwriting unrelated local customization;
-conflicts are preserved as `.uuma-pending` files with recoverable backups.
-
-Brainstormer receives four discussion-continuity skills and identity-gated persistent JSON state
-tools. Scholar receives the isolated sibling RSTV4 research OS, trusted user-message approvals,
-approved experiment-plan execution, and content-level evidence assessment. For `forge-lab-bot`,
-deployment installs all eleven eSchematic and lab lifecycle skills, configures the sibling
-`eSchematic_skillset`, and exposes the event-ledger `lab.db` tools.
-
-```powershell
-.\scripts\deploy-hermes.ps1
-```
-
-The default eSchematic location is the sibling folder
-`..\eSchematic_skillset`; override `-ESchematicRoot` or `-ESchematicPython` when needed. Lab runtime
-data remains outside both repositories under `%LOCALAPPDATA%\UuMA\forge-lab-bot`.
-
-For `wisdom-oldman`, deployment installs six focused knowledge-lifecycle skills and the semantic
-Knowledge MCP. Durable sources, documents/chunks, evidence, claims, entities, relations, schema
-modules, questions, gaps, conflicts, proposals, and their hash-chained history live in
-`%LOCALAPPDATA%\UuMA\wisdom.db`. OpenSPG/KAG v0.8.0 is a rebuildable graph/vector/reasoning
-projection; text retrieval is explicitly marked degraded when that runtime is unavailable. The
-Orchestrator can review/apply, reject, or reverse proposed canonical changes; Wisdom-Oldman cannot
-self-approve them.
-
-Question Orbit background research is opt-in. Enabling it installs a hidden per-user Scheduled Task,
-backs up `wisdom.db`, and activates the governed runner, safe public-source discovery, usage ledger,
-cycle recovery, and Hermes notification outbox. Removing the task preserves all Orbit history.
-
-Prepare the real OpenSPG/KAG runtime, inject its recovered project/model settings into Hermes, and
-reload the gateway with:
-
-```powershell
-.\deploy\kag\bootstrap.ps1
-.\scripts\deploy-hermes.ps1 -QuestionOrbitEnabled $true
-& "$env:LOCALAPPDATA\hermes\hermes-agent\venv\Scripts\hermes.exe" gateway restart
-```
-
-To stop and remove only the background runner while preserving knowledge and research state:
-
-```powershell
-.\scripts\install-orbit-runner.ps1 -Uninstall
-```
-
-## ChatGPT Web consultations
-
-The local ChatGPT Web Bridge exposes chat, search, and deep-research consultations to the
-Orchestrator, Brainstormer, and Wisdom-Oldman. Forge-Lab-Bot receives lab-related search only.
-Scholar and Yonc are excluded at profile, guard, MCP, and service boundaries. Accounts and browser
-login remain human-controlled through a loopback dashboard; consultation requests are durable,
-idempotent, run-bound, and isolated by agent and project conversation.
-
-```powershell
-.\scripts\install-chatgpt-bridge.ps1 -StartNow
-```
-
-See [`docs/agents/chatgpt-web-bridge.md`](docs/agents/chatgpt-web-bridge.md) for onboarding,
-permissions, recovery, and rollback.
-
-The default embedding path is the official local BGE-M3 ONNX export (1024 dimensions, CPU), leaving
-an already occupied GPU undisturbed. KAG construction outputs remain candidates until Orchestrator
-or user review accepts a patch.
-
-It appends the Orchestrator policy to the existing default `SOUL.md` once and makes a backup before
-doing so. Existing specialist SOUL files are not overwritten on later deployments.
-
-Start the optional local HTTP control/audit endpoint with:
-
-```powershell
-.\scripts\start-uuma.ps1
-```
-
-Then restart the Hermes gateway so it reloads the profile MCP and observer configuration. MCP stdio
-control remains usable without the HTTP process; observer events remain safely spooled and can be
-replayed later with:
-
-```powershell
-$env:PYTHONPATH = ".\src"
-python -m uuma ingest-spool
-```
-
-## Hermes observability
-
-Hermes can export one trace per user goal to a local Phoenix instance through OpenTelemetry and
-OpenInference. Prompt and tool content are excluded by default; structural trajectory, latency,
-token usage, retries, tool outcomes, and delegation are retained.
-
-```powershell
-.\scripts\start-phoenix.ps1
-.\scripts\install-phoenix-autostart.ps1
-.\scripts\deploy-observability.ps1
-& "$env:LOCALAPPDATA\hermes\hermes-agent\venv\Scripts\hermes.exe" gateway restart
-```
-
-Open `http://127.0.0.1:6006` and select the `hermes` project. See
-[`docs/observability/hermes-performance.md`](docs/observability/hermes-performance.md) for the trace
-schema, privacy controls, and the golden-task/stress-test evaluation path.
+The [ChatGPT Web Bridge design](docs/agents/chatgpt-web-bridge.md) describes its consultation
+boundary. Current capability permissions are defined in
+[`chatgpt_bridge.py`](src/uuma/chatgpt_bridge.py). The
+[observability record](docs/observability/hermes-performance.md) documents trace design.
 
 ## Design records
 

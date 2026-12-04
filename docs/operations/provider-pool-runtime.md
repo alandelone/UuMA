@@ -1,5 +1,9 @@
 # Server Antigravity account-pool runtime
 
+> **Release observation:** The account counts, installed paths and guard digests on this page
+> were observed during the 2026-10-22 repair. Inspect the active unit and its configured release
+> before using them; the shared gateway may have changed.
+
 ## Shared ownership
 
 Brainstormer, Yonc, Honc, Wisdom and Forge use the server's shared Antigravity
@@ -43,7 +47,7 @@ saved pool authorization is available, and constructs the real Antigravity
 plugin client without requesting an inference. A missing dependency or wrong
 client prevents startup.
 
-Installed guard:
+Guard recorded during the 2026-10-22 repair:
 
 - Unit: `uuma-hermes-pilot.service`.
 - Drop-in: `~/.config/systemd/user/uuma-hermes-pilot.service.d/20-provider-runtime-preflight.conf`.
