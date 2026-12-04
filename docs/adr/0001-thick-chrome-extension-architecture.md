@@ -1,5 +1,9 @@
 # ADR 0001: Thick Chrome Extension Architecture
 
+> **Historical decision:** This records the 2026-09-27 architecture and review requirements,
+> not a current capability or deployment inventory. The linked implementation plan is historical;
+> see the [commerce source guide](../../extension/README.md) for present checkout entry points.
+
 **Status**: Original architecture accepted; implementation constraints revised for review, 2026-09-27.
 **Scope**: Architecture decision, not implementation or platform acceptance.
 
@@ -8,7 +12,8 @@
 Retain a Manifest V3 thick extension using per-platform content scripts and shared core.js.
 DOM interpretation and per-page actions stay in the extension. The service worker coordinates
 navigation and tasks; Python services own authorization, durable batches, review and persistence.
-See the [implementation plan](../plans/labbot_implementation_plan.md) for the current contract.
+See the [implementation plan](../plans/labbot_implementation_plan.md) for the contract proposed
+at that review; verify current behavior and later decisions separately.
 
 Thin (raw DOM to Python), medium (Python directs each page), and thick designs were considered.
 Thick was selected to keep platform parsing close to the page and reduce per-action round trips.

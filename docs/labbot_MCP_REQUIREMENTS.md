@@ -1,5 +1,12 @@
 # Lab bot 电商采购、订单提取与库存协作：MCP 需求
 
+> **历史需求记录（2026-09-27）：** 下文的部署位置、实施状态和 Native Host 启动
+> 独立 MCP worker 的方案不是当前实现说明。现行源码入口见
+> [Commerce 扩展说明](../extension/README.md)；当前 Native Host 直接使用存储服务，
+> 见 [入口](../src/uuma/native_host/__main__.py) 和
+> [host 实现](../src/uuma/native_host/host.py)。历史业务决定不因本提示自动失效，
+> 应与后续用户决定、现有实现及实际部署分别核对。
+
 **版本：** 0.5，技术契约修订，整行 self/others 已由用户确认  
 **更新时间：** 2026-09-27  
 **目标环境：** 用户自己的 laptop、现有浏览器登录资料、Lab bot MCP、Excel 审阅文件  

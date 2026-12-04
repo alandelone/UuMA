@@ -3,7 +3,7 @@
 Status: working design archive  
 Last updated: 2026-10-28 (Librarian architecture and read-only MCP component added)
 
-This directory consolidates agent design conversations and related project specifications into durable project documents. The files are design records, not verbatim transcripts: later decisions override earlier proposals, accepted boundaries are separated from open questions, and each document records its sources.
+This directory consolidates agent design conversations and related project specifications into durable project documents. The files are design records, not verbatim transcripts: later decisions override earlier proposals, accepted boundaries are separated from open questions, and each document records its sources. The diagram, table and implementation-status claims below describe the 2026-10-28 baseline, not today's deployment. For example, Librarian has later deployment records; consult its [dated implementation status](../operations/librarian-implementation-status.md) and verify the running service.
 
 ## Historical design map (2026-10-28)
 
@@ -98,4 +98,5 @@ Backend     domain truth and durable structured state
 Runtime     current run/session progress
 ```
 
-Conversation history remains provenance, but these documents are the working design baseline for the UuMA project.
+Conversation history remains provenance. These records preserve the design baseline at their
+recorded dates; reconcile later decisions, current source and live service state before acting.

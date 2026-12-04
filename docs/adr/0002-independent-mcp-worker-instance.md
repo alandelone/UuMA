@@ -1,5 +1,12 @@
 # ADR 0002: Independent MCP Worker Instance for Native Host
 
+> **Historical process proposal:** The current UuMA [host entry point](../../src/uuma/native_host/__main__.py)
+> creates `NativeHost` directly, and the [host](../../src/uuma/native_host/host.py) uses commerce
+> storage services directly. The worker-spawning process described below is not an accurate
+> description of this checkout. See the [commerce source guide](../../extension/README.md) and
+> verify the running installation separately. Retain the authorization requirements below as
+> historical design context; this note does not establish their implementation or supersession.
+
 **Status**: Original process model accepted; authorization and delivery constraints revised for review, 2026-09-27.
 **Scope**: Architecture decision, not implemented governance.
 
