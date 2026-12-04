@@ -1,2 +1,6 @@
-# Historical evidence contains frozen code; search explicitly when needed.
+# Historical evidence and scratch code; search specific paths explicitly when needed.
 /docs/reviews/
+/.archify/
+/.agents/teamwork/
+/active-session/wisdom-code-audit/
+/scratch/

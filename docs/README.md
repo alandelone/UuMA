@@ -17,8 +17,10 @@ configuration and receipts for deployed behavior. A document date is not proof o
 ## Historical material
 
 [Reviews](reviews/) contain immutable evidence, archived source and dated test artifacts. They are
-not a source of current implementation. Default ripgrep searches exclude them; search a specific
-review explicitly with `rg --no-ignore PATTERN docs/reviews/...`. CodeGraph is configured through
+not a source of current implementation. Default ripgrep searches also exclude historical Archify
+and teamwork artifacts, the Wisdom session audit and scratch scripts. Search a specific excluded
+path with `rg --no-ignore PATTERN PATH`. The session handoff and progress remain searchable.
+CodeGraph is configured through
 `codegraph.json` to exclude reviews, historical Archify and teamwork artifacts, session material
 and scratch scripts. Verify the index after changing exclusions and resolve symbols in the owning
 current repository.
