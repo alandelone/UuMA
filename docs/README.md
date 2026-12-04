@@ -14,6 +14,22 @@ configuration and receipts for deployed behavior. A document date is not proof o
   its implementation details with current code and deployment.
 - [Research pipeline rule](../rules/scholar-pipeline-execution.md) governs authorized Scholar work.
 
+## Component starting points
+
+| Area | Implementation entry | Governing or operational context |
+| --- | --- | --- |
+| UuMA control | [ControlPlane](../src/uuma/service.py), [API](../src/uuma/api.py) | [MCP boundaries](contracts/mcp-boundaries.md), [release runbook](operations/agent-development-and-release.md) |
+| Scholar | [RSTV4 acquisition worker](../../RSTV4/src/rstv4/acquisition_worker.py), [Catalog reading](../../RSTV4/src/rstv4/catalog_reading.py) | [Automatic pipeline rule](../rules/scholar-pipeline-execution.md), [historical reading transition](../repomemory/scholar-catalog-reading-workflow.md) |
+| Yonc and Live Work | [Yonc Graph](../../yonc-graph/graph_app/v2_service.py), [LiveWorkLoop](../src/uuma/live_work.py) | [Live Work guide](operations/live-work-loop.md), [assignment contract](yonc-action-assignments.md) |
+| Honc | [Honc service](../src/uuma/honc/service.py), [life service](../src/uuma/honc/life_service.py) | [Honc integration rule](../rules/honc-native-integration.md), [release runbook](operations/agent-development-and-release.md) |
+| Wisdom | [Knowledge service](../src/uuma/knowledge_service.py), [Orbit runner](../src/uuma/orbit_runner.py) | [Knowledge runtime rule](../rules/knowledge-runtime.md), [MCP boundaries](contracts/mcp-boundaries.md) |
+| Librarian | [Scoped worker](../src/uuma/librarian_worker.py), [semantic reader](../src/uuma/librarian_read.py) | [Profile runtime](../profiles/librarian/runtime.md), [implementation history](operations/librarian-implementation-status.md) |
+| Observatory | [Server](../src/uuma/observatory/server.py), [source adapters](../src/uuma/observatory/adapters/) | [Read-only source rule](../rules/observatory-readonly-sources.md), [architecture record](adr/0003-standalone-read-only-observatory.md) |
+
+These links identify development checkouts, not deployed versions. RSTV4 and Yonc Graph can have
+independent branches and uncommitted changes. Check their working trees and the actual running
+release before making a change or relying on a behavior.
+
 ## Historical material
 
 [Reviews](reviews/) contain immutable evidence, archived source and dated test artifacts. They are
