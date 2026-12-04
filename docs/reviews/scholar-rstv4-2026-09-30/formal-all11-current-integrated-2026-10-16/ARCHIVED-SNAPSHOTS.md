@@ -9,3 +9,8 @@ are no longer present at those paths in the UuMA working tree. Tools that verify
 opening ordinary files must run against a complete extracted copy of the ZIP. The manifest inside
 the ZIP and the manifest alongside this guide have the same recorded content. Other evidence in
 the working tree continues to have its own original paths.
+
+On 2026-12-04, all 1,387 manifest entries were checked against the ZIP for member path,
+byte count and SHA-256. All matched. The working tree had exactly the 92 archived action
+snapshots absent, and its other manifest entries matched. This is a point-in-time integrity
+check; repeat it before relying on a later copy.
