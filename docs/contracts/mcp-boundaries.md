@@ -61,10 +61,14 @@ outbox; it is never a second authority or an approval path.
 
 The boundary also exposes Scholar's native PaperPool as semantic collection, paper, processing,
 failure, usage, PDF registration, browser-handoff, Core-ranking, citation-neighborhood, migration,
-and FieldKG-publication operations. Inputs are DOI/BibTeX or registered import files. Background
-workers cannot control a browser; only the Orchestrator may claim and return a persistent CopyCat
-handoff. A paper without an identity-verified PDF cannot expand references or create full-text
-evidence. PaperPool ranking and generated Skeletons remain candidates, never scientific approval.
+and FieldKG-publication operations. Inputs are DOI/BibTeX or registered import files. The current
+RSTV4 source also provides a Network Worker loopback bridge and a Chrome extension for browser
+acquisition. Login, CAPTCHA, access restrictions and manual holds remain human tasks; downloaded
+files still pass PDF and identity checks. This path is distinct from the Orchestrator-only CopyCat
+boundary. See the [RSTV4 PaperPool runbook](../../../RSTV4/docs/scholar-native-paperpool-runbook.md)
+and verify the selected worker release and extension before claiming deployed behavior.
+A paper without an identity-verified PDF cannot expand references or create full-text evidence.
+PaperPool ranking and generated Skeletons remain candidates, never scientific approval.
 
 ## Wisdom Knowledge MCP
 
