@@ -1,5 +1,11 @@
 # Scholar Catalog One-shot Run-now Mode — 20261111
 
+> **Historical release receipt:** The NIGHT default and one-shot scope below describe the
+> November 11 release and its observed configuration. They do not override the later
+> [automatic pipeline execution rule](../../rules/scholar-pipeline-execution.md), recorded
+> November 25. Check the currently selected release, actual scheduler and explicit pauses before
+> acting; do not infer either present deployment or completed research from this receipt.
+
 **Status: published and verified on November 11 at 15:32 Malaysia time.** The user explicitly approved publication. Both Catalog Web and the dedicated Reading task are Running on the fixed selections below. Default remains the normal 00:00–08:00 Asia/Kuala_Lumpur schedule; no production RUN_NOW request was submitted during publication.
 
 Live readback verified the page controls, exact JavaScript digest and `GET /api/catalog/understanding/reading/mode` returning NIGHT with no active batch. All 130 business-table row counts and content fingerprints match the consistent pre-publication backup. Reading retains its existing logon/daily-midnight triggers and the November 12 00:00 next start. No schema change, database restore, scientific approval or additional model request occurred.

@@ -1,5 +1,14 @@
 # Scholar Catalog implementation continuation, 2026-10-23
 
+> **Historical implementation log:** The dated checkpoints below are evidence of their specific
+> source, tests and deployment scope. They do not define today's active release or execution
+> policy. For the later reading architecture see
+> [reading workflow history](scholar-catalog-reading-workflow.md); for scheduling use the
+> [November 25 automatic pipeline rule](../rules/scholar-pipeline-execution.md). In particular,
+> older references to night-only processing, QuickRead and per-request consent must not be used
+> to block otherwise eligible work within an already authorized pipeline. Preserve explicit
+> pauses, real holds, source checks and scientific review boundaries.
+
 2026-10-24 Skeleton views continuation: dev schema19 adds three view-scope/content/
 purpose tables and dependent SKELETON_VIEW/SKELETON_PURPOSE jobs. New explicit deep
 scope queues one shared content interpretation after actual original Skeleton

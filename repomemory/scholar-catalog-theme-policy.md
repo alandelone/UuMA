@@ -1,5 +1,16 @@
 # Scholar Catalog theme policy
 
+> **Later pipeline decisions:** This file preserves decisions and implementation observations
+> from October 2026. Its QuickRead descriptions, night-only automatic-reading schedule and
+> recommendation-only deep-reading gate are historical, not the current execution policy.
+> The [automatic pipeline rule](../rules/scholar-pipeline-execution.md), recorded November 25,
+> requires eligible authorized work to chain automatically while respecting actual holds and
+> resource limits. The [reading workflow history](scholar-catalog-reading-workflow.md) identifies
+> the later Research Profile, screening and PaperSkeleton path and the owning source. Verify the
+> actual selected release and database before claiming deployment or completion. Separate decisions
+> about Theme vocabulary, source fidelity, explicit pauses and scientific review still require their
+> own review against later decisions; this notice does not erase them.
+
 User decision, 2026-10-22, Asia/Kuala_Lumpur:
 
 Paper-content labels must form an open vocabulary across the entire Catalog.
