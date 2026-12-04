@@ -1,5 +1,8 @@
 # Project Index
 
+> This map describes source areas, not a live deployment status. Start with the
+> [documentation index](README.md) and verify paths and behavior against the owning source.
+
 Use this page to locate context without loading the whole repository.
 
 | Area | Purpose | Read when |
@@ -23,8 +26,8 @@ agent, Windows conversations/development/project files, and the expanded all-age
 scope. Verified domain locations and record families are in the
 [Librarian source coverage inventory](architecture/library-source-coverage-2026-10-28.md).
 The [complete architecture](architecture/librarian-architecture-v1.md) fixes daily midnight
-capture and existing A2A/read-only MCP roles. The isolated read-only MCP component is implemented;
-collection and production deployment remain future work.
+capture and existing A2A/read-only MCP roles. The later [Librarian implementation status](operations/librarian-implementation-status.md) records
+subsequent deployment and collection evidence. Verify current services and coverage before use.
 
 For the active mission, follow `mission_status.json`; then open only its named gate and the rules
 linked by that gate.

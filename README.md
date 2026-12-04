@@ -31,7 +31,10 @@ Runtime data defaults to `%LOCALAPPDATA%\UuMA`. Override it with
 `UUMA_DATA_DIR`. See `docs/architecture/system-architecture.md` for boundaries
 and invariants.
 
-## Local Hermes deployment
+## Historical local Hermes deployment
+
+> This section describes a historical workstation setup. For current specialist publishing, use the
+> [development and release runbook](docs/operations/agent-development-and-release.md), and verify live configuration.
 
 The deployment script creates the four specialist profiles by cloning the current `default`
 profile, preserves its model/provider credentials, installs the correct UuMA MCP boundary, removes
@@ -141,5 +144,4 @@ schema, privacy controls, and the golden-task/stress-test evaluation path.
 - [`docs/architecture/graph-engineering.md`](docs/architecture/graph-engineering.md)
 - [`docs/contracts/mcp-boundaries.md`](docs/contracts/mcp-boundaries.md)
 - [`docs/observability/hermes-performance.md`](docs/observability/hermes-performance.md)
-- [`docs/copycat/handoff.md`](docs/copycat/handoff.md)
 - [`docs/agents/`](docs/agents/)

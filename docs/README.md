@@ -8,17 +8,18 @@ configuration and receipts for deployed behavior. A document date is not proof o
 - [Session handoff](../active-session/HANDOFF.md) records recent work; verify live state.
 - [Agent development and release runbook](operations/agent-development-and-release.md) identifies
   owners, source locations and release checks. Verify the actual running versions before changes.
-- [System architecture](architecture/system-architecture.md) explains boundaries; reconcile its
-  implementation details with current code and deployment.
+- [Project index](project-index.md) maps source areas to relevant architecture and contracts.
+- [System architecture](architecture/system-architecture.md) is a historical V1 baseline; reconcile
+  its implementation details with current code and deployment.
 - [Research pipeline rule](../rules/scholar-pipeline-execution.md) governs authorized Scholar work.
 
 ## Historical material
 
 [Reviews](reviews/) contain immutable evidence, archived source and dated test artifacts. They are
 not a source of current implementation. Default ripgrep searches exclude them; search a specific
-review explicitly with `rg --no-ignore PATTERN docs/reviews/...`. CodeGraph excludes reviews through `codegraph.json` when its index is rebuilt. An existing index
-may still contain archived source until rebuilt: check the returned path and resolve the symbol again
-in the owning current repository.
+review explicitly with `rg --no-ignore PATTERN docs/reviews/...`. CodeGraph excludes reviews through `codegraph.json`. On 2026-12-04 the live index contained
+zero review paths and 200 `src/uuma/` files. Check paths and the index state after configuration
+changes or rebuilds, and resolve symbols in the owning current repository.
 Dated plans, ADRs, the old project map, stage-gate reports and earlier handoffs preserve context.
 Read them as time-stamped records, checking decisions and current state against their owner.
 

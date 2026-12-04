@@ -5,7 +5,10 @@ Last updated: 2026-10-28 (Librarian architecture and read-only MCP component add
 
 This directory consolidates agent design conversations and related project specifications into durable project documents. The files are design records, not verbatim transcripts: later decisions override earlier proposals, accepted boundaries are separated from open questions, and each document records its sources.
 
-## Current system map
+## Historical design map (2026-10-28)
+
+For current source ownership and deployment checks, use the
+[agent development and release runbook](../operations/agent-development-and-release.md).
 
 ```text
 User / Live Interface
