@@ -40,8 +40,7 @@ state against the running service. Default ripgrep searches exclude reviews via 
 
 Use Python 3.11-3.13, four spaces, type hints, `snake_case` functions/modules, and `PascalCase`
 classes. Name tests `test_<behavior>`. Knowledge-contract changes require focused provenance,
-permission, event-chain, patch, and reversal tests. With no commit history yet, use concise
-Conventional Commit subjects. Pull requests state scope, tests, schema impact, and evidence.
+permission, event-chain, patch, and reversal tests. Use concise Conventional Commit subjects. Pull requests state scope, tests, schema impact, and evidence.
 
 ## Git delivery
 
@@ -81,8 +80,9 @@ Before editing or deploying any specialist Agent, read
 [the development and publishing runbook](docs/operations/agent-development-and-release.md).
 It records source locations, production ownership, SSH access, Git baseline issues,
 component impact, shared-gateway maintenance, receipts and rollback requirements.
-The five specialists run on alandelone-server-001; local definitions are development
-sources. A Git commit does not deploy them. Publish manually only within the user's
+The recorded server topology includes Brainstormer, Yonc, Honc, Wisdom, Forge and Librarian;
+local definitions are development sources. Verify the actual running services and affected
+profiles before changes. A Git commit does not deploy them. Publish manually only within the user's
 requested scope. Never recreate migrated workstation databases or receivers.
 Forge Z:/Hardware-Lab-Workspace and server /mnt/nas/Hardware-Lab-Workspace are the
 same live workspace: coordinate a single writer before editing or using Git there.
