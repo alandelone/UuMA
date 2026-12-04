@@ -1,5 +1,16 @@
 # Scholar Catalog reading workflow
 
+> **Superseded workflow:** The 2026-11-14 QuickRead description below is retained as history.
+> The later canonical reading design uses a source-bound Research Profile after parsing,
+> screening, and a shared PaperSkeleton for deep reading. The RSTV4 collection worker schedules
+> Skeleton for `DIRECT`, `METHOD_DATA`, and `RELEVANT` screening results; explicit requests
+> are another route. Legacy QuickRead retirement is activated per Catalog database and preserves
+> the historical records. Check the active Catalog and worker release before stating runtime
+> status. See the [RSTV4 retirement decision](../../RSTV4/docs/adr/0002-retire-quickread-single-source-paperskeleton.md),
+> [collection worker](../../RSTV4/src/rstv4/acquisition_worker.py), and the
+> [automatic pipeline rule](../rules/scholar-pipeline-execution.md). Scientific approval remains
+> separate from automatic processing.
+
 Recorded 2026-11-14.
 
 ## Before QuickRead
