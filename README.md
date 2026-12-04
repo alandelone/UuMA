@@ -2,47 +2,15 @@
 
 # UuMA
 
-## Two-node migration work in progress
+## Architecture and source ownership
 
-The target placement is five specialists (Brainstormer, Yonc, Honc, Wisdom and Forge) on
-`alandelone-server-001`, with Orchestrator, Scholar and desktop/browser sessions on the workstation.
-The control API uses port **8765**; Yonc Graph retains **8766**. Deployment remains manual and
-component-based. Production cutover has **not** occurred.
-See [implementation status](docs/architecture/distributed-implementation-status-2026-10-21.zh-CN.md)
-for implemented interfaces, validation evidence and remaining deployment requirements.
+UuMA is a local-first control plane for Hermes agents. The Orchestrator coordinates specialist
+agents and governed services. The current development sources are in `src/uuma/`, `profiles/`
+and `integrations/`. Scholar's RSTV4 and Yonc Graph are separate repositories.
 
-UuMA is a local-first control plane for a Hermes multi-agent system. The
-original Hermes profile acts as the Orchestrator. Four specialized profiles
-provide bounded domain work:
-
-- Brainstormer
-- Scholar
-- Wisdom-Oldman
-- 锻造Lab_Bot (`forge-lab-bot` on disk)
-
-CopyCat is an external MCP service, not an Agent. Only the Orchestrator may
-discover or execute its reviewed actions.
-
-## V1 architecture
-
-```text
-User / client
-      |
-      v
-Hermes Orchestrator ---- Control MCP ---- UuMA Runtime
-      |                                      |
-      +---- Hermes Kanban execution view ----+
-      |
-      +---- specialized Hermes profiles ---- Worker MCP
-      |          |
-      |          +---- Wisdom-Oldman ---- Knowledge MCP ---- wisdom.db
-      |
-      +---- CopyCat MCP (external, optional)
-```
-
-The append-only UuMA event log is the control-plane source of truth. Hermes
-Kanban remains the durable scheduler and execution projection. Current graph,
-task, and run tables can always be rebuilt from UuMA events.
+For specialist source locations and the established deployment model, consult the
+[agent development and release runbook](docs/operations/agent-development-and-release.md).
+Check the actual service configuration and release before changing or deploying anything.
 
 ## Development
 

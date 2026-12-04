@@ -1,3 +1,5 @@
+> **Historical V1 baseline:** This document is dated 2026-08-27 and has subsequent dated additions. Its deployment topology and agent list may be obsolete. Start with [the documentation index](../README.md), inspect current source, and verify live configuration.
+
 # UuMA System Architecture
 
 Status: V1 implementation baseline  

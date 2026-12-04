@@ -16,8 +16,9 @@ configuration and receipts for deployed behavior. A document date is not proof o
 
 [Reviews](reviews/) contain immutable evidence, archived source and dated test artifacts. They are
 not a source of current implementation. Default ripgrep searches exclude them; search a specific
-review explicitly with `rg --no-ignore PATTERN docs/reviews/...`. CodeGraph may still index archived
-source: check the returned path and resolve the symbol again in the owning current repository.
+review explicitly with `rg --no-ignore PATTERN docs/reviews/...`. CodeGraph excludes reviews through `codegraph.json` when its index is rebuilt. An existing index
+may still contain archived source until rebuilt: check the returned path and resolve the symbol again
+in the owning current repository.
 Dated plans, ADRs, the old project map, stage-gate reports and earlier handoffs preserve context.
 Read them as time-stamped records, checking decisions and current state against their owner.
 
