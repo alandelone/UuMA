@@ -24,6 +24,7 @@ configuration and receipts for deployed behavior. A document date is not proof o
 | Honc | [Honc service](../src/uuma/honc/service.py), [life service](../src/uuma/honc/life_service.py) | [Honc integration rule](../rules/honc-native-integration.md), [release runbook](operations/agent-development-and-release.md) |
 | Wisdom | [Knowledge service](../src/uuma/knowledge_service.py), [Orbit runner](../src/uuma/orbit_runner.py) | [Knowledge runtime rule](../rules/knowledge-runtime.md), [MCP boundaries](contracts/mcp-boundaries.md) |
 | Librarian | [Scoped worker](../src/uuma/librarian_worker.py), [semantic reader](../src/uuma/librarian_read.py) | [Profile runtime](../profiles/librarian/runtime.md), [implementation history](operations/librarian-implementation-status.md) |
+| Commerce extension | [Native host](../src/uuma/native_host/host.py), [extension checkout](../../labbot-commerce/) | [Checkout and storage guide](../extension/README.md) |
 | Observatory | [Server](../src/uuma/observatory/server.py), [source adapters](../src/uuma/observatory/adapters/) | [Read-only source rule](../rules/observatory-readonly-sources.md), [architecture record](adr/0003-standalone-read-only-observatory.md) |
 
 These links identify development checkouts, not deployed versions. RSTV4 and Yonc Graph can have
