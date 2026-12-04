@@ -1,5 +1,12 @@
 # E2E Test Infra: Scholar Catalog Deliveries 2, 3, and 4 (W19–W34)
 
+> **Historical test design:** This describes the Scholar E2E suite for the recorded delivery
+> scope. Its statements about coverage, isolation, dependencies and execution policy must be
+> checked against the current test source and target release. `ORIGINAL_REQUEST.md` is not
+> present in this checkout; the reference below does not establish access to that source. See
+> the [later independent audit](docs/operations/scholar-catalog-w01-w34-independent-audit-20261105.md)
+> and [current repository rules](AGENTS.md) before interpreting test results.
+
 ## 1. Test Philosophy & Design Principles
 - **Requirement-Driven & Opaque-Box**: Test scenarios are derived directly from user requirements (`ORIGINAL_REQUEST.md`), interface specifications (`PROJECT.md`), and research operating system governance contracts. Tests interact strictly with public entrypoints, FastMCP tool interfaces, HTTP endpoints, and canonical database contracts, remaining independent of internal implementation mechanics.
 - **Fail-Closed Security & Governance**: Verification suites enforce §9 governance rules: strict serialization of production database writes, strict 00:00–08:00 Asia/Kuala_Lumpur night reading window enforcement for automated batch operations, explicit user approval boundaries (v419 single-call retry proposal held at W22), and hash-verified source immutability.

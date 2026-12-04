@@ -1,5 +1,13 @@
 # Scholar Catalog Acceptance Test Suite Readiness Declaration (TEST_READY)
 
+> **Historical test report, 2026-11-04:** The verdict below records this isolated suite and is
+> not a current release approval or proof of the full W01–W34 user journey. The later
+> [independent audit](docs/operations/scholar-catalog-w01-w34-independent-audit-20261105.md)
+> and [2026-11-11 follow-up](docs/operations/scholar-catalog-remediation-claim-review-20261111.md)
+> identify narrower evidence and remaining acceptance conditions. The referenced
+> `ORIGINAL_REQUEST.md` is not present in this checkout. For current gate state consult
+> [mission_status.json](mission_status.json), and verify the selected release and current tests.
+
 **Project:** Scholar Catalog Delivery Advancement (Deliveries 2, 3, and 4; W19–W34)  
 **Verification Date:** 2026-11-04  
 **Author / Test Role:** `test_writer_2` (E2E Test Writer / QA Specialist)  
