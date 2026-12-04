@@ -1,5 +1,18 @@
 # Scholar reading execution context
 
+## Later canonical pipeline context
+
+The QuickRead and Collection `auto_deep_read` fixture notes below preserve the execution
+contract of earlier tests. Do not treat them as the current pipeline definition. In the later
+RSTV4 Collection worker, successful parsing schedules a source-bound Research Profile, and
+screening categories `DIRECT`, `METHOD_DATA`, and `RELEVANT` can schedule Skeleton work.
+Manual deep requests remain a separate route. QuickRead retirement is activated per Catalog
+database and historical jobs and records are retained. Check the active database and worker
+release before asserting deployed behavior. See the [reading history update](../repomemory/scholar-catalog-reading-workflow.md),
+the [RSTV4 worker](../../RSTV4/src/rstv4/acquisition_worker.py), and the
+[automatic pipeline execution rule](scholar-pipeline-execution.md). Preserve the original
+assertions and receipts of historical fixtures when maintaining those tests.
+
 Batch model inputs with exactly the serializer used by model admission (currently
 ensure_ascii=False, sort_keys=True, default spaced JSON). Compact Catalog identity
 JSON and native content digests are separate namespaces; their shorter byte/char
