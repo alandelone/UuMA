@@ -10,7 +10,11 @@ must set `UUMA_AGENT_ID=orchestrator`.
 
 ## UuMA Worker MCP
 
-Identity: one of `brainstormer`, `scholar`, `wisdom-oldman`, or `forge-lab-bot`.
+Identity: one of `brainstormer`, `scholar`, `wisdom-oldman`, `forge-lab-bot`, `yonc`,
+or `honc` in the [current Worker MCP source](../../src/uuma/mcp_worker.py). Librarian uses a
+[separate scoped worker](../../src/uuma/librarian_worker.py); see its
+[profile runtime guide](../../profiles/librarian/runtime.md). Profile-specific tool allowlists
+and deployed release configuration may further restrict available operations.
 
 Operations: register a safe Direct Run, read its own assignment, report progress, block its own Run,
 submit a Result Contract, and propose graph operations. A Worker cannot approve graph changes,
@@ -82,7 +86,8 @@ authority and never a way to bypass candidate review.
 ## CopyCat MCP
 
 Identity: external service, exposed only to the Orchestrator. It returns asynchronous execution
-handles and never auto-executes recognized patterns. See `docs/copycat/handoff.md`.
+handles and never auto-executes recognized patterns. Verify its current integration in the
+[CopyCat contract tests](../../tests/test_copycat_contract.py) and the configured external service.
 
 ## Existing xhs MCP
 

@@ -22,8 +22,9 @@ review explicitly with `rg --no-ignore PATTERN docs/reviews/...`. CodeGraph is c
 `codegraph.json` to exclude reviews, historical Archify and teamwork artifacts, session material
 and scratch scripts. Verify the index after changing exclusions and resolve symbols in the owning
 current repository.
-Dated plans, ADRs, the old project map, stage-gate reports and earlier handoffs preserve context.
-Read them as time-stamped records, checking decisions and current state against their owner.
+Dated plans, ADRs, the old project map, stage-gate reports and earlier handoffs preserve their
+recorded context. A dated decision can still govern behavior: check its status, later decisions,
+applicable rules and owning implementation rather than assuming it has expired.
 
 RSTV4 and Yonc Graph have separate repositories. Source snapshots under reviews do not replace
 their current checkouts or establish what is deployed.
