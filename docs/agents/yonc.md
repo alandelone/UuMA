@@ -1,5 +1,7 @@
 # Yonc
 
+> **Design record:** The status below records an earlier milestone and does not describe the current UI or deployment. Verify current Yonc Graph source and service configuration using the [release runbook](../operations/agent-development-and-release.md).
+
 Status: colleague lookup and Action assignment backend deployed; UI unchanged\
 Agent type: customized persistent Hermes profile  
 Primary role: project management across the user's Graph Project System  

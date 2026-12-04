@@ -1,5 +1,7 @@
 # Honc
 
+> **Design record:** Implementation and deployment statements below describe the recorded milestone. Verify current source and service configuration using the [release runbook](../operations/agent-development-and-release.md).
+
 Status: daily execution, tracing, rounds, habits, and graph writeback implemented  
 Agent type: customized persistent Hermes profile  
 Primary role: daily execution, focus rounds, habit tracking, and verified task completion  

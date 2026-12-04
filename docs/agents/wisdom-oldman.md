@@ -1,5 +1,7 @@
 # Wisdom-Oldman
 
+> **Design record:** Implementation and deployment statements below describe the recorded milestone. Verify current source and service configuration using the [release runbook](../operations/agent-development-and-release.md).
+
 Status: consolidated design record; Phase 1 backend implemented  
 Agent type: customized persistent Hermes profile  
 Primary role: knowledge discovery, formation, maintenance, and retrieval  

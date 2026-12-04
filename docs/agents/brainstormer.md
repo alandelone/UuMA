@@ -1,5 +1,7 @@
 # Brainstormer
 
+> **Design record:** Implementation and deployment statements below describe the recorded milestone. Verify current source and service configuration using the [release runbook](../operations/agent-development-and-release.md).
+
 Status: MVP runtime implemented; consolidated design remains the governing record  
 Agent type: customized persistent Hermes profile  
 Primary role: structured thinking, challenge, convergence, and artifact formation  

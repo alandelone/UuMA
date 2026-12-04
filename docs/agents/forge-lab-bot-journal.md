@@ -1,5 +1,7 @@
 # Forge Journal and LAB_BOT Responsibilities
 
+> **Historical status:** The deployment statements below are dated 2026-09-23. Use the [release runbook](../operations/agent-development-and-release.md) and inspect the live service for current ownership and behavior.
+
 Status: V1 active; V2 conversational capture and event-driven delivery active, 2026-09-23
 
 This document records the agreed boundary for the human-facing Forge Journal and the

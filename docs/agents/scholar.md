@@ -1,5 +1,7 @@
 # Scholar
 
+> **Design record:** The implementation status below describes a recorded milestone. Check the current RSTV4 source and deployed worker release; use the [Scholar pipeline rule](../../rules/scholar-pipeline-execution.md) for authorized execution.
+
 Status: core RSTV4 lifecycle implemented; consolidated design remains the governing record  
 Agent type: customized persistent Hermes profile  
 Primary role: user-directed scientific research lifecycle  
