@@ -95,8 +95,13 @@ handles and never auto-executes recognized patterns. Verify its current integrat
 
 ## Existing xhs MCP
 
-Remains attached only to the original Hermes/default Orchestrator profile. Specialist profile
-deployment removes inherited `xhs` configuration.
+The remote MCP transport's [current allowlist](../../src/uuma/remote_mcp.py) admits
+`orchestrator` and `wisdom-oldman` to the XHS connector. This transport authorization
+does not itself install a profile binding, provide a login, or establish that the connector is
+available. The [Wisdom connection record](../operations/wisdom-connection-repair-20261111.md)
+documents the 2026-11-11 deployment and recovery scope. Check the active profile, connector,
+credentials and deployed release before use. Avoid copying an inherited Orchestrator connector
+configuration into other specialist profiles.
 
 ## Authentication
 
