@@ -209,6 +209,10 @@ revision 并错误扩大到两台机器，不能直接 apply。先补齐本次�
 
 ## Scholar Catalog fixed-release entry point (2026-10-26 candidate)
 
+> This section records the 2026-10-26 candidate and its test scope. Pointer activation,
+> selected versions, task state and acceptance statements below are historical observations.
+> Inspect the current pointers, actual task action, loaded release and receipts before acting.
+
 The workstation Scholar service has an opt-in fixed-release pointer at UuMA .uuma-local/scholar-catalog-runtime/active-release.json. scripts/resolve-scholar-catalog-runtime.ps1 verifies complete source/parser manifests, the unchanged data/resource owner, interpreter/configuration/base binary and effective dependency versions, then invokes the fixed Catalog's read-only owner admission. It never initializes a database or starts a service. The existing service launcher uses this resolution only when the pointer exists; the pointer has not been activated by the candidate tests. Preserve the Live Agent branch and shared Hermes/other specialist processes.
 
 The native Windows release-admission suite is tests/windows/test-scholar-catalog-release.ps1; it writes only a newly supplied fixture root and starts no real service or task. Existing tests/windows/test-service-recovery.ps1 remains required for the shared launcher. Fixed-source admission, native fixture guards, actual upgraded-owner checks, full isolated-runtime regression, canonical migration and observed supervised operation are distinct evidence. A prepared environment or a passing fixture is not a deployment receipt.
@@ -218,11 +222,15 @@ Keep parser-only artifact reuse separate from private manual requests. Per-paper
 
 ## Scholar Catalog worker-only runtime override (2026-10-30)
 
+> This section records the 2026-10-30 worker-only arrangement. The pointer names and
+> component boundaries are useful for investigation; their present existence and selected
+> versions must be checked against current task configuration and receipts.
+
 On 2026-10-30, the workstation had two fixed-release manifests under
 `.uuma-local/scholar-catalog-runtime/` in the UuMA project:
 
 - `active-release.json` supplies Catalog Web, the configured native Catalog MCP launcher,
-  and the bounded content-index runner. It is not the Reading task's current manifest.
+  and the bounded content-index runner. It was not the Reading task's manifest in that arrangement.
 - `reading-release.json` supplies `UuMA Scholar Catalog Reading`; its scheduled action
   passes this path explicitly to `run-scholar-catalog-reading.ps1`.
 
