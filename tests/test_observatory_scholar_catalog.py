@@ -6,10 +6,35 @@ from datetime import UTC, datetime
 import pytest
 
 from uuma.observatory.adapters.scholar_catalog import (
+    JOBS,
     _job_bucket,
     _pdf_acquisition,
     _resolved_profile_failure,
 )
+
+
+def test_pdf_job_counts_exclude_superseded_failure_but_keep_other_requests():
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.executescript("""
+            CREATE TABLE catalog_source_jobs(paper_id, status, input_json, file_version_id,
+                lease_until, available_at, intent_id);
+            CREATE TABLE catalog_reading_intents(intent_id, state);
+            CREATE TABLE catalog_reading_jobs(paper_id, job_type, status, parse_run_id,
+                lease_until, available_at, intent_id);
+            CREATE TABLE collections(collection_id, status);
+            CREATE TABLE acquisition_jobs(paper_id, job_type, status, input_json,
+                lease_expires_at, available_at, collection_id, rule_version, created_at, job_id);
+            INSERT INTO collections VALUES('c', 'ACTIVE');
+            INSERT INTO acquisition_jobs VALUES
+              ('p', 'LOCATE_PDF', 'FAILED_TERMINAL', '{"browser_request_id":"r"}',
+               NULL, NULL, 'c', 'public-repository-v3', '2026-01-01', 'old'),
+              ('p', 'LOCATE_PDF', 'RETRY_WAIT', '{"browser_request_id":"r"}',
+               NULL, NULL, 'c', 'public-repository-v3', '2026-01-02', 'new'),
+              ('p', 'LOCATE_PDF', 'FAILED_TERMINAL', '{"browser_request_id":"other"}',
+               NULL, NULL, 'c', 'public-repository-v3', '2026-01-01', 'other');
+        """)
+        rows = conn.execute(JOBS).fetchall()
+    assert sorted(row[2] for row in rows) == ['FAILED_TERMINAL', 'RETRY_WAIT']
 
 
 @pytest.mark.parametrize(

@@ -97,6 +97,19 @@ SELECT j.paper_id, j.job_type, j.status, c.status,
        json_extract(j.input_json, '$.file_version_id'), NULL,
        json_extract(j.input_json, '$.parse_run_id'), j.lease_expires_at, j.available_at, 0
 FROM acquisition_jobs j JOIN collections c USING (collection_id)
+WHERE NOT (
+    j.job_type='LOCATE_PDF' AND j.status='FAILED_TERMINAL'
+    AND COALESCE(j.rule_version, '') LIKE 'public-repository-v%'
+    AND json_extract(j.input_json, '$.browser_request_id') IS NOT NULL
+    AND EXISTS (
+        SELECT 1 FROM acquisition_jobs newer
+        WHERE newer.job_type='LOCATE_PDF' AND newer.rule_version LIKE 'public-repository-v%'
+          AND json_extract(newer.input_json, '$.browser_request_id') =
+              json_extract(j.input_json, '$.browser_request_id')
+          AND (newer.created_at > j.created_at OR
+               (newer.created_at = j.created_at AND newer.job_id > j.job_id))
+    )
+)
 """
 
 
