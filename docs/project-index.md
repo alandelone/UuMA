@@ -15,8 +15,9 @@ Use this page to locate context without loading the whole repository.
 | `deploy/`, `scripts/` | Local services and deployment | Operating UuMA or Hermes |
 | `tests/` | Executable contracts | Verifying any behavior change |
 
-Architecture: `docs/architecture/system-architecture.md`. Multi-Agent Logic Graphs:
-`docs/logic-graphs.md`. Graph and KAG details:
+Architecture: [historical V1 system architecture](architecture/system-architecture.md).
+[Multi-Agent logic graphs](logic-graphs.md) are also a historical V1 design, not the current
+specialist roster or data-source map. Graph and KAG details:
 `docs/architecture/graph-engineering.md` and `docs/architecture/wisdom-kag.md`. MCP contracts:
 `docs/contracts/mcp-boundaries.md`.
 

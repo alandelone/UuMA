@@ -55,7 +55,7 @@ The Live Interface at `C:\Users\Alandelone\CodeSpace_Local\livechat_agent` is an
 | [Brainstormer](./brainstormer.md) | Persistent reasoning partner that explores, challenges, converges, and turns discussion into build-ready artifacts | `chatgpt-conversation://6a87c452-df88-83ec-ad5d-661a9d73e337` |
 | [Yonc](./yonc.md) | Project management, proactive decomposition, capability-informed assignment proposals, and progress review | User clarification 2026-09-26 and linked Yonc design documents |
 | [Librarian](./librarian.md) | Server-side archive design for agent records and two-Windows history/project files; 2026-10-28 baseline had a tested read-only MCP component and pending collection/deployment; see [later deployment history](../operations/librarian-implementation-status.md) | [Agent memory discussion](https://chatgpt.com/c/6ae14601-5608-83ec-ae5a-b6a5af1fee39) and combined user review 2026-10-28 |
-| [Multi-Agent Logic Graphs](../logic-graphs.md) | Multi-Agent orchestration, decision trees, and profile workflows | Architecture & Implementation baseline |
+| [Multi-Agent Logic Graphs](../logic-graphs.md) | Historical V1 orchestration, decision trees, and profile workflows; roster and data paths require current verification | Architecture & Implementation baseline |
 
 ## Naming decisions
 

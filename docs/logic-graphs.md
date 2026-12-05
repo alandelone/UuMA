@@ -1,5 +1,15 @@
 # UuMA Multi-Agent 系统工作流与逻辑图 (Logic Graphs & Workflows)
 
+> **Historical V1 design, not the current service map.** The four-specialist diagram and
+> database names below record an earlier design and omit later specialists such as Yonc, Honc
+> and Librarian. In particular, the `rstv4.db` label is not the current Catalog owner: the
+> RSTV4 development [Catalog web](../../RSTV4/src/rstv4/catalog_web.py) and
+> [acquisition worker](../../RSTV4/src/rstv4/acquisition_worker.py) use `data/catalog.db`
+> relative to their configured project root. This does not make that file the only Scholar
+> data store or establish the deployed path. Use the [documentation index](README.md),
+> [agent release runbook](operations/agent-development-and-release.md), current owning source
+> and running-service configuration for present ownership and behavior.
+
 > **版本**：v1.0  
 > **归属**：UuMA 控制面与 Hermes Multi-Agent 系统架构  
 > **核心组件**：1 个顶层总控 (Hermes Orchestrator) + 4 个专业领域专家 (Brainstormer, Scholar, Wisdom-Oldman, 锻造Lab_Bot)。
@@ -43,6 +53,9 @@ graph TD
 ```
 
 ### 核心数据主权矩阵 (Federated SoT Matrix)
+
+以下矩阵记录 V1 设计名称，不能用于确定现行数据库路径或完整 Agent 清单。
+
 | 领域与核心事实 | 唯一权威存储 (Source of Truth) | 协作准则 |
 |---|---|---|
 | **全局任务契约、路由决策、安全审计、计算机控制** | **Hermes Orchestrator (`uuma.db`)** | 专家 Agent 无权越权接管调度或篡改控制面记录 |
