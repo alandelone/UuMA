@@ -1,5 +1,11 @@
 # 有界 worker 与服务器账号池实施记录
 
+> **迁移试点记录：** 下文生产机器人尚未切换、共享 gateway 影响“五个 Agent”及
+> 待完成事项是当时状态，不是当前部署事实。后续
+> [账户租约监督修复](../operations/provider-pool-supervision-20261027.md)和
+> [开发与发布手册](../operations/agent-development-and-release.md)记录了后续变化；
+> 维护前核对实际运行版本、配置和全部受影响服务。
+
 本记录对应五个 Agent 迁移的试点进展。五个生产机器人尚未切换；工作站上的
 Orchestrator、Scholar 和浏览器继续留在原处。
 
