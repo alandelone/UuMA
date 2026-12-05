@@ -4,6 +4,8 @@
     ".archify/**": true,
     ".agents/teamwork/**": true,
     "active-session/wisdom-code-audit/**": true,
+    "active-session/.progress.md.*.tmp": true,
+    "active-session/HANDOFF.md.bak*": true,
     "scratch/**": true
   }
 }

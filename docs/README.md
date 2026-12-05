@@ -40,8 +40,10 @@ that a `yonc-project` tool is absent. Check the MCP facade, its API and the sele
 
 [Reviews](reviews/) contain immutable evidence, archived source and dated test artifacts. They are
 not a source of current implementation. Default ripgrep searches also exclude historical Archify
-and teamwork artifacts, the Wisdom session audit and scratch scripts. Search a specific excluded
-path with `rg --no-ignore PATTERN PATH`. The session handoff and progress remain searchable.
+and teamwork artifacts, the Wisdom session audit, old handoff backups, temporary progress
+projections and scratch scripts. Search a specific excluded path with `rg --no-ignore PATTERN PATH`.
+The current session handoff and progress remain searchable; backups and temporary projections are
+historical copies, not additional current handoffs.
 The [Scholar acceptance snapshot guide](reviews/scholar-rstv4-2026-09-30/formal-all11-current-integrated-2026-10-16/ARCHIVED-SNAPSHOTS.md)
 locates 96 expanded duplicates retained in their original ZIP and explains how to verify them.
 The exclusions apply to ripgrep's normal discovery, not every search tool: `git grep` searches
@@ -50,7 +52,7 @@ historical path can include them. For `git grep`, scope the search to the curren
 for example `git grep -n PATTERN -- src/ tests/`, or explicitly exclude the historical paths:
 
 ```text
-git grep -n PATTERN -- . ':(exclude)docs/reviews/**' ':(exclude).archify/**' ':(exclude).agents/teamwork/**' ':(exclude)active-session/wisdom-code-audit/**' ':(exclude)scratch/**'
+git grep -n PATTERN -- . ':(exclude)docs/reviews/**' ':(exclude).archify/**' ':(exclude).agents/teamwork/**' ':(exclude)active-session/wisdom-code-audit/**' ':(exclude)active-session/.progress.md.*.tmp' ':(exclude)active-session/HANDOFF.md.bak*' ':(exclude)scratch/**'
 ```
 
 In PowerShell the single quotes preserve the Git pathspecs. The checked-in

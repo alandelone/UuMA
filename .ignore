@@ -3,4 +3,6 @@
 /.archify/
 /.agents/teamwork/
 /active-session/wisdom-code-audit/
+/active-session/.progress.md.*.tmp
+/active-session/HANDOFF.md.bak*
 /scratch/
