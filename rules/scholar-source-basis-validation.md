@@ -1,7 +1,15 @@
+# Scholar source-basis validation: recorded execution context
 
-
+These entries describe the named October 2026 source-basis runs and their corrections.
+Apply their exact case counts, paths and retry limits to those runs only; preserve the general
+source-provenance and scientific-review requirements. Check current source and later decisions
+before using a historical status as current.
 
 ### Canonical statement system instructions and native metadata order, 2026-10-05
+
+> **Superseded diagnosis:** The claim immediately below that v1 omitted system instructions
+> is incorrect. See the [following correction](#correction-canonical-v1-already-had-system-instructions-exact-role-schema-context),
+> based on the frozen source and actual-wire audit. The original diagnosis is retained as evidence.
 
 Canonical v1 exhausted three actual annotations. Its classes omitted with_instructions,
 so the intended source contract was only a user input; model copied raw heading including

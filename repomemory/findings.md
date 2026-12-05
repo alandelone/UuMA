@@ -1687,6 +1687,10 @@ unchanged, preserve both full discovery logs, and do not add skips or mocks for 
 
 ### Canonical statement system instructions and native metadata order, 2026-10-05
 
+> **Superseded diagnosis:** The claim immediately below that v1 omitted system instructions
+> is incorrect. See the [following correction](#correction-canonical-v1-already-had-system-instructions-exact-role-schema-context),
+> based on the frozen source and actual-wire audit. The original diagnosis is retained as evidence.
+
 Canonical v1 exhausted three actual annotations. Its classes omitted with_instructions,
 so the intended source contract was only a user input; model copied raw heading including
 superscript and confused scientific term IDs with unit metadata. Preserve all actual
