@@ -41,6 +41,19 @@ scientific acceptance or permission to publish. Preserve source bindings,
 identity, provenance and explicit research-review decisions. Do not use a
 candidate's lack of scientific approval as an invented processing prerequisite.
 
+## Implementation and configuration check
+
+This user rule describes the required behavior; it does not prove every worker or deployment
+already implements it. In the current RSTV4 development source, [reading policy](../../RSTV4/src/rstv4/reading_policy.py)
+still defaults to a midnight–08:00 admission window and checks `RSTV4_BYPASS_NIGHT_WINDOW`.
+[Acquisition dispatch](../../RSTV4/src/rstv4/acquisition_dispatch.py) defaults to the legacy
+policy unless `RSTV4_ACQUISITION_QUEUE_POLICY=v2`, and the
+[worker](../../RSTV4/src/rstv4/acquisition_worker.py) retains a legacy foreground-yield branch.
+The v2 path does not apply that same cross-stage yield, but its presence alone does not prove
+fair capacity or actual pipeline progress. Inspect the selected release, process environment,
+active holds and observed claims before describing the running system as compliant. Do not
+remove a real review hold or infer that a particular environment variable is enabled.
+
 ## Verification and visibility
 
 Report whether a stage is running, waiting on a named prerequisite/resource,

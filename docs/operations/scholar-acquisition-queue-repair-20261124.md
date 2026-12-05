@@ -1,5 +1,13 @@
 # Scholar acquisition queue repair — 24 November 2026
 
+> **Historical admission policy:** This record describes the November 24 deployment and its
+> observed foreground-yield behavior. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> requires eligible work to progress and long tasks not to starve other stages. Current development
+> source still has configuration-dependent legacy admission branches; the rule links the actual
+> source. Check the selected release, worker configuration and real job claims rather than treating
+> the queue counts, waiting samples or policy described below as current. Preserve applicable
+> explicit pauses, source integrity checks and review holds.
+
 The approved repair is implemented and deployed. The original DOI/PDF starvation and dependency-blocked screening/deep-reading suppression of profiles were corrected. Full three-profile canary acceptance remains partial: one selected profile and its original screening request succeeded; two still await legitimate foreground manual reading.
 
 The user approved the [investigation proposal](scholar-acquisition-queue-investigation-proposal-20261124.md), then confirmed exclusive worker management by this session before the coordinated cutover.
