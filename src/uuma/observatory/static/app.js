@@ -421,7 +421,7 @@
     if (fleetRefreshPending) return fleetRefreshPending;
     fleetRefreshPending = (async () => {
       try {
-        const res = await fetch('/api/observatory/agents');
+        const res = await fetch('/api/observatory/agents', { signal: AbortSignal.timeout(12000) });
         if (!res.ok) throw new Error(`Fleet source returned ${res.status}`);
         const data = await res.json();
         if (!Array.isArray(data.agents)) throw new Error('Invalid fleet snapshot');
@@ -433,6 +433,11 @@
         autoSelectFirstItem();
       } catch (err) {
         console.warn('Fleet refresh failed; retaining the last known records:', err);
+        if (!state.agents.length) {
+          state.agents = [{agent_id: 'scholar', name: 'Scholar', role: '文献研究',
+            source_name: 'Catalog', status: 'UNKNOWN', health: 'UNKNOWN', items: []}];
+          renderWorkspaces();
+        }
       } finally {
         fleetRefreshPending = null;
       }
@@ -509,7 +514,7 @@
 
   async function fetchScholarCatalogItem() {
     const response = await fetch('/api/observatory/agents/scholar/items', {
-      cache: 'no-store', signal: AbortSignal.timeout(10_000),
+      cache: 'no-store', signal: AbortSignal.timeout(45_000),
     });
     if (!response.ok) throw new Error(`Scholar source returned ${response.status}`);
     const data = await response.json();
