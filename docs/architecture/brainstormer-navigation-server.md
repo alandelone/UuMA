@@ -1,5 +1,10 @@
 # Brainstormer 导航服务迁移
 
+> **迁移设计和当时的操作记录：** 下方路径、端口和复制命令不代表当前运行配置，
+> 也不授权重复执行迁移。[后续服务器记录](../operations/brainstormer-observatory-server-topics-2026-10-28.md)
+> 和[发布手册](../operations/agent-development-and-release.md)用于查找所有者和回执；先核对当前
+> 运行版本及写入者，不要创建替代数据库或覆盖新的历史。
+
 工作站默认保持 `127.0.0.1:8772`。服务器 Hermes API 使用该端口时，导航服务使用
 另一个已检查为空闲的 loopback 端口，例如 `8773`。
 
