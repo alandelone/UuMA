@@ -4,22 +4,23 @@
 > Its NAS pause was followed by the [November 5 publication receipt](../operations/librarian-overview-20261105.md).
 > Verify current ownership, configuration, publication and recovery receipts before acting.
 
-> Current production update, 2026-11-04: server Librarian, scoped Worker MCP,
-> seven-tool read MCP and guarded A2A execution are deployed and verified.
-> Server daily capture has 42 registered sources. First-PC collection is active;
+> Production observation, 2026-11-04: server Librarian, scoped Worker MCP,
+> seven-tool read MCP and guarded A2A execution were deployed and verified.
+> Server daily capture had 42 registered sources. First-PC collection was active;
 > partial files, app repair, project-file coverage, second-PC enrollment and offline
 > key custody remained unfinished. NAS publication was paused at that observation.
-> See [current implementation status](../operations/librarian-implementation-status.md).
+> See [implementation and recovery history](../operations/librarian-implementation-status.md).
 > Earlier status statements below are historical.
 
 > Status update, 2026-10-30: Restricted server intake, a NAS publication timer,
-> and initial encrypted captures are now deployed; full Librarian agent/A2A/MCP
-> integration and daily capture schedules remain unfinished. See the current
-> [implementation status](../operations/librarian-implementation-status.md).
+> and initial encrypted captures were deployed; full Librarian agent/A2A/MCP
+> integration and daily capture schedules were unfinished at that time. See the later
+> [implementation and recovery history](../operations/librarian-implementation-status.md).
 > The older implementation-status statements below describe the earlier review.
 
-Status: complete architecture baseline and tested read-only MCP component; capture and production
-activation remain implementation work  
+Status on 2026-10-28: architecture baseline and tested read-only MCP component; capture and production
+activation were implementation work at that time. See later deployment history above.
+
 Updated: 2026-10-28, Asia/Singapore (UTC+8)  
 Canonical name: `Librarian`; `Library` was the earlier discussion name  
 Intended runtime: `alandelone-server-001`

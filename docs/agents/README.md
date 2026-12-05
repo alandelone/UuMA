@@ -54,7 +54,7 @@ The Live Interface at `C:\Users\Alandelone\CodeSpace_Local\livechat_agent` is an
 | [锻造Lab_Bot](./forge-lab-bot.md) | Hardware lab operations, inventory, build traceability, procurement, and engineering lessons | `chatgpt-conversation://6a8d3f19-c4c4-83ec-8342-bbd5d823e0a3` |
 | [Brainstormer](./brainstormer.md) | Persistent reasoning partner that explores, challenges, converges, and turns discussion into build-ready artifacts | `chatgpt-conversation://6a87c452-df88-83ec-ad5d-661a9d73e337` |
 | [Yonc](./yonc.md) | Project management, proactive decomposition, capability-informed assignment proposals, and progress review | User clarification 2026-09-26 and linked Yonc design documents |
-| [Librarian](./librarian.md) | Server-side archive design for agent records and two-Windows history/project files; tested read-only MCP component, collection/deployment pending | [Agent memory discussion](https://chatgpt.com/c/6ae14601-5608-83ec-ae5a-b6a5af1fee39) and combined user review 2026-10-28 |
+| [Librarian](./librarian.md) | Server-side archive design for agent records and two-Windows history/project files; 2026-10-28 baseline had a tested read-only MCP component and pending collection/deployment; see [later deployment history](../operations/librarian-implementation-status.md) | [Agent memory discussion](https://chatgpt.com/c/6ae14601-5608-83ec-ae5a-b6a5af1fee39) and combined user review 2026-10-28 |
 | [Multi-Agent Logic Graphs](../logic-graphs.md) | Multi-Agent orchestration, decision trees, and profile workflows | Architecture & Implementation baseline |
 
 ## Naming decisions
@@ -63,7 +63,7 @@ The Live Interface at `C:\Users\Alandelone\CodeSpace_Local\livechat_agent` is an
 - `锻造Lab_Bot` is the canonical system and display name. `forge-lab-bot.md` is only its ASCII file slug.
 - `Scholar` is the customized agent name. Its source discussion sometimes used `Researcher` as the role description.
 - `Brainstormer` remains the canonical name even though its function is broader than idea generation.
-- `Librarian` is the canonical name accepted on 2026-10-28; `Library` is the historical name. Its read-only MCP component is implemented and isolated-tested; collection and production deployment remain pending.
+- `Librarian` is the canonical name accepted on 2026-10-28; `Library` is the historical name. At that baseline its read-only MCP component was isolated-tested and collection and deployment were pending. See [later deployment history](../operations/librarian-implementation-status.md); verify live status separately.
 
 ## Cross-system ownership
 
@@ -74,7 +74,7 @@ The specialist profiles have distinct ownership and collaboration responsibiliti
 | Routing, monitoring, delegation, final coordination | Hermes Orchestrator |
 | Discussion state, assumptions, decisions, design convergence | Brainstormer |
 | User project graph management, decomposition, assignment proposals, and progress review | Yonc; accepted project state belongs to the Yonc backend |
-| Project memory archive, cross-computer backup coverage, provenance, and contextual retrieval | Librarian; existing project and domain authorities retain ownership; production integration pending |
+| Project memory archive, cross-computer backup coverage, provenance, and contextual retrieval | Librarian; existing project and domain authorities retain ownership; production integration was pending at the 2026-10-28 baseline |
 | Scientific questions, methods, experiments, claims, publication lifecycle | Scholar |
 | Reusable world/domain knowledge, evidence map, knowledge gaps | Wisdom-Oldman |
 | Component definitions, schematics, design BOMs, design revisions | eSchematic |

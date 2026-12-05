@@ -6,7 +6,8 @@ The user renamed this agent **Librarian** on 2026-10-28. The current canonical r
 This file preserves the earlier discussion and evidence; latest explicit naming, daily-midnight
 cadence, and A2A/read-MCP decisions are recorded in those current documents.
 
-Status: discussion baseline; implementation and deployment remain future work  
+Status on 2026-10-28: discussion baseline; implementation and deployment were future work. See [later deployment history](../operations/librarian-implementation-status.md) and verify live status.
+
 Last updated: 2026-10-28, Asia/Kuala_Lumpur  
 Intended runtime: server side; service and storage layout remain proposed  
 Primary role: preserve and retrieve project memory across Windows computers and agent domain systems  
