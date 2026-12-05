@@ -1,7 +1,13 @@
 # Private access links for Live, Hermes and Scholar
 
-Deployed 2026-10-21. These three public domains now require the existing Observatory
-credential, using the same `/?auth=<existing Observatory token>` link format as AGTS:
+> **Historical deployment record:** The live deployment and validation below are observations
+> from 2026-10-21, not proof of current routes, authentication or service ownership. Inspect
+> the active tunnel, gateway release and token configuration before changes or public-access
+> claims. The [Yonc route record](operations/yonc-public-route-server-20261105.md) documents a
+> later, separate route.
+
+The [current development source](../src/uuma/public_access.py) configures the following six
+hostnames. Their presence in source does not establish that each is currently deployed or tested:
 
 - `https://live.95963210.xyz/`
 - `https://hermes.95963210.xyz/`
@@ -14,13 +20,15 @@ The first valid link sets a six-month (180-day), Secure, HttpOnly, SameSite=Stri
 restricted to that individual host, then redirects to the same path with `auth` removed.
 Other query parameters and deep links survive. Users can also enter the existing token
 on the access page. Invalid tokens and anonymous HTTP requests are rejected with 401;
-anonymous WebSocket upgrades are rejected. AGTS also issues a six-month (180-day)
-HttpOnly browser cookie from its existing server. All four share the lifetime constant
+anonymous WebSocket upgrades are rejected. AGTS also issued a six-month (180-day)
+HttpOnly browser cookie from its existing server. The three validated gateway hosts and AGTS shared the lifetime constant
 in `src/uuma/browser_sessions.py`. Reopen each private access link once to replace any
 previous eight-hour browser cookie; existing access links and tokens still work.
 
-The cookie contains a host-bound HMAC and expiry, not the access token. The gateway reads
-`%LOCALAPPDATA%\UuMA\observatory.token`; changing that credential invalidates its sessions.
+The cookie contains a host-bound HMAC and expiry, not the access token. The development gateway
+reads `observatory.token` under its configured UuMA data directory; the 2026 deployment used
+`%LOCALAPPDATA%\UuMA\observatory.token`. Check the active process configuration for the actual
+path. Changing the credential invalidates its sessions.
 Do not copy the credential into source, documentation, process arguments, or logs.
 Request access logging is disabled, and responses specify no-store and no-referrer.
 
@@ -31,8 +39,10 @@ HTTP bodies/responses without buffering, SSE and WebSocket text/binary traffic. 
 application credentials and cookies while withholding its own session cookie from upstream.
 Explicit cross-origin mutations and WebSocket upgrades are rejected.
 
-The `agent-local` Cloudflare tunnel's existing three hostnames now point to 8791. The
-gateway sends Live to 5173, Hermes to 9119, and Scholar to 8875. Hermes retains its existing
+At the 2026-10-21 deployment, the `agent-local` Cloudflare tunnel's three validated hostnames
+pointed to 8791. The development source sends Live to 5173, Hermes to 9119, and Scholar to 8875;
+it also lists the three printer hosts above. This does not establish their current tunnel routes
+or deployment. Hermes retained its existing
 Cloudflare HTTP Host Header override `localhost:9119` and native upstream host validation.
 Phoenix, Yonc, AGTS, Wisdom Graph, RDP, and their route order/settings are unchanged.
 The six-month lifetime update refreshed only the public access gateway and Observatory
