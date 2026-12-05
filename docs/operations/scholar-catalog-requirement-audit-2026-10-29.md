@@ -1,5 +1,10 @@
 # Scholar Catalog requirement audit, 2026-10-29
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 The full goal is not complete. This audit supersedes the earlier statement that only the initial recovery, deep recovery and actual FULL import remain. Current source and runtime expose an additional independent implementation gap: global natural-language full-text retrieval and evidence-backed candidate semantic relation generation. A prior rough80percent estimate was not a weighted acceptance measurement.
 
 The existing Catalog query supports candidate-inclusive Theme text filters, coverage-role/status filters, distinct-paper ANY/ALL operations, and reviewed alias/merge groups. It does not search the source passages semantically: the whole normalized user sentence is tested as a substring of Theme labels/definitions. A zero-result live query is supporting behavior, not the sole proof of missing semantic recall. Current global API/MCP definitions and the query implementation were inspected. Field-scoped FieldKG semantic runs do not satisfy global unmapped content.

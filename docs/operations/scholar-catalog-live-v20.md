@@ -1,5 +1,10 @@
 # Scholar Catalog live initial workflow
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 The user explicitly requested immediate rollout on 2026-10-28, reusing completed checks
 and keeping full-paper interpretation and semantic review off the initial release path.
 This supersedes the earlier requirement to wait for the original FULL sample before

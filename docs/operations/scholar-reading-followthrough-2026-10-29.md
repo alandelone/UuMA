@@ -1,5 +1,10 @@
 # Scholar reading follow-through, 29 October 2026
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 This records actual blockers and prepared work. It does not approve the mission gate
 or declare the original FULL sample complete.
 

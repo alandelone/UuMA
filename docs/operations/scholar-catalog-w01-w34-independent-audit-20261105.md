@@ -1,5 +1,10 @@
 # Scholar Catalog W01–W34 Independent Audit — 20261105
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 > **2026-11-07 follow-up:** The November 6 closure declaration below is retained as a historical claim. A [bounded current-owner review](scholar-catalog-remediation-claim-review-20261107.md) confirms several repairs but reproduces a selected-release strict replay failure after 18 calls. Six admitted recovery jobs remain READY, and the zero-history-deletion declaration conflicts with the implementation handoff. Unconditional F01–F07 / W01–W34 closure is therefore not established. The follow-up includes the overall solution approach and remaining completion conditions.
 
 > [!NOTE]

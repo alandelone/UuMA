@@ -1,5 +1,10 @@
 # Semantic full-text retrieval core implemented, 2026-10-29
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 Goal remains active/incomplete. Previous turn was progress: current scope audit discovered missing global full-text semantic retrieval/candidate aggregation. This turn implements its genuine semantic foundation in private content-retrieval-development-v1, copied hash-exactly from admitted v25 (423 files, baseline v294). Only two new modules and one new test file are authored; no production source/runtime/database was changed. RSTV4 has no CodeGraph; UuMA server embedding code and run_fieldkg.py were inspected through CodeGraph; deployment runbook and actual source guards/server placement were read.
 
 New src/rstv4/catalog_embeddings.py reuses the EXISTING server BGE-M3 CPU ONNX service via known-host-verified SSH ubuntu-server and stdlib Python. It does not deploy or restart a service, open a new listener or copy a credential. The request sends texts on stdin, never interpolates source text into shell arguments, reads the existing private embedding.env/token only on server, calls that service's actual/v1/embeddings, validates actual identity/ordered batch and finite normalized1024-vectors. No new recipient/provider is introduced. Model cache identity binds existing service generation using actual MainPID/start ticks/boot ID, so a server restart cannot silently reuse a potentially different encoder's vectors. It bounds batches1-16/text8000, query4000 and uses65s transport timeout. Failed service/identity is explicit, not silently substituted.

@@ -1,5 +1,10 @@
 # Scholar Catalog Reader Startup Repair — 20261111
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 The user asked to fix the remaining operational bugs so the system can be used without managing this project manually. This change targets the workstation Catalog Reading supervisor and its fixed-release selection.
 
 **Applied and verified on November 11 at 11:31 Malaysia time.** The Reading task is Running with one logical reader (a parent/child Python pair) on the new fixed engine. Daily midnight startup is installed; the next scheduled start is November 12 at 00:00. Daytime model-event count remains 3,110, all initial queue counts and the exact expired source lease remain unchanged, and the Web process pair and manifest are unchanged. No database restore or new model call occurred during the repair.

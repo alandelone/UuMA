@@ -1,5 +1,10 @@
 # Scholar acquisition queue investigation and proposed repair
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 Status: PROPOSED ONLY. Requested on 24 November 2026: investigate and propose before implementation.
 Scope: (1) DOI retries starving PDF acquisition; (2) screening/deep-reading retries starving paper-profile generation.
 Evidence window: 19:18-19:24 Asia/Singapore, 24 November 2026.

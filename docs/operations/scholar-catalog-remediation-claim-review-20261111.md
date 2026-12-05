@@ -1,5 +1,10 @@
 # Scholar Catalog Remediation Follow-up — 20261111
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 > **Later November 11 operational repair:** The [Reader startup repair](scholar-catalog-reader-startup-repair-20261111.md) has now been applied and verified. The selected source manifest is consistent, the dedicated Reading task is Running on the repaired engine, and daily midnight startup is installed. The observed stopped-reader/release issues below are historical findings superseded by that receipt. The six queued readings still require actual night outcomes; historical exceptions and final acceptance scope remain explicit.
 
 Review date: 2026-11-11, Asia/Kuala_Lumpur. This bounded review checks the newly supplied remediation statement. It reuses existing archive, search and review receipts; it does not repeat the whole W01–W34 audit or approve the implementation Goal.

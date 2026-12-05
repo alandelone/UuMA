@@ -1,5 +1,10 @@
 # Scholar Catalog Multi-Agent Execution Board (Reconciled 20261107)
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 > **2026-11-11 operational update:** [Reader startup repair applied](../scholar-catalog-reader-startup-repair-20261111.md). Reading now selects `catalog-reading-repair-20261111-ebfc1965c357`; all 454 source/parser files admit consistently, strict replay passes 209/209 contracts, and the task is Running with daily midnight startup. Web selection and processes are unchanged. Six recovery jobs remain admitted READY pending actual night outcomes. This update supersedes earlier stopped-reader/release snapshots without declaring the entire backlog or W01–W34 complete.
 
 > **2026-11-07 Reconciliation Note:** This board incorporates the authoritative findings from [scholar-catalog-remediation-claim-review-20261107.md](../scholar-catalog-remediation-claim-review-20261107.md). F01 strict publication replay has been empirically proven on canonical owner `RSTV4/data/catalog.db` under selected release `catalog-48cece41023e` reproducing all 209 model contracts verbatim without model execution. Operational statuses are reconciled: the 6 pinned recovery jobs are verified in `READY` admission status with downstream completion reserved for the authorized night window (00:00–08:00 MYT); historical emergency worker event purges are transparently documented; and live deployed candidate query receipts with honest incomplete vector coverage are recorded.

@@ -1,5 +1,10 @@
 # Live Catalog UI observation — 2026-10-28
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 The live owner at `http://127.0.0.1:8875/?view=all` was inspected in the in-app
 browser. This is actual production rendering, separate from earlier preview evidence.
 No reading request, model submission, review approval, or runtime restart occurred.

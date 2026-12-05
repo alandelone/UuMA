@@ -1,5 +1,10 @@
 # Catalog list responsiveness and source-verification boundaries
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 > **Investigation snapshot:** The counts, timings and proposed next implementation below describe
 > the inspected Catalog copy and test runs, not current library size, runtime performance or
 > deployment. Inspect the current RSTV4 source, selected release and actual owner before applying

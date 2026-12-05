@@ -1,5 +1,10 @@
 # Scholar initial preview repair: live rollout
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 The scoped repair became live at 01:55 Malaysia time on 29 October 2026. The user's
 release boundary is to run the workflow with lightweight, relevant verification.
 Initial workflow availability does not wait for the separate original deep sample.

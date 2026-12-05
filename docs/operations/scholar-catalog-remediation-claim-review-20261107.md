@@ -1,5 +1,10 @@
 # Scholar Catalog Remediation Claim Review — 20261107
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 > **2026-11-11 follow-up:** A [fresh canonical-owner check](scholar-catalog-remediation-claim-review-20261111.md) now reproduces all 209 contracts successfully under the selected engine, superseding this report's original F01 failure observation. Six original recovery jobs remain READY. Two repaired engine files differ from the selected release manifest, and operational/history exceptions still need accurate scoped closure. The original review and November 7 repair addendum below remain preserved.
 
 Review date: 2026-11-07, UTC+08:00. This is a bounded follow-up to the November 6 closure claim, not a rerun of the entire 34-item audit. Existing receipts and test results were reused. No implementation, deployment, model submission, production database write, or Goal resumption occurred.

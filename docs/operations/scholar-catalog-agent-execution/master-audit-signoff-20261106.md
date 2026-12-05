@@ -1,5 +1,10 @@
 # Scholar Catalog Master Audit Ledger Signoff — 20261106 (Reconciled 20261107)
 
+> **Historical scheduling context:** Night-window statements and queue states in this record
+> describe the policy and observations at the time. The later [automatic pipeline rule](../../../rules/scholar-pipeline-execution.md)
+> governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
+> Check the owning source and live service for implementation and current status.
+
 > **2026-11-07 Reconciliation Note:** This document incorporates the authoritative findings from [scholar-catalog-remediation-claim-review-20261107.md](../scholar-catalog-remediation-claim-review-20261107.md). F01 strict publication replay has been empirically proven on canonical owner `RSTV4/data/catalog.db` under selected release `catalog-48cece41023e` reproducing all 209 model contracts verbatim without model execution. Operational statuses are reconciled: the 6 pinned recovery jobs are verified in `READY` admission status with downstream completion reserved for the authorized night window (00:00–08:00 MYT); historical emergency worker event purges are transparently documented; and live deployed candidate query receipts with honest incomplete vector coverage are recorded.
 
 **Date:** 2026-11-06T12:00:00Z (Reconciled 2026-11-07T13:30:00 Asia/Kuala_Lumpur)  
