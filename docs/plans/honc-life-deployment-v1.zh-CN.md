@@ -1,5 +1,10 @@
 # honc 生活模块运行与维护协议 v1
 
+> **2026-10-14 工作站部署记录：** 下述工具数量、启动路径、服务和验收范围均是当时
+> 的快照。Honc 后续迁至服务器；进行变更前先读[开发与发布手册](../operations/agent-development-and-release.md)，
+> 核对实际运行配置、源码版本和数据所有者。不能凭本页重建旧工作站数据库或接收器。
+> [计划索引](README.md)列出后续相关源码与规则。
+
 日期：2026-10-14，Asia/Kuala_Lumpur。适用现有 Hermes/honc，沿用原 Agent loop。
 功能说明与验收入口：`docs/reviews/honc-architecture-2026-10-13/live-setup-review.zh-CN.md`。
 本文件不批准 UuMA 全局 gate；mission_status.json 仍是该状态的唯一来源。

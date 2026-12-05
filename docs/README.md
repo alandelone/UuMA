@@ -7,6 +7,7 @@ configuration and receipts for deployed behavior. A document date is not proof o
 - [Mission status](../mission_status.json) identifies the current gate and stage.
 - [Session handoff](../active-session/HANDOFF.md) records recent work; verify live state.
 - [Operations index](operations/README.md) distinguishes runbooks from dated receipts.
+- [Plans index](plans/README.md) maps historical proposals to current sources and rules.
 - [Agent development and release runbook](operations/agent-development-and-release.md) identifies
   owners, source locations and release checks. Verify the actual running versions before changes.
 - [Project index](project-index.md) maps source areas to relevant architecture and contracts.
