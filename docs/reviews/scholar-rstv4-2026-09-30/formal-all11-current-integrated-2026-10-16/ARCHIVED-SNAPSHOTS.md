@@ -6,6 +6,11 @@ The first cleanup removed 92 expanded duplicates. The remaining four (`0124`, `0
 and `0246`) were later removed after their working-tree bytes were checked against their ZIP
 members by SHA-256. Check the manifest for the exact member and verify its hash before use.
 
+From the UuMA repository root, `.venv/Scripts/python.exe scripts/verify-archived-snapshots.py`
+checks the ZIP and external manifests agree, then streams every matching snapshot to verify its
+size and SHA-256. It does not extract files, check the other manifest members or prove scientific
+acceptance. It exits with an error if a snapshot is missing, duplicated or inconsistent.
+
 To inspect an archived snapshot, open the ZIP and use the path listed in the manifest. For a complete unpacked copy, extract the ZIP into a separate directory outside the active source checkout so its historical code cannot be confused with current source.
 
 The manifest records paths relative to the extracted acceptance package. The 96 action files
