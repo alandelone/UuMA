@@ -1,5 +1,12 @@
 # Wisdom-Oldman Telegram progress queries
 
+> **Historical rollout and validation:** This page records the 2026-10-20 progress-command
+> implementation and later dated changes. The original workstation deployment and activation
+> limit below are not current service status. Wisdom was subsequently migrated to the server;
+> see the [cutover record](operations/distributed-cutover-20261022.md) and
+> [release runbook](operations/agent-development-and-release.md). Check the installed plugin,
+> gateway and actual database owner before relying on command availability or data freshness.
+
 2026-10-20: user requested applying the Brainstormer-style Telegram operation to Wisdom-Oldman,
 specifically for checking progress. Scope is read-only queries, without topic switching, new
 research, pause/resume, or changing research routes.
@@ -40,7 +47,7 @@ model preservation. Installed handlers were loaded in a fresh Hermes process and
 read actual topics and task progress via the real MCP connection. All three Telegram menu scopes
 were published and read back; no chat messages or research tasks were created by verification.
 
-Activation limit: the already-running gateway had an active agent; its control pipe did not answer
+Activation limit at the initial rollout: the already-running gateway had an active agent; its control pipe did not answer
 the safe reload probe. It was not force-stopped. The plugin and menu are installed, but registration
 in that existing process is unverified until a normal gateway reload/restart. No claim is made that
 a Telegram user-message round trip was tested. Other profiles and their active work were preserved.

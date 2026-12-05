@@ -1,5 +1,11 @@
 # Wisdom discovery channels: verified causes and proposed remediation
 
+> **Historical investigation:** Queue states, database-owner observations and proposed next
+> steps below are scoped to 2026-11-07. Later work completed a separate verified ChatGPT
+> search round trip; see the [2026-11-11 connection repair](wisdom-connection-repair-20261111.md).
+> That later receipt does not prove every earlier request succeeded or establish current channel
+> health. Inspect each request, its actual owner and current service before retrying or changing it.
+
 Date: 2026-11-07 UTC+8. Scope: four user annotations on the onion research audit.
 This turn inspects existing receipts and proposes a concrete repair. No production queue,
 account, research state, service, source release or canonical knowledge was modified.
