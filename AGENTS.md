@@ -19,6 +19,8 @@ archived code and CodeGraph results under `docs/reviews/` as historical evidence
 implementation. Resolve symbols against the owning repository current source and verify runtime
 state against the running service. Default ripgrep searches exclude reviews via `.ignore`; use
 `rg --no-ignore` with a specific review path when investigating historical evidence.
+`.ignore` does not filter `git grep` or all IDE searches: scope them to the owning source or use
+the explicit exclusions in [the documentation index](docs/README.md). Always check result paths.
 
 ## Project structure
 

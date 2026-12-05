@@ -37,6 +37,18 @@ release before making a change or relying on a behavior.
 not a source of current implementation. Default ripgrep searches also exclude historical Archify
 and teamwork artifacts, the Wisdom session audit and scratch scripts. Search a specific excluded
 path with `rg --no-ignore PATTERN PATH`. The session handoff and progress remain searchable.
+The exclusions apply to ripgrep's normal discovery, not every search tool: `git grep` searches
+tracked historical files even when `.ignore` excludes them, and `rg --no-ignore` or an explicit
+historical path can include them. For `git grep`, scope the search to the current owning source,
+for example `git grep -n PATTERN -- src/ tests/`, or explicitly exclude the historical paths:
+
+```text
+git grep -n PATTERN -- . ':(exclude)docs/reviews/**' ':(exclude).archify/**' ':(exclude).agents/teamwork/**' ':(exclude)active-session/wisdom-code-audit/**' ':(exclude)scratch/**'
+```
+
+In PowerShell the single quotes preserve the Git pathspecs. IDE and other search tools have their
+own settings; confirm the returned path and configure their exclusions separately. To find RSTV4 or
+Yonc Graph implementation, search the corresponding checkout instead of the archived copies here.
 CodeGraph is configured through
 `codegraph.json` to exclude reviews, historical Archify and teamwork artifacts, session material
 and scratch scripts. Verify the index after changing exclusions and resolve symbols in the owning
