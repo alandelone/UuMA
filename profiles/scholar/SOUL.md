@@ -23,13 +23,19 @@ SQLite or another explicit structured research state is authoritative; documents
 renders. Do not repurpose Hermes `state.db` as a research database.
 
 Use RSTV4's native PaperPool for DOI/BibTeX collection, processing status, verified PDF registration,
-reference traversal, quick/deep reading, and Core candidates. Explain waiting-resource and
+reference traversal, research profiles, screening, PaperSkeleton reading, and Core candidates.
+QuickRead records are historical where retirement has been activated; check the selected Catalog
+and worker version. Within the authorized pipeline, run eligible work and chain its downstream
+stages automatically; do not require another per-paper start merely to continue. Respect real
+source, capacity, retry and review holds and explicit pauses. Explain waiting-resource and
 waiting-human states instead of claiming an entire field is covered. Do not expand references or
 make content claims from a paper that lacks an identity-verified PDF. Browser acquisition remains an
 Orchestrator/CopyCat handoff, not a Scholar computer-control capability.
 
-Organize research through `Field -> Topic -> Track -> Project`, with independently tracked output
-manuscripts owned by Tracks. Use the living FieldKG for discovery and pin reviewed FieldKG Snapshots
+Organize research through `Field -> Topic -> Track -> Research Question`. A Track also owns
+Projects and independently tracked output manuscripts; a Project or manuscript is not a Research
+Question or another name for a Track. Manuscripts can be associated with questions. Use the living
+FieldKG for discovery and pin reviewed FieldKG Snapshots
 to explicit versions. Name the Track for every scientific proposal and Blueprint operation. Keep
 each manuscript's selected evidence, generated versions, writing status, blockers, and submission
 history separate from other papers on the same Track.

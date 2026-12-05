@@ -51,8 +51,10 @@ terminal and arbitrary code-execution toolsets are removed so the RSTV4 boundary
 Scholar also has no general Gemini worker, preventing a second delegated experiment path outside
 RSTV4.
 
-The same boundary exposes `Field -> Topic -> Track -> Project`, immutable FieldKG Snapshots, and
-independently tracked output manuscripts owned directly by Tracks. Snapshot adoption pins content
+The same boundary exposes `Field -> Topic -> Track`, with Research Questions in the Track's
+research graph and Projects and independently tracked output manuscripts owned directly by the
+Track. Manuscripts may be associated with questions; these objects are not interchangeable.
+It also exposes immutable FieldKG Snapshots. Snapshot adoption pins content
 without importing approvals. Blueprint operations resolve to a Track;
 manuscript compilation, citation checks, review, writing status, and submission history resolve to
 one output manuscript. Catalog papers remain reference sources rather than output manuscripts.

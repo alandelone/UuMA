@@ -494,8 +494,10 @@ and impersonation are excluded from the automated pipeline.
 
 ### Implemented hierarchy and paper tracking
 
-RSTV4 now supports `Field -> Topic -> Track -> Project`, immutable versioned FieldKG Snapshots, and
-independently tracked output manuscripts owned by Tracks. Each Track owns a Blueprint and independent
+RSTV4 organizes the research hierarchy as `Field -> Topic -> Track -> Research Question`.
+Projects and independently tracked output manuscripts are Track-owned objects, not substitutes for
+the Track or its questions. It also supports immutable versioned FieldKG Snapshots.
+Each Track owns a Blueprint and independent
 research milestones; one Track may produce multiple manuscripts with separate writing status, blockers,
 versions, scientific-review flags, and append-only submission events. Catalog papers remain source
 literature. Snapshot adoption pins a version and reports newer versions without silently updating

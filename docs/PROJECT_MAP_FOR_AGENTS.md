@@ -224,7 +224,7 @@ UuMA/
 - **主要职责**:
   1. 遵循科学链路：`Evidence -> Validated Gap -> Idea -> Method -> Test -> Claim`。
   2. 维护领域知识库 (FieldKG)，对接 RSTV4 论文池 (PaperPool) 管理 DOI、BibTeX 与全文 PDF。
-  3. 组织跨尺度研究体系（`Field -> Topic -> Track -> Project`），推进学术论文手稿撰写与同行评审准备。
+  3. 组织研究体系（`Field -> Topic -> Track -> Research Question`）；Project 与稿件由 Track 关联或拥有，不等同于 Research Question。推进稿件撰写与同行评审准备。
 - **适合的工作**: 文献计量与综述、科学研究缺口论证、实验方案起草、学术论文写作。
 - **专属工具**: RSTV4 PaperPool 客户端、FieldKG 检索。
 - **绝对禁区**:
