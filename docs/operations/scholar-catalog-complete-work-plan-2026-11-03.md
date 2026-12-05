@@ -2,6 +2,8 @@
 
 Updated: 2026-11-03, Asia/Kuala_Lumpur.
 
+> **Historical plan, not current execution status.** The [November 4 version](scholar-catalog-complete-work-plan-2026-11-04-with-agent-execution-layer.md) reproduces the original plan and adds a proposed execution layer; the two files are historical revisions, not separate current plans. The November 5 audit linked below is also a dated receipt. For authorized pipeline behavior use the later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md), while honoring any applicable explicit pause or review hold. Verify implementation and live status in the owning RSTV4 source and service.
+
 **Latest evidence review, 2026-11-05** — Read the [independent W01–W34 audit](scholar-catalog-w01-w34-independent-audit-20261105.md) for current item verdicts, reproduced errors, retained evidence and correction sequence. Earlier baseline counts remain historical.
 
 **Status reconciliation, 2026-11-04:** Another agent team has completed additional work. The historical baseline below must not be used as the current runtime state. See [Teamworks reconciliation and updated W01–W34 positions](scholar-catalog-teamwork-reconciliation-2026-11-04.md). The combined Reading release is now selected and the original native Skeleton is persisted, while its whole-paper view and deep purpose output remain incomplete in the directly inspected canonical owner. Preserve the original plan and reuse completed work.

@@ -42,8 +42,9 @@ observations. Verify source ownership, later decisions and runtime evidence befo
 - [Agent execution: held jobs triage](scholar-catalog-agent-execution/held-jobs-triage.md)
 - [Agent execution: master audit signoff 20261106](scholar-catalog-agent-execution/master-audit-signoff-20261106.md)
 - [Agent execution: triage 39 cases 20261105](scholar-catalog-agent-execution/triage-39-cases-20261105.md)
-- [scholar catalog complete work plan 2026 11 03](scholar-catalog-complete-work-plan-2026-11-03.md)
-- [scholar catalog complete work plan 2026 11 04 with agent execution layer](scholar-catalog-complete-work-plan-2026-11-04-with-agent-execution-layer.md)
+- [November 3 Catalog plan](scholar-catalog-complete-work-plan-2026-11-03.md) and its
+  [November 4 execution-layer revision](scholar-catalog-complete-work-plan-2026-11-04-with-agent-execution-layer.md):
+  overlapping historical plans; use the current pipeline rule above for authorized execution.
 - [scholar catalog delivery audit 2026 10 28](scholar-catalog-delivery-audit-2026-10-28.md)
 - [scholar catalog live ui 2026 10 28](scholar-catalog-live-ui-2026-10-28.md)
 - [scholar catalog live v20](scholar-catalog-live-v20.md)

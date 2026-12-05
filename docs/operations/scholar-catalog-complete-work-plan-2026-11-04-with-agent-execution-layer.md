@@ -2,6 +2,8 @@
 
 Updated: 2026-11-03, Asia/Kuala_Lumpur.
 
+> **Historical revision, not current execution status.** This version reproduces the [November 3 plan](scholar-catalog-complete-work-plan-2026-11-03.md) and adds the proposed Agent Execution Layer in section 9; it does not include the later evidence notices added to that plan. The pause statements below describe the review state at that time, not a present blanket pause. Use the later [automatic pipeline rule](../../rules/scholar-pipeline-execution.md) for authorized execution, retaining any applicable explicit pause or review hold. Check the owning RSTV4 source and running service for current implementation and status.
+
 Status: user review draft. Implementation Goal remains **PAUSED**. The user requested a detailed inventory, completion criteria, solution approach and ordering. This document does not resume implementation or authorize a separately held model retry. Existing scheduled work has not been cancelled.
 
 The additional **Agent Execution Layer** in §9 is a proposed parallel-work and validation contract. It does not change the historical status, existing decisions, or authorize implementation.
