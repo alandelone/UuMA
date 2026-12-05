@@ -7,4 +7,10 @@
 > specifies the intended read-only behavior. Check each adapter and the deployed version when
 > assessing transaction boundaries, remote ownership, and contention.
 
-To guarantee that the All-in-One Observatory never modifies business databases, triggers control-plane migrations, or exposes privileged execution APIs, the Observatory runs as a standalone FastAPI service on port 8790 with a dedicated `observatory.db` read-only index cache. Rather than mounting within the existing UuMA control plane API (`uuma.api`), it operates in a separate process with strict read-only SQLite connections (`mode=ro&nolock=1`) and soft per-source degradation, ensuring that monitoring traffic cannot corrupt agent states or block orchestrator operations.
+The design separates the Observatory FastAPI service from the UuMA control-plane API and
+intends business-source access to be read-only, with per-source degradation. Its own
+`observatory.db` is a separate **writable** event cache and search index; it is not a business
+database and is not opened read-only. The development adapter helper uses SQLite `mode=ro`
+for existing source files, without `nolock=1`. Such reads may still contend with writers, so
+read-only access does not guarantee non-blocking operation. Verify each adapter, remote owner,
+service configuration and actual deployment when assessing isolation or availability.

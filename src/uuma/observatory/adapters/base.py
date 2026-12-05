@@ -17,7 +17,7 @@ class ObservatorySourceAdapter(ABC):
     source_name: str
 
     def safe_sqlite_connect(self, db_path: Path | str) -> sqlite3.Connection | None:
-        """Create a guaranteed read-only, non-locking SQLite connection."""
+        """Open an existing SQLite source read-only; reads may still acquire locks."""
         p = Path(db_path)
         if not p.exists():
             return None
