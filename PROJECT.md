@@ -1,4 +1,4 @@
-> **Historical project snapshot:** This file describes a dated Scholar delivery effort. Its architecture, constraints, paths and status must be checked against [the documentation index](docs/README.md), current source and live configuration before use.
+> **Historical project snapshot:** This file describes a dated Scholar delivery effort. Its architecture, constraints, paths and status must be checked against [the documentation index](docs/README.md), current source and live configuration before use. The [teamwork request record](.agents/teamwork/ORIGINAL_REQUEST.md) preserves that effort's scope; its night-only schedule predates the [automatic pipeline rule](rules/scholar-pipeline-execution.md).
 
 # Project: Scholar Catalog Delivery Advancement (Deliveries 2, 3, 4)
 

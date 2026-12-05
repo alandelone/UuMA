@@ -2,8 +2,10 @@
 
 > **Historical test design:** This describes the Scholar E2E suite for the recorded delivery
 > scope. Its statements about coverage, isolation, dependencies and execution policy must be
-> checked against the current test source and target release. `ORIGINAL_REQUEST.md` is not
-> present in this checkout; the reference below does not establish access to that source. See
+> checked against the current test source and target release. A historical
+> [teamwork request record](.agents/teamwork/ORIGINAL_REQUEST.md) exists, but its filename alone
+> does not establish that it is a verbatim user message or the exact test input. Its night-only
+> rule predates the [automatic pipeline rule](rules/scholar-pipeline-execution.md). See
 > the [later independent audit](docs/operations/scholar-catalog-w01-w34-independent-audit-20261105.md)
 > and [current repository rules](AGENTS.md) before interpreting test results.
 

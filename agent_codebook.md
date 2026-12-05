@@ -1,5 +1,11 @@
 # Agent CodeBook
 
+> **Background notes, not repository instructions:** This file collects general harness ideas
+> and examples. Its statements about sandboxing, session resets, feature lists or mandatory
+> initialization are not a description of the current environment or authority. Follow
+> [AGENTS.md](AGENTS.md), [mission status](mission_status.json), and the
+> [documentation index](docs/README.md) for this repository; preserve the notes below as context.
+
 
 # Harnesss Engineering  in Agent 开发
 

@@ -5,7 +5,10 @@
 > [independent audit](docs/operations/scholar-catalog-w01-w34-independent-audit-20261105.md)
 > and [2026-11-11 follow-up](docs/operations/scholar-catalog-remediation-claim-review-20261111.md)
 > identify narrower evidence and remaining acceptance conditions. The referenced
-> `ORIGINAL_REQUEST.md` is not present in this checkout. For current gate state consult
+> A historical [teamwork request record](.agents/teamwork/ORIGINAL_REQUEST.md) is present;
+> its relationship to the original user messages and the suite's exact inputs is not established
+> by the filename alone. Its night-only scheduling constraint predates the
+> [automatic pipeline rule](rules/scholar-pipeline-execution.md). For current gate state consult
 > [mission_status.json](mission_status.json), and verify the selected release and current tests.
 
 **Project:** Scholar Catalog Delivery Advancement (Deliveries 2, 3, and 4; W19–W34)  
