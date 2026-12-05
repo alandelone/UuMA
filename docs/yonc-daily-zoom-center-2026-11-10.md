@@ -1,5 +1,11 @@
 # Daily Activity zoom center
 
+> **Dated Daily release (2026-11-10):** Later 2026-11-11 releases updated parent-schedule
+> inheritance, live controls, project tree and Focus scrolling. See the
+> [operations Yonc index](operations/README.md#yonc-and-live-work),
+> [Daily backend](../../yonc-graph/graph_app/daily.py), and
+> [Daily frontend](../../yonc-graph/graph_app/frontend/src/DailyView.tsx) for current source.
+
 The Activity zoom controls moved the visible center time. On the deployed round4 preview, an08:00center moved to08:03:38 after zooming out; a subsequent zoom in moved to07:58:11. The old formula used a synthetic half-height without the sticky header/timeline offset and read scrollTop after render, when browser clamping could already have changed it.
 
 The fix captures the center time before changing range, measures the midpoint of the actual viewport below the sticky header, and restores that time at the same midpoint using the new timeline scale. Browser scroll anchoring is disabled for the tracer. Full-day remains a full-day overview and returns to the saved center on exit; normal day-boundary clamping remains.

@@ -53,9 +53,20 @@ The Live Interface at `C:\Users\Alandelone\CodeSpace_Local\livechat_agent` is an
 | [Scholar](./scholar.md) | User-directed scientific research lifecycle through RSTV4 | `chatgpt-conversation://6a8da0b9-3674-83ec-af3a-90b65e17ffcc` |
 | [锻造Lab_Bot](./forge-lab-bot.md) | Hardware lab operations, inventory, build traceability, procurement, and engineering lessons | `chatgpt-conversation://6a8d3f19-c4c4-83ec-8342-bbd5d823e0a3` |
 | [Brainstormer](./brainstormer.md) | Persistent reasoning partner that explores, challenges, converges, and turns discussion into build-ready artifacts | `chatgpt-conversation://6a87c452-df88-83ec-ad5d-661a9d73e337` |
+| [Honc](./honc.md) | Daily execution, focus rounds, habit tracking, and verified Graph leaf-Action completion | `honc-execution` MCP and `docs/plans/honc-*` |
 | [Yonc](./yonc.md) | Project management, proactive decomposition, capability-informed assignment proposals, and progress review | User clarification 2026-09-26 and linked Yonc design documents |
 | [Librarian](./librarian.md) | Server-side archive design for agent records and two-Windows history/project files; 2026-10-28 baseline had a tested read-only MCP component and pending collection/deployment; see [later deployment history](../operations/librarian-implementation-status.md) | [Agent memory discussion](https://chatgpt.com/c/6ae14601-5608-83ec-ae5a-b6a5af1fee39) and combined user review 2026-10-28 |
 | [Multi-Agent Logic Graphs](../logic-graphs.md) | Historical V1 orchestration, decision trees, and profile workflows; roster and data paths require current verification | Architecture & Implementation baseline |
+
+### Dated reviews, recovery logs, and precursor records
+
+- [Library — historical discussion baseline](./library.md): precursor record before the 2026-10-28 rename to `Librarian`.
+- [Forge Journal and LAB_BOT responsibilities](./forge-lab-bot-journal.md): 2026-09-23 Notion journal and synchronization boundary.
+- [Wisdom-Oldman behavior review (2026-09-24)](./wisdom-oldman-performance-review-2026-09-24.md),
+  [Telegram runtime verification (2026-09-26)](./wisdom-telegram-runtime-verification-2026-09-26.md),
+  and [conversation and research recovery (2026-10-02)](./wisdom-conversation-recovery-2026-10-02.md):
+  dated pre-cutover diagnostics and fixes; see the [distributed cutover](../operations/distributed-cutover-20261022.md)
+  and [release runbook](../operations/agent-development-and-release.md) for later ownership.
 
 ## Naming decisions
 

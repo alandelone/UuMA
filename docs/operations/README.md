@@ -64,6 +64,11 @@ observations. Verify source ownership, later decisions and runtime evidence befo
 
 ### Wisdom
 
+- [wisdom oldman performance review 2026 09 24](../agents/wisdom-oldman-performance-review-2026-09-24.md)
+- [wisdom telegram runtime verification 2026 09 26](../agents/wisdom-telegram-runtime-verification-2026-09-26.md)
+- [wisdom conversation recovery 2026 10 02](../agents/wisdom-conversation-recovery-2026-10-02.md)
+- [wisdom telegram progress](../wisdom-telegram-progress.md)
+- [wisdom investigation history fix 2026 10 23](../observability/wisdom-investigation-history-fix-2026-10-23.md)
 - [wisdom authorized resume 20261026](wisdom-authorized-resume-20261026.md)
 - [wisdom channel root causes and remediation 20261107](wisdom-channel-root-causes-and-remediation-20261107.md)
 - [wisdom channel worker release 20261111](wisdom-channel-worker-release-20261111.md)
@@ -95,21 +100,40 @@ observations. Verify source ownership, later decisions and runtime evidence befo
 
 ### Brainstormer
 
+- [brainstormer telegram topics](../brainstormer-telegram-topics.md)
 - [brainstormer a2a complex 20261023](brainstormer-a2a-complex-20261023.md)
 - [brainstormer observatory server topics 2026 10 28](brainstormer-observatory-server-topics-2026-10-28.md)
 - [brainstormer quota policy](brainstormer-quota-policy.md)
 - [brainstormer wisdom consultation 20261026](brainstormer-wisdom-consultation-20261026.md)
 
-### Forge
+### Forge and Honc
 
+- [forge lab bot journal](../agents/forge-lab-bot-journal.md)
+- [forge hermes commands](../forge-hermes-commands.md)
 - [forge audio file transcription 20261104](forge-audio-file-transcription-20261104.md)
 - [forge nas workspace](forge-nas-workspace.md)
 - [forge notion server 20261023](forge-notion-server-20261023.md)
+- [honc telegram guide](../honc-telegram-guide.md)
+- [honc graph completion](../honc-graph-completion.md)
 
 ### Yonc and Live Work
 
 - [live work loop](live-work-loop.md)
+- [yonc action assignments](../yonc-action-assignments.md)
+- [yonc telegram guide](../yonc-telegram-guide.md)
 - [yonc public route server 20261105](yonc-public-route-server-20261105.md)
+- Yonc Daily chronological sequence:
+  [2026-11-05 closed-loop plan](../yonc-daily-closed-loop-plan-2026-11-05.md),
+  [2026-11-07 release preview](../yonc-daily-release-preview-2026-11-07.md),
+  [2026-11-09 refinement](../yonc-daily-refinement-2026-11-09.md),
+  [2026-11-09 polish](../yonc-daily-polish-2026-11-09.md),
+  [2026-11-09 round 3](../yonc-daily-round3-2026-11-09.md),
+  [2026-11-10 round 4](../yonc-daily-round4-2026-11-10.md),
+  [2026-11-10 zoom center](../yonc-daily-zoom-center-2026-11-10.md),
+  [2026-11-11 parent-date fallback](../yonc-parent-date-fallback-2026-11-11.md),
+  [2026-11-11 live controls](../yonc-daily-live-controls-2026-11-11.md),
+  [2026-11-11 project tree](../yonc-daily-project-tree-2026-11-11.md),
+  [2026-11-11 focus tree](../yonc-daily-focus-tree-2026-11-11.md).
 
 ### Shared infrastructure
 
@@ -119,4 +143,7 @@ observations. Verify source ownership, later decisions and runtime evidence befo
 - [migrated source cleanup 20261022](migrated-source-cleanup-20261022.md)
 - [provider pool runtime](provider-pool-runtime.md)
 - [provider pool supervision 20261027](provider-pool-supervision-20261027.md)
+- [public site access](../public-site-access.md)
 - [speech server direct 20261104](speech-server-direct-20261104.md)
+- [windows agent service recovery](../windows-agent-service-recovery.md)
+- [writing studio service recovery](../writing-studio-service-recovery.md)

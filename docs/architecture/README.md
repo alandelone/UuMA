@@ -43,5 +43,21 @@ and review later decisions before applying an older design or command.
   See the later [pool runtime](../operations/provider-pool-runtime.md) and
   [guardian supervision](../operations/provider-pool-supervision-20261027.md) records.
 
+## Decision records, system maps, and observability
+
+- [ADR 0001: Thick Chrome Extension Architecture](../adr/0001-thick-chrome-extension-architecture.md)
+  and [ADR 0002: Independent MCP Worker Instance](../adr/0002-independent-mcp-worker-instance.md):
+  2026-09-27 commerce extension records; see [the commerce source guide](../../extension/README.md)
+  for the current checkout and direct `NativeHost` entry point.
+- [ADR 0003: Standalone Read-Only Observatory](../adr/0003-standalone-read-only-observatory.md):
+  Observatory separation and read-only boundary, clarified against the current adapter helper.
+- [ADR 0004: Orbit Discovery White-Box Explanations](../adr/0004-orbit-discovery-whitebox-explanations.md):
+  `DiscoveryOutcome` taxonomy and explanation transitions.
+- [Project Map for Agents (2026-10-09 snapshot)](../PROJECT_MAP_FOR_AGENTS.md): historical
+  CodeGraph-derived overview, not a live code index or deployment inventory.
+- [All-in-One Observatory planning conversation (2026-10-14)](../observability/all-in-one-observatory-conversation-2026-10-14.zh-CN.md)
+  and [Hermes observability and performance evaluation](../observability/hermes-performance.md):
+  planning provenance and OTel/Phoenix trace contract.
+
 Accepted decisions can remain relevant after a design ages. Check their exact scope and later
 user decisions instead of treating a file's date alone as proof that its rules are obsolete.

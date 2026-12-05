@@ -1,5 +1,11 @@
 # Daily inherits the nearest parent schedule
 
+> **Dated Daily release (2026-11-11):** Subsequent same-day frontend releases adjusted live
+> controls, project tree grouping and Focus restoration. See the
+> [operations Yonc index](operations/README.md#yonc-and-live-work),
+> [Daily backend](../../yonc-graph/graph_app/daily.py), and
+> [Daily frontend](../../yonc-graph/graph_app/frontend/src/DailyView.tsx) for current source.
+
 The user requested that an L4 without a more specific date use its parent's existing project schedule. Daily previously read only the Action's own Daily date, Timeline start or legacy import date, so the synchronized project trees were absent from Daily despite their scheduled roots.
 
 The candidate resolves dates at read time through canonical `contains` parents. The Action's own Daily date or Timeline range wins; otherwise the nearest scheduled L3, L2 or L1 supplies its range. Parent edits, reparenting and native schedule undo are reflected on the next read. It never copies dates into descendants or changes graph versions during reads. Clearing an own Daily date returns to the parent schedule while continuing to suppress obsolete own Timeline/import metadata. Cancelled/superseded ancestor history cannot supply a fallback plan.

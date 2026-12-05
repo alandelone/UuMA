@@ -1,5 +1,10 @@
 # Daily project tree and title-tail note control
 
+> **Dated Daily release (2026-11-11, 16:57 UTC+08):** Followed later the same day by the
+> [Focus restoration release](yonc-daily-focus-tree-2026-11-11.md). Verify the current
+> [Daily frontend source](../../yonc-graph/graph_app/frontend/src/DailyView.tsx) and deployed
+> release before treating dated UI notes as current behavior.
+
 The user requested a fixed expanded tree in By project: each shared L2 title once, its L3 titles indented beneath it, then their L4 Actions further indented. L2/L3 headings have no collapse controls. L2 is slightly larger than the existing L3 label; the current blue palette and L4 typography remain. By type retains the earlier per-card parent labels.
 
 The permanent Step / note footer is removed. A small inline plus is anchored immediately after the title text. Only hovering that title-tail area reveals it; hovering the rest of the Action does not. Keyboard focus reveals the same control, and Enter on the task title still opens a note. The title focus target is an inline accessible button role with Enter and Space handling, avoiding nested native buttons. Clicking the plus requests an outline row without changing the active Focus. Touch devices retain a small visible affordance.

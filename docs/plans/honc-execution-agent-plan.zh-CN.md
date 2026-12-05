@@ -245,12 +245,12 @@ flowchart TD
 - [DayStyle 配置](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/data/daystyle_config.json)及[today_status.json](C:/Users/Alandelone/CodeSpace_Local/today_status.json)。
 - [Focus tracker 原计划](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/docs/plans/2026-04-06-focus-tracker-dashboard.md)。
 - [Block 生命周期](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/docs/BLOCK_LIFECYCLE.md)。
-- [Daily State 文档](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/docs/CLI_GUIDE.md:612)与[字段写入适配](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/cron_manager.py:582)。
-- [底层 Focus 检测](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/focus_tracker.py:259)、[CLI 完成路径](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/main.py:643)和[CLI track 路径](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/main.py:816)。
-- [工时同步](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/focus_time_sync.py:45)、[完成格式写入](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/completion.py:116)和[多视图勾选同步](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/livetoday_sync.py:94)。
-- [整页删除入口](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/dashboard.py:545)及[调用该入口的写入路径](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/dashboard.py:577)。
-- [今日状态相对路径](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/daystyle_manager.py:12)、[日型写入](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/daystyle_manager.py:45)与[午夜例程路径](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/midnight_routine.py:16)。
-- [建议选用守卫](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/state_evaluator.py:118)和[现代 Graph Focus 接口](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/graph_app/api.py:221)。
+- [Daily State 文档](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/docs/CLI_GUIDE.md#L612)与[字段写入适配](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/cron_manager.py#L582)。
+- [底层 Focus 检测](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/focus_tracker.py#L259)、[CLI 完成路径](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/main.py#L643)和[CLI track 路径](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/main.py#L816)。
+- [工时同步](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/focus_time_sync.py#L45)、[完成格式写入](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/completion.py#L116)和[多视图勾选同步](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/livetoday_sync.py#L94)。
+- [整页删除入口](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/dashboard.py#L545)及[调用该入口的写入路径](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/dashboard.py#L577)。
+- [今日状态相对路径](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/daystyle_manager.py#L12)、[日型写入](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/daystyle_manager.py#L45)与[午夜例程路径](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/midnight_routine.py#L16)。
+- [建议选用守卫](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/state_evaluator.py#L118)和[现代 Graph Focus 接口](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/graph_app/api.py#L221)。
 
 源码观察与计划文档分别使用，未把文档中的完成标签当作实跑验收。
 

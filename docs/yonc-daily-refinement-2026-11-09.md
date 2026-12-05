@@ -1,5 +1,11 @@
 # Daily Activity refinement — 2026-11-09
 
+> **Dated Daily release (2026-11-09):** Later rounds through 2026-11-11 revised notes, zoom,
+> parent-schedule inheritance and Focus scrolling. See the
+> [operations Yonc index](operations/README.md#yonc-and-live-work),
+> [Daily backend](../../yonc-graph/graph_app/daily.py), and
+> [Daily frontend](../../yonc-graph/graph_app/frontend/src/DailyView.tsx) for current source.
+
 User requested these changes on the formal site, including an in-page temporary task/activity preview. Development and scoped publication are authorized. Mission remains verification / pending_review.
 
 - Daily is the first primary navigation view. Its heading consistently reads Daily.

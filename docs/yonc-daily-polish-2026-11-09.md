@@ -1,5 +1,11 @@
 # Daily editor and activity corrections — 2026-11-09
 
+> **Dated Daily release (2026-11-09):** Later rounds through 2026-11-11 revised autosave,
+> note controls, zoom, parent-schedule inheritance and Focus scrolling. See the
+> [operations Yonc index](operations/README.md#yonc-and-live-work),
+> [Daily backend](../../yonc-graph/graph_app/daily.py), and
+> [Daily frontend](../../yonc-graph/graph_app/frontend/src/DailyView.tsx) for current source.
+
 User requested fixes to the deployed Daily/preview and confirmed a **30-second** mode correction window. This continues the authorized formal Daily refinement scope. Mission remains verification / pending_review.
 
 - Focused cards and active task activity blocks use blue consistently. The reported red border was inherited from a configured project color, reproduced on Review and wrap up; historical project colors remain available in the trace.

@@ -1,5 +1,10 @@
 # Daily Focus restoration and connected project tree
 
+> **Dated Daily release (2026-11-11, 20:40 UTC+08):** Latest recorded Daily release in this
+> documentation series; verify the current [Daily backend](../../yonc-graph/graph_app/daily.py),
+> [Daily frontend](../../yonc-graph/graph_app/frontend/src/DailyView.tsx), and deployed service
+> state rather than treating a release receipt as permanent live status.
+
 Opening or refreshing Daily reads the server's current Focus and centers its L4 card in the task pane. This works across computers without storing a separate local Focus. Each pane scrolls independently: today's Activity opens at the live line. Focus restoration runs after the task list loads and when the active task or grouping changes, without resetting manual browsing on every polling update. Keyboard focus and notes remain untouched.
 
 By project uses a 16px L2 title with a full-width bottom rule, bordered L3 headings and nested continuous trunks connecting sibling L4 cards. Branch height follows actual content, including expanded notes. Final branches terminate at their last card; mobile indentation remains smaller. Headings remain expanded. By type ordering and the title-tail note control remain unchanged.

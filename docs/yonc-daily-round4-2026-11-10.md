@@ -1,5 +1,11 @@
 # Yonc Daily refinement round 4
 
+> **Dated Daily release (2026-11-10):** Later rounds through 2026-11-11 revised zoom centering,
+> parent-schedule inheritance, live controls and Focus scrolling. See the
+> [operations Yonc index](operations/README.md#yonc-and-live-work),
+> [Daily backend](../../yonc-graph/graph_app/daily.py), and
+> [Daily frontend](../../yonc-graph/graph_app/frontend/src/DailyView.tsx) for current source.
+
 Authorized continuation of the published Daily UI refinement. Candidate archive SHA256: e0b3675399222d19af2d0fe532d36c0d5339a44ec760579c18c2f6fa3bca7b72. Target: /home/alandelone/.local/share/uuma/production/yonc/releases/daily-round4-20261110-e0b367539922/source. Baseline: daily-round3-20261109-345517376d5a/source. Explicit package manifest:64files,13 changed including built assets; no schema or dependency changes.
 
 ## Behavior

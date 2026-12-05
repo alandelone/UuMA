@@ -1,5 +1,11 @@
 # Daily autosave, context controls and overview — 2026-11-09
 
+> **Dated Daily release (2026-11-09):** Later rounds through 2026-11-11 revised zoom,
+> parent-schedule inheritance, live controls and Focus scrolling. See the
+> [operations Yonc index](operations/README.md#yonc-and-live-work),
+> [Daily backend](../../yonc-graph/graph_app/daily.py), and
+> [Daily frontend](../../yonc-graph/graph_app/frontend/src/DailyView.tsx) for current source.
+
 The user requested a further refinement of the live Daily interface and its temporary preview. This continues the authorized publication scope; mission remains verification / pending_review.
 
 ## Delivered behavior

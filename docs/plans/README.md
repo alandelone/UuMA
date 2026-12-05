@@ -28,6 +28,8 @@ path; inspect the deployed version and receipt before claiming a live operation 
 
 - [Lab Bot implementation plan](labbot_implementation_plan.md): 2026-09-27 plan; the
   [commerce guide](../../extension/README.md) locates the separate extension checkout and UuMA host.
+  Related historical 2026-09-27 records: [ecommerce browser workflow plan](../labbot_BROWSER_WORKFLOW_PLAN.md)
+  and [Lab Bot MCP requirements v0.5](../labbot_MCP_REQUIREMENTS.md).
 - [Question Orbit deployment plan](question-orbit-engine-wisdom-oldman-deployment.md): historical
   development and deployment decisions; consult the [Wisdom source](../../src/uuma/orbit_runner.py)
   and [current release guidance](../operations/agent-development-and-release.md).

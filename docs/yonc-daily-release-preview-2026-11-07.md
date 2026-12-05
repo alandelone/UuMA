@@ -1,5 +1,11 @@
 # Yonc Daily candidate — 2026-11-07
 
+> **Dated Daily release (2026-11-07):** This receipt records the initial `/daily` release and its
+> point-in-time state; later rounds through 2026-11-11 revised grouping, notes, zoom, parent-schedule
+> inheritance and Focus scrolling. See the [operations Yonc index](operations/README.md#yonc-and-live-work),
+> [Daily backend](../../yonc-graph/graph_app/daily.py), and
+> [Daily frontend](../../yonc-graph/graph_app/frontend/src/DailyView.tsx) for current source.
+
 Status: **published with explicit user authorization**, 2026-11-07 at 10:19 UTC+8. Mission remains verification / pending_review. The candidate specification and pre-publication evidence below are retained.
 
 ## Publication result
