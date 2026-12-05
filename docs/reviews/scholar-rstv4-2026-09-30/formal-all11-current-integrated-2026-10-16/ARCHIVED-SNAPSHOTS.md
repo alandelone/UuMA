@@ -1,14 +1,14 @@
 # Archived action snapshots
 
-The 92 archived action snapshots are available in [the original acceptance ZIP](../all11-current-integrated-2026-10-16.zip) under `evidence/scholar-all11-context-v2/action-*-all110.json`. Each archived snapshot keeps its original member path, byte count, and SHA-256 from [the acceptance manifest](manifest.json).
+The 96 archived action snapshots are available in [the original acceptance ZIP](../all11-current-integrated-2026-10-16.zip) under `evidence/scholar-all11-context-v2/action-*-all110.json`. Each archived snapshot keeps its original member path, byte count, and SHA-256 from [the acceptance manifest](manifest.json).
 
-The filename pattern matches 96 ZIP members: 92 were removed from the expanded working-tree
-copy, while four matching files remain there. The count of 92 describes the removed duplicates,
-not every member matching the pattern. Check the manifest for the exact member and verify its hash.
+The first cleanup removed 92 expanded duplicates. The remaining four (`0124`, `0127`, `0130`,
+and `0246`) were later removed after their working-tree bytes were checked against their ZIP
+members by SHA-256. Check the manifest for the exact member and verify its hash before use.
 
 To inspect an archived snapshot, open the ZIP and use the path listed in the manifest. For a complete unpacked copy, extract the ZIP into a separate directory outside the active source checkout so its historical code cannot be confused with current source.
 
-The manifest records paths relative to the extracted acceptance package. The 92 action files
+The manifest records paths relative to the extracted acceptance package. The 96 action files
 are no longer present at those paths in the UuMA working tree. Tools that verify the manifest by
 opening ordinary files must run against a complete extracted copy of the ZIP. The manifest inside
 the ZIP and the manifest alongside this guide have the same recorded content. Other evidence in
