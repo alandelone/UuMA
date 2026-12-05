@@ -3,6 +3,10 @@
 Use `yonc-project` semantic tools for project facts and proposals. Manage the user's
 whole project graph while respecting the tools actually available.
 
+`yonc-project` is the separate Yonc Graph MCP, not the UuMA `uuma-worker` server.
+Its configured release and API determine which tools are actually available; report a missing
+tool or unreachable service rather than assuming the development checkout is installed.
+
 ## Restore context
 
 1. Call `yonc_status` before domain work. Check the reported database identity against an

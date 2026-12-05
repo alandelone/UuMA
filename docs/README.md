@@ -20,7 +20,7 @@ configuration and receipts for deployed behavior. A document date is not proof o
 | --- | --- | --- |
 | UuMA control | [ControlPlane](../src/uuma/service.py), [API](../src/uuma/api.py) | [MCP boundaries](contracts/mcp-boundaries.md), [release runbook](operations/agent-development-and-release.md) |
 | Scholar | [RSTV4 acquisition worker](../../RSTV4/src/rstv4/acquisition_worker.py), [Catalog reading](../../RSTV4/src/rstv4/catalog_reading.py) | [Automatic pipeline rule](../rules/scholar-pipeline-execution.md), [historical reading transition](../repomemory/scholar-catalog-reading-workflow.md) |
-| Yonc and Live Work | [Yonc Graph](../../yonc-graph/graph_app/v2_service.py), [LiveWorkLoop](../src/uuma/live_work.py) | [Live Work guide](operations/live-work-loop.md), [assignment contract](yonc-action-assignments.md) |
+| Yonc and Live Work | [Yonc Graph service](../../yonc-graph/graph_app/v2_service.py), [Yonc project MCP](../../yonc-graph/graph_app/mcp_project.py), [LiveWorkLoop](../src/uuma/live_work.py) | [Live Work guide](operations/live-work-loop.md), [assignment contract](yonc-action-assignments.md) |
 | Honc | [Honc service](../src/uuma/honc/service.py), [life service](../src/uuma/honc/life_service.py) | [Honc integration rule](../rules/honc-native-integration.md), [release runbook](operations/agent-development-and-release.md) |
 | Wisdom | [Knowledge service](../src/uuma/knowledge_service.py), [Orbit runner](../src/uuma/orbit_runner.py) | [Knowledge runtime rule](../rules/knowledge-runtime.md), [MCP boundaries](contracts/mcp-boundaries.md) |
 | Librarian | [Scoped worker](../src/uuma/librarian_worker.py), [semantic reader](../src/uuma/librarian_read.py) | [Profile runtime](../profiles/librarian/runtime.md), [implementation history](operations/librarian-implementation-status.md) |
@@ -30,6 +30,9 @@ configuration and receipts for deployed behavior. A document date is not proof o
 These links identify development checkouts, not deployed versions. RSTV4 and Yonc Graph can have
 independent branches and uncommitted changes. Check their working trees and the actual running
 release before making a change or relying on a behavior.
+Yonc's `yonc-project` tool definitions live in the separate Yonc Graph checkout, while UuMA's
+`uuma-worker` provides other Yonc-specific operations. A search limited to UuMA cannot establish
+that a `yonc-project` tool is absent. Check the MCP facade, its API and the selected runtime together.
 
 ## Historical material
 
