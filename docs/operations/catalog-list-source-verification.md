@@ -1,5 +1,10 @@
 # Catalog list responsiveness and source-verification boundaries
 
+> **Investigation snapshot:** The counts, timings and proposed next implementation below describe
+> the inspected Catalog copy and test runs, not current library size, runtime performance or
+> deployment. Inspect the current RSTV4 source, selected release and actual owner before applying
+> a performance or source-verification change. Preserve source validation at its real use boundaries.
+
 The real migrated Catalog copy contains3177papers, of which1197are visible in the ordinary list and1980are quarantined. The v64 in-process HTTP readback reached its first1000-row page and remained live while reading PDFs. A separate bounded read-only diagnostic, v79, captured `paper_presentation -> require_pdf_source -> pathlib.open`; it reached row16 in17.53seconds. The original verifier's Python process had read approximately1.3GB at the earlier observation. This is evidence of physical-source work in list rendering, not a completed HTTP acceptance result.
 
 `paper_presentation` unconditionally verifies the full PDF, even for papers with no initial reading. Published understanding, active reading reconciliation and deep progress can also revalidate source bytes. Repeating physical-source verification across an entire list or before Theme filtering makes metadata browsing perform substantial file I/O. The full source validator remains necessary at actual reading and evidence-use boundaries.

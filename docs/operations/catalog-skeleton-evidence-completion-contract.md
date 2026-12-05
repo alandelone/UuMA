@@ -1,5 +1,9 @@
 # Source evidence completion for a held PaperSkeleton dimension
 
+> **Scoped historical recovery:** This contract applies to the named original paper, held part,
+> source and authorization described below. Do not infer that the hold is still active or transfer
+> its recovery authority to another job. Verify the latest receipts, source and current job fence.
+
 The real original paper's content part18 returned an `ethics_governance` observation with state `SUPPORTED`, rationale `Mentions smart meter data privacy considerations.`, and an empty `evidence_ids` array. The strict validator correctly held the original view job. Seventeen preceding parts, the native L1-L4 Skeleton, initial understanding, and completed definition/dimension/transport repairs remain valid. Preserve the exact original answer and actual model receipt. This is neither a missing shared dimension nor the known upstream transport notification, so their existing recovery grants must not be reused.
 
 Implement a separate versioned `skeleton_dimension_evidence` task for the exact held part. It may supply only missing evidence-ID bindings for existing `SUPPORTED` dimensions. Freeze the exact keys, states, rationales, source binding, parent call and output digest, request/purpose snapshot, held fence, source records, and original located evidence map. It must not change a claim, state, rationale, Theme, Field/Topic mapping, reading purpose, or execution consent. If the original supplied source cannot support the observation, the completion must remain held for explicit reassessment rather than manufacturing support or filling a default state.

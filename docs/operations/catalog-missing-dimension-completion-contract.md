@@ -1,5 +1,10 @@
 # Source-bound completion of missing shared PaperSkeleton dimensions
 
+> **Historical checkpoint:** The running/held job, release identifier and validation counts below
+> record this specific recovery, not current production activation or queue state. The later
+> [findings log](../../repomemory/findings.md) records subsequent completion and another distinct
+> upstream failure. Verify the exact source, receipts and selected release before further action.
+
 Status: implemented and delivered as catalog-744dd29929a4; full1635/affected131 tests and Ruff passed. Actual independent dimension completion is running on the existing requested paper. Production activation remains pending under the unchanged verification/pending-review gate.
 
 The actual scoped replacement of part16 returned only system_architecture and review_synthesis, omitting20of22shared dimensions. Held job fence29 has error `Every shared PaperSkeleton dimension needs an explicit state`. Parent call is catalogviewretrycall_4fdbc16e03c49ed727a47960225c27eb814245ee4a68887fdb6036c0f04e489f, original run run_c76b46d40fbf48148388c562f8ff01c8. The actual returned model is gemini-3.7-flash; preserve that actual identity separately from the originally observed gemini-3.8-flash route. Do not relabel it or re-extract/repeat successful work. Current Theme Blockchain Energy Initiatives already has a definition and CENTRAL local role.

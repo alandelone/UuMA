@@ -1,5 +1,10 @@
 # Source-bound completion of missing Theme definitions
 
+> **Historical checkpoint:** The held job, candidate release and test counts below describe this
+> specific recovery. The [findings log](../../repomemory/findings.md) records a subsequent result;
+> verify current source, receipts and selected release before treating any pending status as live.
+> The original bounded authorization does not apply to another paper or job.
+
 Status: implemented in catalog-c4bbd9570415 and verified by98affected/1602full tests; actual whole-paper content/purpose completion and production activation remain pending under the existing verification/pending-review gate. No gate transition.
 
 The original content-view job is held after a returned skeleton_view_part answer omitted definition from three Theme objects. One explicit replacement under the same frozen prompt repeated that omission. Both raw answers and their actual model receipts remain immutable. The validator is correct; do not accept missing fields, invent definitions, issue a third identical stage replacement, or re-extract the native Skeleton.
