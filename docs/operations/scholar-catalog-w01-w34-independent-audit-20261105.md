@@ -5,6 +5,8 @@
 > governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
 > Check the owning source and live service for implementation and current status.
 
+> **2026-11-11 follow-up:** The [later bounded review](scholar-catalog-remediation-claim-review-20261111.md) verified the original F01 canonical replay failure was functionally repaired on the checked owner and engine; it did not establish full operational or release closure. The subsequent startup repair is recorded there. These observations are dated, not current runtime status.
+
 > **2026-11-07 follow-up:** The November 6 closure declaration below is retained as a historical claim. A [bounded current-owner review](scholar-catalog-remediation-claim-review-20261107.md) confirms several repairs but reproduces a selected-release strict replay failure after 18 calls. Six admitted recovery jobs remain READY, and the zero-history-deletion declaration conflicts with the implementation handoff. Unconditional F01–F07 / W01–W34 closure is therefore not established. The follow-up includes the overall solution approach and remaining completion conditions.
 
 > [!NOTE]

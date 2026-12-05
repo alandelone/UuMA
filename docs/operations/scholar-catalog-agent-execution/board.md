@@ -1,5 +1,13 @@
 # Scholar Catalog Multi-Agent Execution Board (Reconciled 20261107)
 
+> **Acceptance scope and later evidence:** The November 6 declaration of full F01–F07 and
+> W01–W34 closure is a historical claim, not proof of complete acceptance. The
+> [November 7 bounded review](../scholar-catalog-remediation-claim-review-20261107.md) identified
+> evidence gaps and a canonical replay failure; the [November 11 follow-up](../scholar-catalog-remediation-claim-review-20261111.md)
+> subsequently verified that replay on the checked owner and engine but did not establish full
+> operational or release closure. Later startup repair is separately recorded below. These are
+> dated observations: check current evidence and the applicable review boundary before a verdict.
+
 > **Historical scheduling context:** Night-window statements and queue states in this record
 > describe the policy and observations at the time. The later [automatic pipeline rule](../../../rules/scholar-pipeline-execution.md)
 > governs authorized work; retain applicable explicit pauses, review holds and actual prerequisites.
