@@ -50,9 +50,17 @@ still defaults to a midnight–08:00 admission window and checks `RSTV4_BYPASS_N
 policy unless `RSTV4_ACQUISITION_QUEUE_POLICY=v2`, and the
 [worker](../../RSTV4/src/rstv4/acquisition_worker.py) retains a legacy foreground-yield branch.
 The v2 path does not apply that same cross-stage yield, but its presence alone does not prove
-fair capacity or actual pipeline progress. Inspect the selected release, process environment,
-active holds and observed claims before describing the running system as compliant. Do not
-remove a real review hold or infer that a particular environment variable is enabled.
+fair capacity or actual pipeline progress. Inspect each running worker's source and process
+environment, active holds and observed claims before describing the running system as compliant.
+The release manifest selects future launches; it does not establish that already-running workers
+were restarted from that release. Do not remove a real review hold or infer that a particular
+environment variable is enabled.
+
+A read-only observation on 5 December 2026 found the profile, screen, model, parser, skeleton
+and network worker processes using `v2` and night-window bypass settings. The network workers
+used a different source snapshot from the other roles, even though a single release manifest was
+selected. This dated process observation does not prove continuing configuration, fairness,
+successful outputs, or compliance for every stage. Verify actual processes and outcomes again.
 
 ## Verification and visibility
 
