@@ -1,5 +1,10 @@
 # 锻造Lab_Bot
 
+> **Design record:** Implementation and status statements below describe the recorded milestone.
+> See [Forge Journal responsibilities](forge-lab-bot-journal.md) for the journal sync boundary, and
+> verify current source in [Worker MCP](../../src/uuma/mcp_worker.py) and deployed state via the
+> [release runbook](../operations/agent-development-and-release.md).
+
 Status: consolidated design record  
 Agent type: customized persistent Hermes profile  
 Primary role: hardware-lab operations and engineering memory  

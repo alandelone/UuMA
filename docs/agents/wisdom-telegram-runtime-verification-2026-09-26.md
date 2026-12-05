@@ -1,5 +1,10 @@
 # Wisdom-Oldman Telegram runtime verification — 2026-09-26
 
+> **Historical verification (2026-09-26–28):** Workstation paths, process IDs and service states
+> below predate the [2026-10-02 recovery](wisdom-conversation-recovery-2026-10-02.md) and Wisdom's
+> [server cutover](../operations/distributed-cutover-20261022.md). Verify the running service and
+> database owner via the [release runbook](../operations/agent-development-and-release.md).
+
 ## Observed failure
 
 The 09:01–09:14 Telegram conversation about scallion aeroponics produced direct model

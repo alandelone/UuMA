@@ -1,5 +1,11 @@
 # Wisdom-Oldman 调查历史显示修复
 
+> **历史修复记录（2026-10-23）：** 文中进程号、缺口数量与本机服务状态为当时观察；
+> 只读数据源与权限约束见 [Observatory 只读规则](../../rules/observatory-readonly-sources.md)
+> 和 [Observatory ADR](../adr/0003-standalone-read-only-observatory.md)，后续面板排查见
+> [2026-11-11 空白面板记录](../operations/wisdom-observatory-blank-panel-20261111.md)，部署核对见
+> [发布手册](../operations/agent-development-and-release.md)。
+
 日期：2026-10-23（Asia/Kuala_Lumpur）
 
 ## 问题与原因

@@ -1,5 +1,10 @@
 # Wisdom-Oldman conversation and research recovery — 2026-10-02
 
+> **Historical recovery (2026-10-02):** Workstation store paths, scheduled tasks and service
+> counts below predate Wisdom's [server cutover](../operations/distributed-cutover-20261022.md).
+> Check current research-tool contracts in [agent research tools](../architecture/agent-research-tools.md)
+> and verify live services via the [release runbook](../operations/agent-development-and-release.md).
+
 ## User contract
 
 The reported message `how is the progress?` must read durable research status,

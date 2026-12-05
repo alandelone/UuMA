@@ -1,5 +1,10 @@
 # honc 完成报告自动同步 Project Graph
 
+> **阶段发布记录（2026-10-20）：** 下文工作站进程号、节点计数和本地部署步骤为当时观察，
+> 不代表当前服务器部署状态。当前生活与执行服务源码见
+> [honc life service](../src/uuma/honc/life_service.py)，发布与现状核对请参照
+> [开发与发布手册](operations/agent-development-and-release.md)。
+
 2026-10-20，Asia/Kuala_Lumpur。
 
 ## 用户确认的行为

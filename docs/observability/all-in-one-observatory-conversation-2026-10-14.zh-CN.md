@@ -6,6 +6,11 @@
 
 本文件保存共享对话的用户与 Assistant 可见文本、本次讨论及已选择的方案。共享页面中的界面结构和引用标记按返回原文保留；系统提示、工具输出及隐藏推理不纳入对话记录。最终方案属于规划，保存本文件不代表已经实施。
 
+> **规划溯源提示：** 现行架构边界、只读约束与运行入口请对照
+> [Observatory ADR](../adr/0003-standalone-read-only-observatory.md)、
+> [Observatory 只读规则](../../rules/observatory-readonly-sources.md)及当前
+> [Observatory 服务端](../../src/uuma/observatory/server.py)。
+
 ## 已确认的选择
 
 | 事项 | 用户选择 |

@@ -83,7 +83,7 @@
 
 ### 2.3 Yonc Graph 的最小扩展
 
-当前 Agent 完成通道仍以频道判断权限，并拒绝 Agent DONE；需要增加用户决策来源，而不是把 honc 冒充成 UI。[现有完成限制](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/graph_app/v2_service.py:470)
+当前 Agent 完成通道仍以频道判断权限，并拒绝 Agent DONE；需要增加用户决策来源，而不是把 honc 冒充成 UI。[现有完成限制](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/graph_app/v2_service.py#L470)
 
 新增接口：
 
@@ -193,7 +193,7 @@ DAILYSTATE：
 - 原有习惯字段可按明确映射同步；不依靠名称猜测字段。
 - 更正生成区时保留对应的修正历史和用户内容。
 
-禁止调用旧的整页清空／重建入口；该路径会删除 LIVE 顶层区块。[旧 dashboard 写入入口](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/dashboard.py:545)
+禁止调用旧的整页清空／重建入口；该路径会删除 LIVE 顶层区块。[旧 dashboard 写入入口](C:/Users/Alandelone/CodeSpace_Local/yonc_agent/dashboard.py#L545)
 
 Notion 没有可靠的跨请求事务保证，因此只写受管区域，写前比较已保存的远端摘要，写后读取核对。发现人工编辑差异时暂停覆盖并展示冲突。
 

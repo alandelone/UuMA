@@ -1,5 +1,11 @@
 # Wisdom-Oldman behavior review — 2026-09-24
 
+> **Historical review (2026-09-24):** Observations below predate the subsequent
+> [2026-09-26 runtime verification](wisdom-telegram-runtime-verification-2026-09-26.md),
+> [2026-10-02 recovery](wisdom-conversation-recovery-2026-10-02.md), and Wisdom's
+> [server cutover](../operations/distributed-cutover-20261022.md). Verify current behavior
+> against the owning source and [release runbook](../operations/agent-development-and-release.md).
+
 ## Outcome
 
 The latest Telegram interaction does not satisfy the documented answer-now / continue-researching experience. This is an observational review, not a deployment or repair. Existing unrelated workspace changes were preserved; the mission remains verification / pending_review.
