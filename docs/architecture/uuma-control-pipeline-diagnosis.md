@@ -1,6 +1,12 @@
 # UuMA Control Pipeline — Real vs. Designed
 
 > Snapshot: 2026-09-16 14:07 CST
+>
+> This diagnosis and its remediation notes are historical observations. The four-specialist
+> topology, zero task counts, guard deployment and next-step claims below are not current state.
+> Consult the [documentation index](../README.md), [MCP boundaries](../contracts/mcp-boundaries.md)
+> and [release runbook](../operations/agent-development-and-release.md), then verify the actual
+> configured service and current receipts before diagnosing a live pipeline.
 
 ## Remediation Applied (2026-09-16)
 

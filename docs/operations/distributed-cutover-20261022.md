@@ -1,4 +1,8 @@
 > **2026-10-22 cleanup:** Verified old C copies and local final snapshots have been deleted by user request; server/NAS originals remain. [Cleanup record](migrated-source-cleanup-20261022.md) supersedes earlier local rollback-copy notes.
+> **Later Forge relay migration:** The 2026-10-23 [server relay record](forge-notion-server-20261023.md)
+> supersedes this checkpoint's workstation Notion relay and credential-location description.
+> All service states, counts and paths below are historical observations; inspect the actual
+> running configuration and source owner before operating or rolling back.
 
 # Production cutover checkpoint: 2026-10-22
 
