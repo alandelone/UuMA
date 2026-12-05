@@ -65,7 +65,9 @@ Yonc Graph implementation, search the corresponding checkout instead of the arch
 CodeGraph is configured through
 `codegraph.json` to exclude reviews, historical Archify and teamwork artifacts, session material
 and scratch scripts. Verify the index after changing exclusions and resolve symbols in the owning
-current repository.
+current repository. Run `python scripts/check-document-search.py` to audit ripgrep discovery, the
+documented Git exclusions, VS Code settings and any local CodeGraph index. The check does not
+exercise an editor UI or configure other search tools.
 Dated plans, ADRs, the old project map, stage-gate reports and earlier handoffs preserve their
 recorded context. A dated decision can still govern behavior: check its status, later decisions,
 applicable rules and owning implementation rather than assuming it has expired.
