@@ -25,6 +25,19 @@ Grant and review rules remain those in [YONC Action assignments](../yonc-action-
 - Keep `YONC_USER_REVIEW_TOKEN_FILE` in the trusted human review environment.
   The voice broker and Agent profiles use their existing credentials.
 
+## Identity and route boundary
+
+The current development [Live Work API](../../src/uuma/live_work_api.py) gives the special
+`livechat-yonc` identity direct access only to `POST /control/live-work/scope`,
+`POST /control/live-work/plan`, and `POST /control/live-work/assignments/{assignment_id}/dispatch`.
+It rejects that identity on the other Live Work routes. The broader operations described below,
+including snapshot, focus, physical wait, note and completion, use the authenticated control path
+or the [Orchestrator Control MCP](../../src/uuma/mcp_control.py), which requires the Orchestrator
+profile. A voice request routed to the Orchestrator is not the same authorization as a direct
+request using the voice identity. Check the actual deployed versions and credentials before
+concluding that a particular voice flow is available; do not grant the voice identity wider access
+merely to make a flow work.
+
 ## Run a work session
 
 1. Use a leaf `ACTION` with Objective (Graph description), start cue, and
