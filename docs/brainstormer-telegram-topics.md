@@ -1,5 +1,12 @@
 # Brainstormer Telegram topics
 
+> **Historical rollout record:** The workstation paths, port and deployment observations below
+> describe the 2026-10-20 setup and later dated updates. Brainstormer was subsequently migrated
+> to the server; the [release runbook](operations/agent-development-and-release.md) and
+> [server navigation record](operations/brainstormer-observatory-server-topics-2026-10-28.md)
+> identify that later ownership. Verify the active service, environment and current source before
+> using a path, command or deployment claim; do not recreate a workstation state store.
+
 Implemented 2026-10-20 following the discussion: the requested distinction is switching
 discussion topics, without imposing a business-model-specific workflow.
 
@@ -22,12 +29,12 @@ Do not add a persistent reply keyboard below the composer. Navigation replies se
 Normal Hermes `/model`, `/new` and `/stop` retain their meanings. `/new` resets chat history,
 not the durable discussion topic. No model/provider configuration is changed.
 
-## Actual state path
+## Workstation state path at the original rollout
 
 Telegram authenticated owner DM -> `uuma_brainstormer_commands` -> loopback state daemon
 `POST /api/v1/navigation` -> existing BrainstormerStore and `uuma.db` bindings.
 
-Canonical project/topic/question/decision/evidence/checkpoint objects remain under
+At that rollout, project/topic/question/decision/evidence/checkpoint objects were under
 `%LOCALAPPDATA%/UuMA/brainstormer/projects/<project_id>/state.json`; proposals and explicit
 review receipts remain under `brainstormer/proposals/`. The active Telegram topic binding is
 in `uuma.db.user_bindings`, keyed by `telegram:<owner id>`. Hermes `state.db` is untouched.
@@ -68,8 +75,10 @@ precedence, then unique substring matches; ambiguous/missing names never create 
 
 `scripts/deploy-brainstormer-commands.py` backs up the raw profile config and prior plugin,
 adds only this plugin/menu, and asserts model and MCP server settings are unchanged.
-The daemon runs on port 8772 via `scripts/run-brainstormer-state.ps1`. Restart/reload the
-gateway after installation and verify the actual Telegram command menu. Never use getUpdates
+The original workstation daemon used port 8772 via `scripts/run-brainstormer-state.ps1`.
+The later server navigation record observed port 8773; inspect the active unit rather than
+assuming either is current. For an authorized release, follow the release runbook and verify the
+actual Telegram command menu. Never use getUpdates
 as a smoke test against the running gateway, or send unsolicited test messages.
 
 ## Discussion record and delivery evidence
