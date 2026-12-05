@@ -1,5 +1,10 @@
 # Daily live controls, parent labels and note input
 
+> **Later note-control change:** The independent Step / note button described in this release
+> was subsequently replaced by the title-tail control in the [project-tree update](yonc-daily-project-tree-2026-11-11.md).
+> Verify the current [Daily frontend source](../../yonc-graph/graph_app/frontend/src/DailyView.tsx)
+> and deployed release before treating either dated design as current UI.
+
 The user requested live Daily changes: return Activity to its live line every ten minutes, remove planning-time controls and inherited-date descriptions from Daily, show each L4's L2/L3, and fix Enter losing focus instead of opening a note.
 
 The candidate adds a ten-minute follower that centers the current time within the actual Activity viewport below the sticky header. It retains zoom and full-day behavior. Hidden tabs catch up when visible; editing and pointer interactions defer a due return. L2/L3 tags sit on each card's upper border, with L3 emphasized, in either task-type or project grouping. Daily no longer shows Plan time, plan overlays or From-project date text. Saved schedules and parent-date filtering remain unchanged.

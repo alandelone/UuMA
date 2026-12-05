@@ -30,5 +30,12 @@ The [complete architecture](architecture/librarian-architecture-v1.md) fixes dai
 capture and existing A2A/read-only MCP roles. The later [Librarian implementation status](operations/librarian-implementation-status.md) records
 subsequent deployment and collection evidence. Verify current services and coverage before use.
 
+Yonc Daily records form a sequence, not parallel current specifications: the [initial plan](yonc-daily-closed-loop-plan-2026-11-05.md),
+[later parent-schedule fallback](yonc-parent-date-fallback-2026-11-11.md),
+[earlier note control](yonc-daily-live-controls-2026-11-11.md), and
+[later title-tail control](yonc-daily-project-tree-2026-11-11.md) record separate changes.
+Verify the [Daily backend](../../yonc-graph/graph_app/daily.py),
+[frontend](../../yonc-graph/graph_app/frontend/src/DailyView.tsx), and selected live release.
+
 For the active mission, follow `mission_status.json`; then open only its named gate and the rules
 linked by that gate.

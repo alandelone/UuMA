@@ -1,5 +1,11 @@
 # Yonc Daily: daily action and closed-loop view
 
+> **Later schedule behavior:** The own-date description below records the initial plan. The
+> [November 11 parent-schedule change](yonc-parent-date-fallback-2026-11-11.md) adds a nearest
+> eligible parent fallback when an Action lacks its own applicable schedule. Check the current
+> [Yonc Graph Daily source](../../yonc-graph/graph_app/daily.py) and deployed release before
+> treating either dated record as current behavior.
+
 Recorded: 2026-11-05, Asia/Kuala_Lumpur.
 Status: implemented in `yonc-graph` and published to formal Yonc `/daily` with explicit user authorization on 2026-11-07. See `yonc-daily-release-preview-2026-11-07.md` for the scoped release, backup and verification receipt. This record does not approve or move the repository mission gate.
 
