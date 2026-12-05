@@ -40,6 +40,8 @@ that a `yonc-project` tool is absent. Check the MCP facade, its API and the sele
 not a source of current implementation. Default ripgrep searches also exclude historical Archify
 and teamwork artifacts, the Wisdom session audit and scratch scripts. Search a specific excluded
 path with `rg --no-ignore PATTERN PATH`. The session handoff and progress remain searchable.
+The [Scholar acceptance snapshot guide](reviews/scholar-rstv4-2026-09-30/formal-all11-current-integrated-2026-10-16/ARCHIVED-SNAPSHOTS.md)
+locates 92 expanded duplicates retained in their original ZIP and explains how to verify them.
 The exclusions apply to ripgrep's normal discovery, not every search tool: `git grep` searches
 tracked historical files even when `.ignore` excludes them, and `rg --no-ignore` or an explicit
 historical path can include them. For `git grep`, scope the search to the current owning source,
