@@ -130,7 +130,8 @@ def test_deployment_keeps_all_non_menu_settings_and_raw_backup(tmp_path):
         module.deploy(tmp_path / "profiles/brainstormer", tmp_path / "backup-other")
 
 
-def test_split_and_projects_real_timeline_navigation(plugin):
+def test_split_and_projects_real_timeline_navigation(plugin, monkeypatch):
+    monkeypatch.setattr(plugin, "_fetch_nodes", lambda: plugin.FALLBACK_NODES)
     split_text = plugin.render_split()
     assert "目标拆解与规划" in split_text
     assert "Timeline / Deadline" in split_text
@@ -177,4 +178,33 @@ def test_split_and_projects_real_timeline_navigation(plugin):
     assert "素食堂 菜单开发" in filtered_proj
     assert "查询项目 1.1〈素食堂 菜单开发〉" in filtered_proj
     assert len(filtered_proj) < 3500
+
+
+def test_graph_outage_does_not_render_fixture_projects(plugin, monkeypatch):
+    def unavailable(*args, **kwargs):
+        raise plugin.urllib.error.URLError("offline")
+
+    monkeypatch.setattr(plugin.urllib.request, "urlopen", unavailable)
+    for render in (plugin.render_guide, plugin.render_projects, plugin.render_split):
+        text = render()
+        assert "图谱暂不可用" in text
+        assert "Thesis Phd Logic" not in text
+    assert "图谱暂不可用" in plugin.render_context("1.1")
+    assert "图谱暂不可用" in plugin.render_action("1.1")
+
+
+def test_empty_graph_is_not_replaced_with_fixture(plugin, monkeypatch):
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'{"nodes": []}'
+
+    monkeypatch.setattr(plugin.urllib.request, "urlopen", lambda *args, **kwargs: Response())
+    assert plugin._fetch_nodes() == []
+    assert "0 个活跃大目标" in plugin.render_projects()
 

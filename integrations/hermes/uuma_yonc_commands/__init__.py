@@ -10,11 +10,10 @@ from __future__ import annotations
 
 import json
 import os
-import sqlite3
 import urllib.error
 import urllib.request
 from datetime import UTC, datetime, timedelta
-from pathlib import Path
+from functools import wraps
 from typing import Any
 
 # Fallback baseline nodes for local unit testing and offline development
@@ -186,7 +185,7 @@ FALLBACK_NODES: list[dict[str, Any]] = [
 
 
 def _fetch_nodes() -> list[dict[str, Any]]:
-    """Retrieve nodes from live API, falling back to local SQLite, then test fixture."""
+    """Read the configured Graph owner; never substitute a local copy or fixture."""
     api_url = os.getenv("YONC_API_URL", "http://127.0.0.1:8766").rstrip("/")
     try:
         req = urllib.request.Request(
@@ -196,52 +195,22 @@ def _fetch_nodes() -> list[dict[str, Any]]:
         )
         with urllib.request.urlopen(req, timeout=2.5) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-            if isinstance(data, dict) and "nodes" in data and data["nodes"]:
+            if isinstance(data, dict) and isinstance(data.get("nodes"), list):
                 return data["nodes"]
+            raise ValueError("Invalid Graph response")
     except (urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError):
-        pass
+        raise ConnectionError("项目图谱暂不可用，无法确认当前项目；请稍后重试。") from None
 
-    db_candidates = [
-        Path(os.getenv("YONC_GRAPH_DB", "")),
-        Path("/home/alandelone/.local/share/uuma/production/yonc/project_graph.sqlite3"),
-        Path.home() / ".local/share/uuma/production/yonc/project_graph.sqlite3",
-    ]
-    for db_path in db_candidates:
-        if db_path.is_file():
-            try:
-                conn = sqlite3.connect(str(db_path), timeout=2.0)
-                conn.row_factory = sqlite3.Row
-                cur = conn.cursor()
-                cur.execute(
-                    "SELECT id, title, node_kind, work_type, stage, status, deadline, planned_end, tags, description "
-                    "FROM graph_nodes WHERE is_proposed = 0 AND archived_at IS NULL"
-                )
-                rows = cur.fetchall()
-                conn.close()
-                if rows:
-                    nodes = []
-                    for r in rows:
-                        try:
-                            tags = json.loads(r["tags"]) if r["tags"] else {}
-                        except (ValueError, TypeError, json.JSONDecodeError):
-                            tags = {}
-                        nodes.append({
-                            "id": r["id"],
-                            "title": r["title"],
-                            "node_kind": r["node_kind"],
-                            "work_type": r["work_type"],
-                            "stage": r["stage"],
-                            "status": r["status"],
-                            "deadline": r["deadline"],
-                            "planned_end": r["planned_end"],
-                            "tags": tags,
-                            "description": r["description"],
-                        })
-                    return nodes
-            except (sqlite3.Error, OSError):
-                pass
 
-    return FALLBACK_NODES
+def _graph_message(fn):
+    @wraps(fn)
+    def guarded(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except ConnectionError as exc:
+            return str(exc)
+
+    return guarded
 
 
 def _fetch_history() -> list[dict[str, Any]]:
@@ -341,6 +310,7 @@ def _build_split_sections(goals: list[dict[str, Any]], today_str: str) -> list[t
     return sections
 
 
+@_graph_message
 def render_split(keyword: str = "") -> str:
     """Render split suggestions sorted by timeline/deadline with clear index numbers."""
     nodes = _fetch_nodes()
@@ -442,6 +412,7 @@ def _find_goal_by_index(clean_kw: str) -> tuple[str, dict[str, Any], str] | None
     return None
 
 
+@_graph_message
 def render_context(keyword: str = "") -> str:
     clean_kw = keyword.strip().replace("_", ".")
     found = _find_goal_by_index(clean_kw)
@@ -456,7 +427,7 @@ def render_context(keyword: str = "") -> str:
 • 当前阶段: {target.get('stage')} | 状态: {target.get('status')}
 • 排期截止: {d}
 • 目标概要: {desc}
-• 完成标准 (done_when): 核对研究/工程交付物，确认核心功能与验收依据通过。
+• 完成标准 (done_when): 请从项目图谱查看实际任务标准；此概览不提供验收标准。
 
 👉 快捷点击操作（1-Tap免输入）：
 • 拆解规划：/yonc_split_{parts[0]}_{parts[1]}
@@ -466,6 +437,7 @@ def render_context(keyword: str = "") -> str:
 全部项目库：/yonc_projects | 返回总览：/yonc"""
 
 
+@_graph_message
 def render_action(keyword: str = "") -> str:
     clean_kw = keyword.strip().replace("_", ".")
     found = _find_goal_by_index(clean_kw)
@@ -487,6 +459,7 @@ def render_action(keyword: str = "") -> str:
 
 返回项目库：/yonc_projects | 返回总览：/yonc"""
 
+@_graph_message
 def render_projects(keyword: str = "") -> str:
     """Render real project list grouped by domain with 1.1, 1.2 numbers, or filtered by query."""
     nodes = _fetch_nodes()
@@ -589,6 +562,7 @@ def render_projects(keyword: str = "") -> str:
     return "\n".join(lines)
 
 
+@_graph_message
 def render_guide() -> str:
     """Render high-level overview with live count and urgent highlights."""
     nodes = _fetch_nodes()
