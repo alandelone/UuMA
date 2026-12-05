@@ -1,0 +1,9 @@
+{
+  "search.exclude": {
+    "docs/reviews/**": true,
+    ".archify/**": true,
+    ".agents/teamwork/**": true,
+    "active-session/wisdom-code-audit/**": true,
+    "scratch/**": true
+  }
+}

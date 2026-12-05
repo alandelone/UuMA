@@ -53,8 +53,11 @@ for example `git grep -n PATTERN -- src/ tests/`, or explicitly exclude the hist
 git grep -n PATTERN -- . ':(exclude)docs/reviews/**' ':(exclude).archify/**' ':(exclude).agents/teamwork/**' ':(exclude)active-session/wisdom-code-audit/**' ':(exclude)scratch/**'
 ```
 
-In PowerShell the single quotes preserve the Git pathspecs. IDE and other search tools have their
-own settings; confirm the returned path and configure their exclusions separately. To find RSTV4 or
+In PowerShell the single quotes preserve the Git pathspecs. The checked-in
+[VS Code workspace settings](../.vscode/settings.json) exclude the same historical areas from its
+default search; they do not delete or hide the files from the Explorer. Search exclusions can be
+overridden or disabled. Other editors and tools have their own settings: confirm returned paths and
+configure them separately. To find RSTV4 or
 Yonc Graph implementation, search the corresponding checkout instead of the archived copies here.
 CodeGraph is configured through
 `codegraph.json` to exclude reviews, historical Archify and teamwork artifacts, session material
