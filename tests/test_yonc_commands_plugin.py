@@ -208,3 +208,24 @@ def test_empty_graph_is_not_replaced_with_fixture(plugin, monkeypatch):
     assert plugin._fetch_nodes() == []
     assert "0 个活跃大目标" in plugin.render_projects()
 
+
+def test_graph_response_is_used_and_invalid_response_fails_closed(plugin, monkeypatch):
+    class Response:
+        def __init__(self, body):
+            self.body = body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return self.body
+
+    body = b'{"nodes":[{"title":"Current project","work_type":"GOAL"}]}'
+    monkeypatch.setattr(plugin.urllib.request, "urlopen", lambda *args, **kwargs: Response(body))
+    assert "Current project" in plugin.render_projects()
+    body = b'{"nodes":[null]}'
+    assert "图谱暂不可用" in plugin.render_projects()
+

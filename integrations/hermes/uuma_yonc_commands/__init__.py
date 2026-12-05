@@ -195,7 +195,8 @@ def _fetch_nodes() -> list[dict[str, Any]]:
         )
         with urllib.request.urlopen(req, timeout=2.5) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-            if isinstance(data, dict) and isinstance(data.get("nodes"), list):
+            if (isinstance(data, dict) and isinstance(data.get("nodes"), list)
+                    and all(isinstance(node, dict) for node in data["nodes"])):
                 return data["nodes"]
             raise ValueError("Invalid Graph response")
     except (urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError):
