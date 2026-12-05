@@ -43,20 +43,22 @@ distinct queued timestamps. Windows can give consecutive inserts the same clock
 tick; equal timestamps legitimately use the deterministic job-ID tie breaker.
 Paper-ID iteration order alone does not establish dispatch order.
 
-The confirmed automatic reading window is00:00-08:00Asia/Kuala_Lumpur, with
-explicit manual requests taking priority. Pipeline tests that exercise automatic
-SCREEN/PARSE_PDF/QUICK_READ/SKELETON/ASSESS execution must declare an in-window
-policy clock. Keep dispatch timestamps, source digests, publication leases,
-scope snapshots, output receipts and all integrity assertions intact. Policy
-boundary and daytime/manual tests exercise their own explicit clock independently.
-Do not disable the product admission gate or weaken an assertion to make a
-daytime automatic fixture execute.
+Historical night-policy fixture context: the tested release used a 00:00–08:00
+Asia/Kuala_Lumpur automatic-reading window, with explicit manual requests taking
+priority. Tests exercising that specific policy and release must supply the clock
+required by their original fixture. Preserve dispatch timestamps, source digests,
+publication leases, scope snapshots, output receipts and integrity assertions.
+Policy-boundary tests exercise their own clocks; do not disable that release's
+admission gate or weaken assertions merely to make a fixture pass. This historical
+fixture requirement does not impose a night-only wait on the later authorized
+pipeline: apply [the automatic pipeline rule](scholar-pipeline-execution.md), and
+verify the selected release's actual policy separately.
 
-Foreign-source tests that intentionally exercise an immediate explicit deep-read
-request must record manual intent, not merely assign a high priority. Priority
-is not user consent. End-to-end automatic deep tests must explicitly opt their
-Collection into auto_deep_read and provide a reasoned recommendation; default
-initial reading does not enable deep work.
+For the historical foreign-source and `auto_deep_read` fixtures, preserve the
+original explicit-intent, opt-in and recommendation assertions when testing that
+contract; priority alone is not user consent. These fixture inputs do not define
+the later Collection pipeline, whose profile and screening stages may automatically
+schedule eligible Skeleton work as described above and in the pipeline rule.
 
 Windows verification environments need the declared tzdata dependency for the
 IANA zone. Preserve missing-dependency and missing-clock fixture failures and

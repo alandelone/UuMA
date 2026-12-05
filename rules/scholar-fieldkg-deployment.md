@@ -19,14 +19,15 @@ For Windows operational bootstrap-guard verification, invoke PowerShell with
 exact server-owner rejection before local bootstrap can alter files or stop the
 SSH listener. A host execution-policy error is not a passing guard verification.
 
-Do not resume the paused Scholar research queue, rebuild projection jobs, repair
-the retained control database, or restart the shared Telegram gateway merely to
+For the recorded graph-service migration, do not resume a paused research queue,
+rebuild projection jobs, repair the retained control database, or restart the shared Telegram gateway merely to
 verify this graph service migration. Distinguish graph transport readiness from
 the separately observed `database disk image is malformed` task-tracking failure.
 
-The existing Worker preflight reads the graph server's reported loopback8887
-after checking bridge8892. For the current SSH placement, persist both local
-forwards,8887->server8887 and8892->server8892. Require the full unchanged Worker
+The Worker preflight in that migration read the graph server's reported loopback8887
+after checking bridge8892; its SSH placement used both local forwards, 8887->server8887
+and 8892->server8892. Inspect the selected release and actual runtime placement before
+using those paths. Require the full unchanged Worker
 preflight, including project/schema/absent-ID storage read, and the real MCP
 response accepted by the installed specialist guard. Bridge health or invalid
 request422 checks alone do not demonstrate that Scholar can pass its own guard.
