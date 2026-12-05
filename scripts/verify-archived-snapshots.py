@@ -36,7 +36,23 @@ def main() -> None:
                     size += len(chunk)
             if size != expected["bytes"] or digest.hexdigest() != expected["sha256"]:
                 raise ValueError(f"Snapshot failed manifest verification: {name}")
-    print(f"Verified {len(entries)} snapshot members against both manifests.")
+    extra = json.loads((FORMAL / "archived-extra-evidence.json").read_text(encoding="utf-8"))["files"]
+    if not extra or any(manifest["files"].get(name) != value for name, value in extra.items()):
+        raise ValueError("Additional archive inventory differs from the acceptance manifest")
+    with zipfile.ZipFile(ARCHIVE) as archive:
+        names = archive.namelist()
+        for name, expected in extra.items():
+            if names.count(name) != 1:
+                raise ValueError(f"Missing or duplicated archive member: {name}")
+            digest = hashlib.sha256()
+            size = 0
+            with archive.open(name) as stream:
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(chunk)
+                    size += len(chunk)
+            if size != expected["bytes"] or digest.hexdigest() != expected["sha256"]:
+                raise ValueError(f"Additional archive member failed verification: {name}")
+    print(f"Verified {len(entries)} action snapshots and {len(extra)} additional members.")
     print("Other manifest members and scientific acceptance were not checked.")
 
 

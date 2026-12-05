@@ -23,3 +23,12 @@ On 2026-12-04, all 1,387 manifest entries were checked against the ZIP for membe
 byte count and SHA-256. All matched. The working tree had exactly the 92 archived action
 snapshots absent, and its other manifest entries matched. This is a point-in-time integrity
 check; repeat it before relying on a later copy.
+
+## Additional archived evidence
+
+An additional 65 expanded evidence files (118,689,977 bytes) are retained as same-path members
+of the original ZIP. Their exact paths, sizes and SHA-256 values are recorded in
+[archived-extra-evidence.json](archived-extra-evidence.json) and the original acceptance manifest.
+The verifier also streams and checks these members. Extract the original ZIP outside the active
+checkout when an evidence consumer requires ordinary file paths. Other evidence with identified
+references remains in place.
