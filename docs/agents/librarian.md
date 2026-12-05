@@ -1,12 +1,14 @@
 # Librarian
 
-> **Time-bound status:** The 2026-11-04 update below is a historical deployment observation. Consult the linked status record and verify live ownership and configuration before acting.
+> **Time-bound status:** The 2026-11-04 update below is a historical deployment observation.
+> Its NAS pause was followed by the [November 5 publication receipt](../operations/librarian-overview-20261105.md).
+> Verify current ownership, configuration, publication and recovery receipts before acting.
 
 > Current production update, 2026-11-04: server Librarian, scoped Worker MCP,
 > seven-tool read MCP and guarded A2A execution are deployed and verified.
 > Server daily capture has 42 registered sources. First-PC collection is active;
 > partial files, app repair, project-file coverage, second-PC enrollment and offline
-> key custody remain explicit unfinished work. NAS publication remains paused.
+> key custody remained unfinished. NAS publication was paused at that observation.
 > See [current implementation status](../operations/librarian-implementation-status.md).
 > Earlier status statements below are historical.
 

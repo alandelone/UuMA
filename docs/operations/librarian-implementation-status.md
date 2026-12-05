@@ -1,4 +1,13 @@
-## Current deployment verification, 2026-11-04
+# Librarian implementation and recovery history
+
+> **Reading order:** The entries below are dated historical observations, not a live status
+> dashboard. In particular, the November 4 NAS pause described below was followed by the
+> [November 5 overview](librarian-overview-20261105.md), which recorded matching NAS publication
+> receipts after publication resumed. That snapshot does not establish current publisher health,
+> complete coverage, recovery-key custody, or a successful restore of every source. Check current
+> intake, publication and recovery receipts independently before acting.
+
+## Deployment verification, 2026-11-04
 
 Librarian runs on `alandelone-server-001`. The scoped worker and seven-tool read MCP
 are active. Its default model is `gpt-oss-120b-medium` through the existing

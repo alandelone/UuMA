@@ -44,11 +44,12 @@ On Windows, inspect the actual task user context: packaged desktop applications
 can virtualize AppData paths. Validate the private SSH key ACL in the scheduled
 task's context rather than relying on a desktop-process probe.
 
-The user replaced the NAS disks and authorized publication resumption. Publication
-has resumed with separate hash and recovery receipts. Check current receipts for
-coverage rather than reapplying the historical November 3 pause. The second workstation is prepared for manual
-installation by the user, not remotely enrolled. Independent recovery-key custody
-remains a required final user action.
+The user replaced the NAS disks and authorized publication resumption. The November 5
+overview recorded publication receipts; it is not proof of current health or complete
+recovery. Check current intake, publication and restore receipts for each source rather
+than treating the historical pause or a past successful batch as present status. The
+second-workstation enrollment and independent recovery-key custody were unfinished in
+the recorded handover; check current evidence before claiming either is complete.
 
 Telegram is enabled for `@uulibrarian_bot` using profile-local credentials and the
 existing owner's allowlist. The profile shares the server Hermes gateway with the
