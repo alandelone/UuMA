@@ -2,6 +2,22 @@
 
 ## Current position
 
+Completed documentation index coverage and dated-record reconciliation across UuMA active docs (commits a95d654 for Batch 1 and 6c30999 for Batch 2). Indexed all 29 previously unindexed docs under docs/agents/README.md (including honc.md and dated Wisdom/Forge/Library records), docs/architecture/README.md (ADRs 0001-0004, PROJECT_MAP_FOR_AGENTS.md, and observability records), docs/plans/README.md (Lab Bot browser/MCP plans), docs/operations/README.md (chronological 11-doc Yonc Daily series, Telegram manuals, Wisdom/Forge/Honc/shared recovery records), and docs/project-index.md. Added dated scope notices and cross-links to forge-lab-bot.md, three Wisdom recovery/review logs, two Observatory records, honc-graph-completion.md, and nine Yonc Daily release records; converted 17 broken yonc_agent :line citations in Honc plans to #Lline anchors. Audited remaining 1,108 matching evidence files in formal-all11-current-integrated-2026-10-16: 564 files (133.99 MB) have filename references in acceptance scripts/receipts and 544 small snapshots (5.53 MB) remain preserved in place. Verified 264 active docs have 0 broken relative links and 0 unindexed docs; check-document-search.py (2430 files, 0 leaks), verify-archived-snapshots.py (96+65 verified), ruff, and 12 session tests passed.
+
+Previous logical handoff preserved in full:
+
+# Session Handoff
+
+## Current position
+
+RSTV4 bcfc35b adds publication type detail from Crossref evidence. Tanzania pilot observation recorded with PDF hash; DOI and review status unchanged. Focused test passed, test_catalog_web 11 passed 1 failed due expected stale script version. No live deployment or browser verification.
+
+Previous logical handoff preserved in full:
+
+# Session Handoff
+
+## Current position
+
 Archived 65 verified matching expanded acceptance files (118689977 bytes) into existing original ZIP; preserved ZIP and original manifest, added inventory, expanded verifier and guide. Verified 96 earlier action members and 65 additional members, Ruff passed. Commits b4bd4ad and a1c3389. Full documentation reconciliation remains incomplete.
 
 Previous logical handoff preserved in full:
@@ -1850,3 +1866,21 @@ Other duplicate candidates and potentially referenced copies remain; do not remo
 ## Next action
 
 Continue comprehensive documentation reconciliation and audit unresolved duplicates, preserving original ZIPs and historical evidence.
+
+
+## Known dead ends
+
+Full Catalog web test has pre-existing script URL assertion mismatch.
+
+## Next action
+
+Verify UI and deploy when requested.
+
+
+## Known dead ends
+
+564 remaining matching evidence files (133.99 MB) in formal-all11-current-integrated-2026-10-16 still have filename hits in acceptance scripts/receipts and cannot be deleted without per-consumer path verification; 544 small snapshots (5.53 MB) were also retained in place.
+
+## Next action
+
+Review and commit active-session handoff/progress updates if desired, or audit the remaining 544 unreferenced small evidence files in formal-all11-current-integrated-2026-10-16 while preserving ZIPs.
